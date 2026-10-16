@@ -427,8 +427,9 @@ class _StatusBadge extends StatelessWidget {
   }
 
   (String, Color) _resolve(ObsidianUiTokens t, ThemeData theme) {
-    if (status.hasBillingIssue)
+    if (status.hasBillingIssue) {
       return ('Billing Issue', theme.colorScheme.error);
+    }
     if (status.isTrial) return ('Trial', t.secondary);
     if (status.isCancelled) return ('Cancelled', t.warning);
     return ('Active', t.primary);
