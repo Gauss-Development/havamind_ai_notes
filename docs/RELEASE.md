@@ -116,6 +116,20 @@ Ensure Xcode schemes match **Flavorizr** production configuration.
 
 ---
 
+## Production backend sync (before any store build)
+
+The app is only as released as the Supabase project it points at. Before QA, make sure prod (`epicucteevjkiqsthqzd`) matches the repo:
+
+1. **Migrations** — apply every file in `supabase/migrations/` that prod is missing, guards first:
+   `20260621_subscription_tier_server_owned.sql`, `20260809_subscription_tier_insert_guard.sql` (without these any client can set its own `subscription_tier`), then `20260423_create_tags.sql`, `20261009120000_concept_hearing_mark.sql`.
+2. **Edge Functions** — deploy everything in `supabase/functions/` (notably `delete-account` — required by App Store account-deletion rule — and `revenuecat-webhook`):
+   `supabase functions deploy delete-account` / `supabase functions deploy revenuecat-webhook --no-verify-jwt` (the webhook authenticates with a shared secret, not a JWT).
+3. **Secrets** — `supabase secrets set REVENUECAT_WEBHOOK_AUTH=<shared secret> REVENUECAT_REST_API_KEY=<RC secret API key>`.
+4. **RevenueCat webhook** (project `projbf9b7a32` → Integrations → Webhooks): URL `https://epicucteevjkiqsthqzd.supabase.co/functions/v1/revenuecat-webhook`, Authorization header = the same `REVENUECAT_WEBHOOK_AUTH` value. Without it `profiles.subscription_tier` never updates and server-side quota/tier gates treat paying users as free.
+5. Entitlement identifiers are code: `Havamind Voice Pro` / `Havamind Voice Basic` must match in RevenueCat, `lib/features/subscription/data/datasources/revenuecat_data_source.dart`, and `supabase/functions/revenuecat-webhook/tier.ts`.
+
+---
+
 ## QA — production flavor
 
 Run a **cold install** of the **production** build against **production** Supabase and **production** RevenueCat keys.
