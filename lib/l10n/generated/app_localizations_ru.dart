@@ -363,6 +363,39 @@ class AppLocalizationsRu extends AppLocalizations {
   String get logOut => 'Выйти';
 
   @override
+  String get profileSubscriptionSection => 'ПОДПИСКА';
+
+  @override
+  String get profileLegalSection => 'ПРАВОВАЯ ИНФОРМАЦИЯ';
+
+  @override
+  String get profilePrivacyPolicy => 'Политика конфиденциальности';
+
+  @override
+  String get profileTermsOfService => 'Условия использования';
+
+  @override
+  String get profileInvalidLink => 'Некорректная ссылка';
+
+  @override
+  String get profileCouldNotOpenLink => 'Не удалось открыть ссылку';
+
+  @override
+  String get profileDeleteAccount => 'Удалить аккаунт';
+
+  @override
+  String get profileDeleteAccountTitle => 'Удалить аккаунт?';
+
+  @override
+  String get profileDeleteAccountBody =>
+      'Аккаунт и все ваши заметки, транскрипты и анализы будут удалены навсегда. Это действие нельзя отменить.';
+
+  @override
+  String profileDeleteAccountFailed(String message) {
+    return 'Не удалось удалить аккаунт: $message';
+  }
+
+  @override
   String get noFavoritesYet => 'Нет избранных';
 
   @override
@@ -1045,9 +1078,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get thesisResultTitle => 'Речь';
 
   @override
-  String get thesisResultEyebrow => 'ПОСЛЕ ДЕБРИФА';
-
-  @override
   String get thesisResultProcessing => 'Дебриф ещё обрабатывается…';
 
   @override
@@ -1066,45 +1096,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get thesisResultFailedHint => 'Повторите обработку. Заметка на месте.';
-
-  @override
-  String get thesisDiffTitle => 'Что изменилось';
-
-  @override
-  String get thesisDiffEmpty => 'Поля не изменились — ставки устояли.';
-
-  @override
-  String get thesisDiffNew => 'Новое';
-
-  @override
-  String get thesisDiffWas => 'Было';
-
-  @override
-  String get thesisUnbackedTitle => 'Ставки всё ещё без улик';
-
-  @override
-  String get thesisUnbackedHint =>
-      'Кто это сказал и чем подтвердил — не «допишите секцию».';
-
-  @override
-  String thesisUnbackedVoiceQuestion(String field) {
-    return 'Кто сказал это про $field и чем подтвердил? Цитата или конкретный сигнал — не только ваши слова.';
-  }
-
-  @override
-  String get thesisNextConversationTitle => 'Следующий разговор';
-
-  @override
-  String get thesisNextWho => 'С кем';
-
-  @override
-  String get thesisNextHypothesis => 'Гипотеза';
-
-  @override
-  String get thesisNextDoNotAsk => 'Чего не спрашивать';
-
-  @override
-  String get thesisNextEmpty => 'Следующего разговора пока нет.';
 
   @override
   String get thesisSeeTranscript => 'Открыть транскрипт заметки';

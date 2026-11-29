@@ -776,6 +776,66 @@ abstract class AppLocalizations {
   /// **'Log Out'**
   String get logOut;
 
+  /// No description provided for @profileSubscriptionSection.
+  ///
+  /// In en, this message translates to:
+  /// **'SUBSCRIPTION'**
+  String get profileSubscriptionSection;
+
+  /// No description provided for @profileLegalSection.
+  ///
+  /// In en, this message translates to:
+  /// **'LEGAL'**
+  String get profileLegalSection;
+
+  /// No description provided for @profilePrivacyPolicy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy Policy'**
+  String get profilePrivacyPolicy;
+
+  /// No description provided for @profileTermsOfService.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms of Service'**
+  String get profileTermsOfService;
+
+  /// No description provided for @profileInvalidLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid link'**
+  String get profileInvalidLink;
+
+  /// No description provided for @profileCouldNotOpenLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open link'**
+  String get profileCouldNotOpenLink;
+
+  /// No description provided for @profileDeleteAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Account'**
+  String get profileDeleteAccount;
+
+  /// No description provided for @profileDeleteAccountTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete account?'**
+  String get profileDeleteAccountTitle;
+
+  /// No description provided for @profileDeleteAccountBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This permanently deletes your account and all your notes, transcripts and analyses. This cannot be undone.'**
+  String get profileDeleteAccountBody;
+
+  /// No description provided for @profileDeleteAccountFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not delete account: {message}'**
+  String profileDeleteAccountFailed(String message);
+
   /// No description provided for @noFavoritesYet.
   ///
   /// In en, this message translates to:
@@ -1952,12 +2012,6 @@ abstract class AppLocalizations {
   /// **'The speech'**
   String get thesisResultTitle;
 
-  /// No description provided for @thesisResultEyebrow.
-  ///
-  /// In en, this message translates to:
-  /// **'AFTER DEBRIEF'**
-  String get thesisResultEyebrow;
-
   /// No description provided for @thesisResultProcessing.
   ///
   /// In en, this message translates to:
@@ -1993,78 +2047,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Retry processing. The note is still here.'**
   String get thesisResultFailedHint;
-
-  /// No description provided for @thesisDiffTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'What changed'**
-  String get thesisDiffTitle;
-
-  /// No description provided for @thesisDiffEmpty.
-  ///
-  /// In en, this message translates to:
-  /// **'No field changed this time — the stakes held.'**
-  String get thesisDiffEmpty;
-
-  /// No description provided for @thesisDiffNew.
-  ///
-  /// In en, this message translates to:
-  /// **'New'**
-  String get thesisDiffNew;
-
-  /// No description provided for @thesisDiffWas.
-  ///
-  /// In en, this message translates to:
-  /// **'Was'**
-  String get thesisDiffWas;
-
-  /// No description provided for @thesisUnbackedTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Stakes still without evidence'**
-  String get thesisUnbackedTitle;
-
-  /// No description provided for @thesisUnbackedHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Who said this, and what backs it — not “fill in the section”.'**
-  String get thesisUnbackedHint;
-
-  /// No description provided for @thesisUnbackedVoiceQuestion.
-  ///
-  /// In en, this message translates to:
-  /// **'Who said this about {field}, and what backs it? A quote or a concrete signal — not just your wording.'**
-  String thesisUnbackedVoiceQuestion(String field);
-
-  /// No description provided for @thesisNextConversationTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Next conversation'**
-  String get thesisNextConversationTitle;
-
-  /// No description provided for @thesisNextWho.
-  ///
-  /// In en, this message translates to:
-  /// **'Who'**
-  String get thesisNextWho;
-
-  /// No description provided for @thesisNextHypothesis.
-  ///
-  /// In en, this message translates to:
-  /// **'Hypothesis'**
-  String get thesisNextHypothesis;
-
-  /// No description provided for @thesisNextDoNotAsk.
-  ///
-  /// In en, this message translates to:
-  /// **'What not to ask'**
-  String get thesisNextDoNotAsk;
-
-  /// No description provided for @thesisNextEmpty.
-  ///
-  /// In en, this message translates to:
-  /// **'No next conversation yet.'**
-  String get thesisNextEmpty;
 
   /// No description provided for @thesisSeeTranscript.
   ///

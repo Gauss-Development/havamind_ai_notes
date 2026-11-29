@@ -362,6 +362,39 @@ class AppLocalizationsEn extends AppLocalizations {
   String get logOut => 'Log Out';
 
   @override
+  String get profileSubscriptionSection => 'SUBSCRIPTION';
+
+  @override
+  String get profileLegalSection => 'LEGAL';
+
+  @override
+  String get profilePrivacyPolicy => 'Privacy Policy';
+
+  @override
+  String get profileTermsOfService => 'Terms of Service';
+
+  @override
+  String get profileInvalidLink => 'Invalid link';
+
+  @override
+  String get profileCouldNotOpenLink => 'Could not open link';
+
+  @override
+  String get profileDeleteAccount => 'Delete Account';
+
+  @override
+  String get profileDeleteAccountTitle => 'Delete account?';
+
+  @override
+  String get profileDeleteAccountBody =>
+      'This permanently deletes your account and all your notes, transcripts and analyses. This cannot be undone.';
+
+  @override
+  String profileDeleteAccountFailed(String message) {
+    return 'Could not delete account: $message';
+  }
+
+  @override
   String get noFavoritesYet => 'No favorites yet';
 
   @override
@@ -1038,9 +1071,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get thesisResultTitle => 'The speech';
 
   @override
-  String get thesisResultEyebrow => 'AFTER DEBRIEF';
-
-  @override
   String get thesisResultProcessing => 'Still processing this debrief…';
 
   @override
@@ -1060,45 +1090,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get thesisResultFailedHint =>
       'Retry processing. The note is still here.';
-
-  @override
-  String get thesisDiffTitle => 'What changed';
-
-  @override
-  String get thesisDiffEmpty => 'No field changed this time — the stakes held.';
-
-  @override
-  String get thesisDiffNew => 'New';
-
-  @override
-  String get thesisDiffWas => 'Was';
-
-  @override
-  String get thesisUnbackedTitle => 'Stakes still without evidence';
-
-  @override
-  String get thesisUnbackedHint =>
-      'Who said this, and what backs it — not “fill in the section”.';
-
-  @override
-  String thesisUnbackedVoiceQuestion(String field) {
-    return 'Who said this about $field, and what backs it? A quote or a concrete signal — not just your wording.';
-  }
-
-  @override
-  String get thesisNextConversationTitle => 'Next conversation';
-
-  @override
-  String get thesisNextWho => 'Who';
-
-  @override
-  String get thesisNextHypothesis => 'Hypothesis';
-
-  @override
-  String get thesisNextDoNotAsk => 'What not to ask';
-
-  @override
-  String get thesisNextEmpty => 'No next conversation yet.';
 
   @override
   String get thesisSeeTranscript => 'Open the note transcript';

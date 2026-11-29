@@ -138,6 +138,21 @@
   "language": "Language",
   "englishUs": "English (US)",
   "logOut": "Log Out",
+  "profileSubscriptionSection": "SUBSCRIPTION",
+  "profileLegalSection": "LEGAL",
+  "profilePrivacyPolicy": "Privacy Policy",
+  "profileTermsOfService": "Terms of Service",
+  "profileInvalidLink": "Invalid link",
+  "profileCouldNotOpenLink": "Could not open link",
+  "profileDeleteAccount": "Delete Account",
+  "profileDeleteAccountTitle": "Delete account?",
+  "profileDeleteAccountBody": "This permanently deletes your account and all your notes, transcripts and analyses. This cannot be undone.",
+  "profileDeleteAccountFailed": "Could not delete account: {message}",
+  "@profileDeleteAccountFailed": {
+    "placeholders": {
+      "message": { "type": "String" }
+    }
+  },
   "noFavoritesYet": "No favorites yet",
   "noFavoritesHint": "Tap the heart icon on any note to save it here.",
   "retry": "Retry",
@@ -410,30 +425,12 @@
   "thesisLoadError": "Couldn’t load your thesis",
   "thesisRetry": "Try again",
   "thesisResultTitle": "The speech",
-  "thesisResultEyebrow": "AFTER DEBRIEF",
   "thesisResultProcessing": "Still processing this debrief…",
   "thesisResultProcessingHint": "We’ll show the speech as soon as the note completes.",
   "thesisResultApplying": "Rewriting the speech…",
   "thesisResultApplyingHint": "The speech they heard stays marked with their name.",
   "thesisResultFailed": "This debrief didn’t process",
   "thesisResultFailedHint": "Retry processing. The note is still here.",
-  "thesisDiffTitle": "What changed",
-  "thesisDiffEmpty": "No field changed this time — the stakes held.",
-  "thesisDiffNew": "New",
-  "thesisDiffWas": "Was",
-  "thesisUnbackedTitle": "Stakes still without evidence",
-  "thesisUnbackedHint": "Who said this, and what backs it — not “fill in the section”.",
-  "thesisUnbackedVoiceQuestion": "Who said this about {field}, and what backs it? A quote or a concrete signal — not just your wording.",
-  "@thesisUnbackedVoiceQuestion": {
-    "placeholders": {
-      "field": { "type": "String" }
-    }
-  },
-  "thesisNextConversationTitle": "Next conversation",
-  "thesisNextWho": "Who",
-  "thesisNextHypothesis": "Hypothesis",
-  "thesisNextDoNotAsk": "What not to ask",
-  "thesisNextEmpty": "No next conversation yet.",
   "thesisSeeTranscript": "Open the note transcript",
   "thesisResultDone": "Back to Home",
   "thesisApplyPending": "The thesis is still catching up with this debrief.",
