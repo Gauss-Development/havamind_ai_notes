@@ -941,6 +941,13 @@ class AppLocalizationsRu extends AppLocalizations {
   String get thesisDebriefFab => 'Дебриф питча';
 
   @override
+  String get thesisColdPitchCta => 'Расскажи идею две минуты';
+
+  @override
+  String get thesisColdPitchBody =>
+      'Речь, которую ещё никто не слышал. Заменит концепт без слушателя.';
+
+  @override
   String get thesisCurrentSpeechEyebrow => 'РЕЧЬ';
 
   @override
@@ -968,13 +975,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get thesisRewriteSpeech => 'Переписать речь';
-
-  @override
-  String get thesisColdPitchCta => 'Расскажи идею две минуты';
-
-  @override
-  String get thesisColdPitchBody =>
-      'Речь, которую ещё никто не слышал. Заменит концепт без слушателя.';
 
   @override
   String get thesisColdPitchAction => 'Холодный питч';

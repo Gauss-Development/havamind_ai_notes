@@ -1784,6 +1784,18 @@ abstract class AppLocalizations {
   /// **'Pitch debrief'**
   String get thesisDebriefFab;
 
+  /// No description provided for @thesisColdPitchCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell the idea for two minutes'**
+  String get thesisColdPitchCta;
+
+  /// No description provided for @thesisColdPitchBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A speech nobody has heard yet. It replaces the concept without a hearer.'**
+  String get thesisColdPitchBody;
+
   /// No description provided for @thesisCurrentSpeechEyebrow.
   ///
   /// In en, this message translates to:
@@ -1837,18 +1849,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Rewrite the speech'**
   String get thesisRewriteSpeech;
-
-  /// No description provided for @thesisColdPitchCta.
-  ///
-  /// In en, this message translates to:
-  /// **'Tell the idea for two minutes'**
-  String get thesisColdPitchCta;
-
-  /// No description provided for @thesisColdPitchBody.
-  ///
-  /// In en, this message translates to:
-  /// **'A speech nobody has heard yet. It replaces the concept without a hearer.'**
-  String get thesisColdPitchBody;
 
   /// No description provided for @thesisColdPitchAction.
   ///

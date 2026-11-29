@@ -938,6 +938,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get thesisDebriefFab => 'Pitch debrief';
 
   @override
+  String get thesisColdPitchCta => 'Tell the idea for two minutes';
+
+  @override
+  String get thesisColdPitchBody =>
+      'A speech nobody has heard yet. It replaces the concept without a hearer.';
+
+  @override
   String get thesisCurrentSpeechEyebrow => 'SPEECH';
 
   @override
@@ -965,13 +972,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get thesisRewriteSpeech => 'Rewrite the speech';
-
-  @override
-  String get thesisColdPitchCta => 'Tell the idea for two minutes';
-
-  @override
-  String get thesisColdPitchBody =>
-      'A speech nobody has heard yet. It replaces the concept without a hearer.';
 
   @override
   String get thesisColdPitchAction => 'Cold pitch';
