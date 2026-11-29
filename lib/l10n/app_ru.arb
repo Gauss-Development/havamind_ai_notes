@@ -402,5 +402,20 @@
   "thesisSeeTranscript": "Открыть транскрипт заметки",
   "thesisResultDone": "На главную",
   "thesisApplyPending": "Тезис ещё догоняет этот дебриф.",
-  "thesisVoicePromptEyebrow": "ОТВЕТЬТЕ"
+  "thesisVoicePromptEyebrow": "ОТВЕТЬТЕ",
+  "meetingNewTag": "Новый тег",
+  "meetingTagNameHint": "Название тега",
+  "meetingCreateTag": "Создать",
+  "meetingTitleHint": "Название",
+  "meetingEditField": "Изменить: {field}",
+  "meetingTypeWorkMeeting": "Рабочая встреча",
+  "meetingTypePitch": "Питч",
+  "meetingTypeClientMeeting": "Встреча с клиентом",
+  "meetingTypeOther": "Другое",
+  "meetingChangeType": "Тип встречи",
+  "meetingChangeTypeHint": "Сводка пересоберётся по расшифровке.",
+  "meetingSummary": "Кратко",
+  "meetingTakeaways": "Выводы",
+  "meetingTopics": "О чём говорили",
+  "meetingTranscript": "Расшифровка"
 }

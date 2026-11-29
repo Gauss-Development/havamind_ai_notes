@@ -1,5 +1,6 @@
 import 'package:sample/features/audio_notes/domain/entities/audio_note.dart';
 import 'package:sample/features/audio_notes/domain/entities/audio_note_status.dart';
+import 'package:sample/features/audio_notes/domain/entities/meeting_summary.dart';
 import 'package:sample/features/audio_notes/domain/entities/recording_template.dart';
 
 class AudioNoteMapper {
@@ -15,6 +16,7 @@ class AudioNoteMapper {
       updatedAt: DateTime.parse(row['updated_at'] as String),
       templateId: RecordingTemplateIds.normalize(row['template_id'] as String?),
       lastProcessingError: row['last_processing_error'] as String?,
+      meetingType: MeetingType.fromId(row['meeting_type']),
     );
   }
 }

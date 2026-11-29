@@ -287,11 +287,19 @@ class AudioNotesRemoteDataSource {
   }
 
   /// Invokes Edge Function. Non-2xx responses throw [FunctionException] (not a return value).
-  Future<void> invokeProcessing(String noteId) async {
+  ///
+  /// Always sends `format: "meeting"`: without it the function keeps the legacy
+  /// startup-analysis behaviour for already-installed builds (shared project).
+  /// [meetingType] set → re-analyse the stored transcript with that type.
+  Future<void> invokeProcessing(String noteId, {String? meetingType}) async {
     try {
       final res = await _client.functions.invoke(
         kProcessAudioNoteEdgeFunction,
-        body: {'audio_note_id': noteId},
+        body: {
+          'audio_note_id': noteId,
+          'format': 'meeting',
+          'meeting_type': ?meetingType,
+        },
       );
       final data = res.data;
       if (data is Map && data['error'] != null) {

@@ -1117,4 +1117,51 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get thesisVoicePromptEyebrow => 'ОТВЕТЬТЕ';
+
+  @override
+  String get meetingNewTag => 'Новый тег';
+
+  @override
+  String get meetingTagNameHint => 'Название тега';
+
+  @override
+  String get meetingCreateTag => 'Создать';
+
+  @override
+  String get meetingTitleHint => 'Название';
+
+  @override
+  String meetingEditField(String field) {
+    return 'Изменить: $field';
+  }
+
+  @override
+  String get meetingTypeWorkMeeting => 'Рабочая встреча';
+
+  @override
+  String get meetingTypePitch => 'Питч';
+
+  @override
+  String get meetingTypeClientMeeting => 'Встреча с клиентом';
+
+  @override
+  String get meetingTypeOther => 'Другое';
+
+  @override
+  String get meetingChangeType => 'Тип встречи';
+
+  @override
+  String get meetingChangeTypeHint => 'Сводка пересоберётся по расшифровке.';
+
+  @override
+  String get meetingSummary => 'Кратко';
+
+  @override
+  String get meetingTakeaways => 'Выводы';
+
+  @override
+  String get meetingTopics => 'О чём говорили';
+
+  @override
+  String get meetingTranscript => 'Расшифровка';
 }

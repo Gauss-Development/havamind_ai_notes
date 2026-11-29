@@ -15,14 +15,15 @@ import 'package:sample/features/audio_notes/presentation/bloc/note_detail_bloc.d
 import 'package:sample/features/audio_notes/presentation/utils/audio_note_status_ui.dart';
 import 'package:sample/features/audio_notes/presentation/pages/plan_version_history_page.dart';
 import 'package:sample/features/audio_notes/presentation/pages/refinement_recording_page.dart';
+import 'package:sample/features/audio_notes/presentation/utils/meeting_share_formatter.dart';
 import 'package:sample/features/audio_notes/presentation/utils/note_share_formatter.dart';
 import 'package:sample/features/audio_notes/presentation/utils/plan_export_formatter.dart';
 import 'package:sample/features/audio_notes/presentation/widgets/plan_export_sheet.dart';
 import 'package:sample/features/audio_notes/presentation/widgets/audio_note_duration_formatter.dart';
 import 'package:sample/features/favorites/presentation/widgets/favorite_button.dart';
-import 'package:sample/features/tags/presentation/bloc/tags_cubit.dart';
-import 'package:sample/features/tags/presentation/widgets/tag_chips.dart';
 import 'package:sample/features/audio_notes/domain/utils/analysis_plan_gaps.dart';
+import 'package:sample/features/audio_notes/presentation/widgets/note_detail/meeting_note_view.dart';
+import 'package:sample/features/audio_notes/presentation/widgets/note_detail/note_meta_editing.dart';
 import 'package:sample/features/audio_notes/presentation/widgets/note_detail/plan_gaps_card.dart';
 import 'package:sample/features/audio_notes/presentation/widgets/plan_readiness_indicator.dart';
 import 'package:sample/l10n/generated/app_localizations.dart';
@@ -82,7 +83,7 @@ class _NoteDetailView extends StatelessWidget {
                 loaded: (note, transcript, analysis) => Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    if (analysis != null)
+                    if (analysis != null && analysis.meetingSummary == null)
                       IconButton(
                         tooltip: l10n.versionHistory,
                         icon: const Icon(Icons.history_rounded),
@@ -186,6 +187,15 @@ class _LoadedBody extends StatelessWidget {
   Widget build(BuildContext context) {
     if (note.status.isPendingPipeline) return _ProcessingView(note: note);
     if (note.status == AudioNoteStatus.failed) return _FailedView(note: note);
+
+    final meeting = analysis?.meetingSummary;
+    if (meeting != null) {
+      return MeetingNoteView(
+        note: note,
+        summary: meeting,
+        transcript: transcript,
+      );
+    }
 
     return _CompletedView(
       note: note,
@@ -379,56 +389,6 @@ class _SummaryTabState extends State<_SummaryTab> {
   // updates during transcription/analysis).
   static final _dateFmt = DateFormat('MMM d, yyyy • h:mm a');
 
-  Set<String> _selectedTagIds = {};
-
-  @override
-  void initState() {
-    super.initState();
-    _loadNoteTags();
-  }
-
-  Future<void> _loadNoteTags() async {
-    final cubit = context.read<TagsCubit>();
-    final ids = await cubit.getTagIdsForNote(widget.note.id);
-    if (mounted) setState(() => _selectedTagIds = ids.toSet());
-  }
-
-  Future<void> _toggleTag(String tagId) async {
-    final updated = Set<String>.from(_selectedTagIds);
-    if (updated.contains(tagId)) {
-      updated.remove(tagId);
-    } else {
-      updated.add(tagId);
-    }
-    setState(() => _selectedTagIds = updated);
-    await context.read<TagsCubit>().setTagsForNote(
-      widget.note.id,
-      updated.toList(),
-    );
-  }
-
-  Future<void> _addTag() async {
-    final result = await showEditBottomSheet(
-      context: context,
-      title: 'New tag',
-      hintText: 'Tag name',
-      maxLines: 1,
-      minLines: 1,
-      saveLabel: 'Create',
-    );
-    if (result != null && mounted) {
-      final cubit = context.read<TagsCubit>();
-      await cubit.create(result);
-      // Auto-select the newly created tag
-      final newTag = cubit.state.tags
-          .where((t) => t.name == result)
-          .firstOrNull;
-      if (newTag != null) {
-        await _toggleTag(newTag.id);
-      }
-    }
-  }
-
   @override
   Widget build(BuildContext context) {
     final t = context.obsidian;
@@ -463,7 +423,7 @@ class _SummaryTabState extends State<_SummaryTab> {
         ),
         const SizedBox(height: AppSpacing.sm),
         GestureDetector(
-          onTap: () => _editTitle(context),
+          onTap: () => showRenameNoteSheet(context, widget.note),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -485,16 +445,7 @@ class _SummaryTabState extends State<_SummaryTab> {
           ),
         ),
         const SizedBox(height: AppSpacing.base),
-        BlocBuilder<TagsCubit, TagsState>(
-          builder: (context, tagsState) {
-            return TagChips(
-              tags: tagsState.tags,
-              selectedIds: _selectedTagIds,
-              onToggle: _toggleTag,
-              onAdd: _addTag,
-            );
-          },
-        ),
+        NoteTagsSection(noteId: widget.note.id),
         if (widget.analysis?.shortSummary != null) ...[
           const SizedBox(height: AppSpacing.lg),
           GestureDetector(
@@ -575,20 +526,6 @@ class _SummaryTabState extends State<_SummaryTab> {
       context.read<NoteDetailBloc>().add(
         NoteDetailEvent.loadRequested(widget.note.id),
       );
-    }
-  }
-
-  Future<void> _editTitle(BuildContext context) async {
-    final result = await showEditBottomSheet(
-      context: context,
-      title: 'Rename note',
-      initialValue: widget.note.title,
-      hintText: 'Title',
-      maxLines: 2,
-      minLines: 1,
-    );
-    if (result != null && context.mounted) {
-      context.read<NoteDetailBloc>().add(NoteDetailEvent.titleUpdated(result));
     }
   }
 
@@ -867,7 +804,9 @@ class _CollapsibleAnalysisCardState extends State<_CollapsibleAnalysisCard> {
   Future<void> _edit(BuildContext context) async {
     final result = await showEditBottomSheet(
       context: context,
-      title: 'Edit: ${widget.entry.label.toLowerCase()}',
+      title: AppLocalizations.of(
+        context,
+      )!.meetingEditField(widget.entry.label.toLowerCase()),
       initialValue: widget.entry.value,
     );
     if (result != null && context.mounted) {
@@ -1118,17 +1057,21 @@ class _ShareMenuButton extends StatelessWidget {
   final AudioNoteTranscript? transcript;
   final StartupAnalysis? analysis;
 
-  String get _formatted => NoteShareFormatter.format(
-    note: note,
-    transcript: transcript,
-    analysis: analysis,
-  );
-
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    final meeting = analysis?.meetingSummary;
+    String formatted() => meeting != null
+        ? MeetingShareFormatter.format(note: note, summary: meeting, l10n: l10n)
+        : NoteShareFormatter.format(
+            note: note,
+            transcript: transcript,
+            analysis: analysis,
+          );
     final canExportPlan =
-        analysis != null && PlanExportFormatter.hasExportableContent(analysis!);
+        meeting == null &&
+        analysis != null &&
+        PlanExportFormatter.hasExportableContent(analysis!);
 
     return PopupMenuButton<String>(
       icon: const Icon(Icons.ios_share_rounded),
@@ -1140,14 +1083,14 @@ class _ShareMenuButton extends StatelessWidget {
               await showPlanExportSheet(context: context, analysis: analysis!);
             }
           case 'copy':
-            await Clipboard.setData(ClipboardData(text: _formatted));
+            await Clipboard.setData(ClipboardData(text: formatted()));
             if (context.mounted) {
               ScaffoldMessenger.of(
                 context,
               ).showSnackBar(SnackBar(content: Text(l10n.copiedToClipboard)));
             }
           case 'share':
-            await SharePlus.instance.share(ShareParams(text: _formatted));
+            await SharePlus.instance.share(ShareParams(text: formatted()));
         }
       },
       itemBuilder: (_) => [

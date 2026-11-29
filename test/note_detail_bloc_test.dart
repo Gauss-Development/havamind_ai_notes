@@ -4,7 +4,10 @@ import 'package:mocktail/mocktail.dart';
 import 'package:sample/core/error/failure.dart';
 import 'package:sample/features/audio_notes/domain/entities/audio_note.dart';
 import 'package:sample/features/audio_notes/domain/entities/audio_note_status.dart';
+import 'package:sample/features/audio_notes/domain/entities/meeting_summary.dart';
+import 'package:sample/features/audio_notes/domain/entities/startup_analysis.dart';
 import 'package:sample/features/audio_notes/domain/repositories/audio_notes_repository.dart';
+import 'package:sample/features/audio_notes/domain/usecases/change_meeting_type_usecase.dart';
 import 'package:sample/features/audio_notes/domain/usecases/delete_audio_note_usecase.dart';
 import 'package:sample/features/audio_notes/domain/usecases/get_audio_note_usecase.dart';
 import 'package:sample/features/audio_notes/domain/usecases/get_note_analysis_usecase.dart';
@@ -47,6 +50,7 @@ void main() {
       updateNoteTitle: UpdateNoteTitleUseCase(repo),
       requestProcessing: RequestProcessingUseCase(repo),
       watchNote: WatchAudioNoteUseCase(repo),
+      changeMeetingType: ChangeMeetingTypeUseCase(repo),
       noteId: 'n1',
     );
   });
@@ -121,6 +125,118 @@ void main() {
           ),
         ),
       ]),
+    );
+  });
+
+  group('meeting type change', () {
+    final completed = AudioNote(
+      id: 'n1',
+      userId: 'u1',
+      title: 't',
+      audioPath: null,
+      durationSeconds: 5,
+      status: AudioNoteStatus.completed,
+      createdAt: DateTime.utc(2025),
+      updatedAt: DateTime.utc(2025),
+      meetingType: MeetingType.workMeeting,
+    );
+    final analysis = StartupAnalysis(
+      id: 'a1',
+      audioNoteId: 'n1',
+      userId: 'u1',
+      createdAt: DateTime.utc(2025),
+      meetingSummary: const MeetingSummary(summary: 's'),
+    );
+
+    setUpAll(() {
+      registerFallbackValue(MeetingType.other);
+    });
+
+    Future<void> loadCompleted() async {
+      await bloc.close();
+      when(() => repo.getNote('n1')).thenAnswer((_) async => Right(completed));
+      when(
+        () => repo.getTranscript('n1'),
+      ).thenAnswer((_) async => const Right(null));
+      when(
+        () => repo.getAnalysis('n1'),
+      ).thenAnswer((_) async => Right(analysis));
+      bloc = NoteDetailBloc(
+        getAudioNote: GetAudioNoteUseCase(repo),
+        deleteAudioNote: DeleteAudioNoteUseCase(repo),
+        getTranscript: GetNoteTranscriptUseCase(repo),
+        getAnalysis: GetNoteAnalysisUseCase(repo),
+        updateAnalysisField: UpdateAnalysisFieldUseCase(repo),
+        updateNoteTitle: UpdateNoteTitleUseCase(repo),
+        requestProcessing: RequestProcessingUseCase(repo),
+        watchNote: WatchAudioNoteUseCase(repo),
+        changeMeetingType: ChangeMeetingTypeUseCase(repo),
+        noteId: 'n1',
+      );
+      await bloc.stream.firstWhere(
+        (s) => s.maybeWhen(loaded: (_, _, _) => true, orElse: () => false),
+      );
+    }
+
+    bool isLoadedWith(NoteDetailState s, AudioNoteStatus status) => s.maybeWhen(
+      loaded: (note, _, a) =>
+          note.status == status &&
+          note.meetingType == MeetingType.workMeeting &&
+          a == analysis,
+      orElse: () => false,
+    );
+
+    test(
+      'success: shows processing and calls the server with the type',
+      () async {
+        await loadCompleted();
+        when(
+          () => repo.changeMeetingType(noteId: 'n1', type: MeetingType.pitch),
+        ).thenAnswer((_) async => const Right(unit));
+
+        bloc.add(
+          const NoteDetailEvent.meetingTypeChangeRequested(MeetingType.pitch),
+        );
+
+        await expectLater(
+          bloc.stream,
+          emits(
+            predicate<NoteDetailState>(
+              (s) => isLoadedWith(s, AudioNoteStatus.processingAnalysis),
+            ),
+          ),
+        );
+        verify(
+          () => repo.changeMeetingType(noteId: 'n1', type: MeetingType.pitch),
+        ).called(1);
+      },
+    );
+
+    test(
+      'failure: snackbar failure, then the original note is restored',
+      () async {
+        await loadCompleted();
+        when(
+          () => repo.changeMeetingType(noteId: 'n1', type: MeetingType.pitch),
+        ).thenAnswer((_) async => const Left(ServerFailure('NO_TRANSCRIPT')));
+
+        bloc.add(
+          const NoteDetailEvent.meetingTypeChangeRequested(MeetingType.pitch),
+        );
+
+        await expectLater(
+          bloc.stream,
+          emitsInOrder([
+            predicate<NoteDetailState>(
+              (s) => isLoadedWith(s, AudioNoteStatus.processingAnalysis),
+            ),
+            const NoteDetailState.failure('NO_TRANSCRIPT'),
+            predicate<NoteDetailState>(
+              (s) => isLoadedWith(s, AudioNoteStatus.completed),
+            ),
+          ]),
+        );
+      },
     );
   });
 }

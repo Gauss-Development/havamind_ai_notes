@@ -1112,4 +1112,52 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get thesisVoicePromptEyebrow => 'ANSWER THIS';
+
+  @override
+  String get meetingNewTag => 'New tag';
+
+  @override
+  String get meetingTagNameHint => 'Tag name';
+
+  @override
+  String get meetingCreateTag => 'Create';
+
+  @override
+  String get meetingTitleHint => 'Title';
+
+  @override
+  String meetingEditField(String field) {
+    return 'Edit: $field';
+  }
+
+  @override
+  String get meetingTypeWorkMeeting => 'Work meeting';
+
+  @override
+  String get meetingTypePitch => 'Pitch';
+
+  @override
+  String get meetingTypeClientMeeting => 'Client meeting';
+
+  @override
+  String get meetingTypeOther => 'Other';
+
+  @override
+  String get meetingChangeType => 'Meeting type';
+
+  @override
+  String get meetingChangeTypeHint =>
+      'The summary will be rebuilt from the transcript.';
+
+  @override
+  String get meetingSummary => 'Summary';
+
+  @override
+  String get meetingTakeaways => 'Takeaways';
+
+  @override
+  String get meetingTopics => 'What was discussed';
+
+  @override
+  String get meetingTranscript => 'Transcript';
 }

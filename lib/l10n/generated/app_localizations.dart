@@ -2089,6 +2089,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'ANSWER THIS'**
   String get thesisVoicePromptEyebrow;
+
+  /// No description provided for @meetingNewTag.
+  ///
+  /// In en, this message translates to:
+  /// **'New tag'**
+  String get meetingNewTag;
+
+  /// No description provided for @meetingTagNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tag name'**
+  String get meetingTagNameHint;
+
+  /// No description provided for @meetingCreateTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Create'**
+  String get meetingCreateTag;
+
+  /// No description provided for @meetingTitleHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get meetingTitleHint;
+
+  /// No description provided for @meetingEditField.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit: {field}'**
+  String meetingEditField(String field);
+
+  /// No description provided for @meetingTypeWorkMeeting.
+  ///
+  /// In en, this message translates to:
+  /// **'Work meeting'**
+  String get meetingTypeWorkMeeting;
+
+  /// No description provided for @meetingTypePitch.
+  ///
+  /// In en, this message translates to:
+  /// **'Pitch'**
+  String get meetingTypePitch;
+
+  /// No description provided for @meetingTypeClientMeeting.
+  ///
+  /// In en, this message translates to:
+  /// **'Client meeting'**
+  String get meetingTypeClientMeeting;
+
+  /// No description provided for @meetingTypeOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get meetingTypeOther;
+
+  /// No description provided for @meetingChangeType.
+  ///
+  /// In en, this message translates to:
+  /// **'Meeting type'**
+  String get meetingChangeType;
+
+  /// No description provided for @meetingChangeTypeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The summary will be rebuilt from the transcript.'**
+  String get meetingChangeTypeHint;
+
+  /// No description provided for @meetingSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Summary'**
+  String get meetingSummary;
+
+  /// No description provided for @meetingTakeaways.
+  ///
+  /// In en, this message translates to:
+  /// **'Takeaways'**
+  String get meetingTakeaways;
+
+  /// No description provided for @meetingTopics.
+  ///
+  /// In en, this message translates to:
+  /// **'What was discussed'**
+  String get meetingTopics;
+
+  /// No description provided for @meetingTranscript.
+  ///
+  /// In en, this message translates to:
+  /// **'Transcript'**
+  String get meetingTranscript;
 }
 
 class _AppLocalizationsDelegate

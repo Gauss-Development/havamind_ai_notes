@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:sample/features/audio_notes/domain/entities/meeting_summary.dart';
 import 'package:sample/features/audio_notes/domain/entities/startup_analysis.dart';
 
 class StartupAnalysisMapper {
@@ -22,8 +23,50 @@ class StartupAnalysisMapper {
       technicalComplexityScore: (row['technical_complexity_score'] as num?)
           ?.toInt(),
       createdAt: DateTime.parse(row['created_at'] as String),
+      meetingSummary: parseMeetingSummary(row['meeting_summary']),
     );
   }
+
+  /// Tolerant: anything that is not a JSON object → null; missing arrays → [];
+  /// non-string list entries and malformed sections are skipped.
+  static MeetingSummary? parseMeetingSummary(dynamic value) {
+    if (value is String) {
+      try {
+        value = jsonDecode(value);
+      } catch (_) {
+        return null;
+      }
+    }
+    if (value is! Map) return null;
+    return MeetingSummary(
+      meetingType: MeetingType.fromId(value['meeting_type']),
+      title: _str(value['title']),
+      summary: _str(value['summary']),
+      takeaways: _strings(value['takeaways']),
+      topics: _sections(value['topics'], 'points'),
+      blocks: _sections(value['blocks'], 'items'),
+    );
+  }
+
+  static String _str(dynamic v) => v is String ? v.trim() : '';
+
+  static List<String> _strings(dynamic v) => v is List
+      ? [
+          for (final e in v)
+            if (e is String && e.trim().isNotEmpty) e.trim(),
+        ]
+      : const [];
+
+  static List<MeetingSection> _sections(dynamic v, String itemsKey) => v is List
+      ? [
+          for (final e in v)
+            if (e is Map)
+              MeetingSection(
+                title: _str(e['title']),
+                items: _strings(e[itemsKey]),
+              ),
+        ]
+      : const [];
 
   static List<String>? _parseQuestions(dynamic value) {
     if (value == null) return null;
