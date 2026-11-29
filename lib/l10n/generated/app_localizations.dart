@@ -2089,6 +2089,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'ANSWER THIS'**
   String get thesisVoicePromptEyebrow;
+
+  /// No description provided for @flowRecordingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Meeting recording'**
+  String get flowRecordingTitle;
+
+  /// No description provided for @flowGetSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Get summary'**
+  String get flowGetSummary;
+
+  /// No description provided for @flowEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your meetings will live here'**
+  String get flowEmptyTitle;
+
+  /// No description provided for @flowEmptySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Record a meeting and a minute later get a short summary with key takeaways, ready to share.'**
+  String get flowEmptySubtitle;
+
+  /// No description provided for @flowEmptyTranscriptTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-transcribed'**
+  String get flowEmptyTranscriptTitle;
+
+  /// No description provided for @flowEmptyTranscriptSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Speech turns into searchable text.'**
+  String get flowEmptyTranscriptSubtitle;
+
+  /// No description provided for @flowEmptySummaryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Meeting summary'**
+  String get flowEmptySummaryTitle;
+
+  /// No description provided for @flowEmptySummarySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Key takeaways and what was discussed.'**
+  String get flowEmptySummarySubtitle;
+
+  /// No description provided for @flowEmptyFavoritesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Favorites'**
+  String get flowEmptyFavoritesTitle;
+
+  /// No description provided for @flowEmptyFavoritesSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pin meetings you want to find fast.'**
+  String get flowEmptyFavoritesSubtitle;
 }
 
 class _AppLocalizationsDelegate

@@ -1112,4 +1112,38 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get thesisVoicePromptEyebrow => 'ANSWER THIS';
+
+  @override
+  String get flowRecordingTitle => 'Meeting recording';
+
+  @override
+  String get flowGetSummary => 'Get summary';
+
+  @override
+  String get flowEmptyTitle => 'Your meetings will live here';
+
+  @override
+  String get flowEmptySubtitle =>
+      'Record a meeting and a minute later get a short summary with key takeaways, ready to share.';
+
+  @override
+  String get flowEmptyTranscriptTitle => 'Auto-transcribed';
+
+  @override
+  String get flowEmptyTranscriptSubtitle =>
+      'Speech turns into searchable text.';
+
+  @override
+  String get flowEmptySummaryTitle => 'Meeting summary';
+
+  @override
+  String get flowEmptySummarySubtitle =>
+      'Key takeaways and what was discussed.';
+
+  @override
+  String get flowEmptyFavoritesTitle => 'Favorites';
+
+  @override
+  String get flowEmptyFavoritesSubtitle =>
+      'Pin meetings you want to find fast.';
 }

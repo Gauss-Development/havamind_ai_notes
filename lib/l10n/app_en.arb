@@ -437,5 +437,15 @@
   "thesisSeeTranscript": "Open the note transcript",
   "thesisResultDone": "Back to Home",
   "thesisApplyPending": "The thesis is still catching up with this debrief.",
-  "thesisVoicePromptEyebrow": "ANSWER THIS"
+  "thesisVoicePromptEyebrow": "ANSWER THIS",
+  "flowRecordingTitle": "Meeting recording",
+  "flowGetSummary": "Get summary",
+  "flowEmptyTitle": "Your meetings will live here",
+  "flowEmptySubtitle": "Record a meeting and a minute later get a short summary with key takeaways, ready to share.",
+  "flowEmptyTranscriptTitle": "Auto-transcribed",
+  "flowEmptyTranscriptSubtitle": "Speech turns into searchable text.",
+  "flowEmptySummaryTitle": "Meeting summary",
+  "flowEmptySummarySubtitle": "Key takeaways and what was discussed.",
+  "flowEmptyFavoritesTitle": "Favorites",
+  "flowEmptyFavoritesSubtitle": "Pin meetings you want to find fast."
 }

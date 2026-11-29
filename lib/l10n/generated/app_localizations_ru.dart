@@ -1117,4 +1117,37 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get thesisVoicePromptEyebrow => 'ОТВЕТЬТЕ';
+
+  @override
+  String get flowRecordingTitle => 'Запись встречи';
+
+  @override
+  String get flowGetSummary => 'Получить итоги';
+
+  @override
+  String get flowEmptyTitle => 'Здесь будут ваши встречи';
+
+  @override
+  String get flowEmptySubtitle =>
+      'Запишите встречу — через минуту получите короткий итог с главными выводами, который удобно переслать.';
+
+  @override
+  String get flowEmptyTranscriptTitle => 'Автоматическая расшифровка';
+
+  @override
+  String get flowEmptyTranscriptSubtitle =>
+      'Речь превращается в текст, по которому можно искать.';
+
+  @override
+  String get flowEmptySummaryTitle => 'Итоги встречи';
+
+  @override
+  String get flowEmptySummarySubtitle => 'Главные выводы и о чём говорили.';
+
+  @override
+  String get flowEmptyFavoritesTitle => 'Избранное';
+
+  @override
+  String get flowEmptyFavoritesSubtitle =>
+      'Закрепляйте встречи, к которым вернётесь.';
 }

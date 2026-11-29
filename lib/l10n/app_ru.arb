@@ -402,5 +402,15 @@
   "thesisSeeTranscript": "Открыть транскрипт заметки",
   "thesisResultDone": "На главную",
   "thesisApplyPending": "Тезис ещё догоняет этот дебриф.",
-  "thesisVoicePromptEyebrow": "ОТВЕТЬТЕ"
+  "thesisVoicePromptEyebrow": "ОТВЕТЬТЕ",
+  "flowRecordingTitle": "Запись встречи",
+  "flowGetSummary": "Получить итоги",
+  "flowEmptyTitle": "Здесь будут ваши встречи",
+  "flowEmptySubtitle": "Запишите встречу — через минуту получите короткий итог с главными выводами, который удобно переслать.",
+  "flowEmptyTranscriptTitle": "Автоматическая расшифровка",
+  "flowEmptyTranscriptSubtitle": "Речь превращается в текст, по которому можно искать.",
+  "flowEmptySummaryTitle": "Итоги встречи",
+  "flowEmptySummarySubtitle": "Главные выводы и о чём говорили.",
+  "flowEmptyFavoritesTitle": "Избранное",
+  "flowEmptyFavoritesSubtitle": "Закрепляйте встречи, к которым вернётесь."
 }
