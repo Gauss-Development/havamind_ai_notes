@@ -16,6 +16,10 @@ const int kMaxRefinementRounds = 5;
 /// 32 kbps mono AAC, 90 min ≈ 22 MB — under the 25 MB transcription limit.
 const int kMaxRecordingDurationSeconds = 5400;
 
+/// Voice refinement of a legacy plan stays short: refine-plan transcribes and
+/// answers synchronously, so a long take would hit the gateway timeout.
+const int kMaxRefinementRecordingSeconds = 600;
+
 /// UI hint for a customer-discovery / debrief take. Not a hard stop;
 /// [kMaxRecordingDurationSeconds] remains the recorder ceiling.
 const int kDebriefSuggestedDurationSeconds = 120; // ~2 min

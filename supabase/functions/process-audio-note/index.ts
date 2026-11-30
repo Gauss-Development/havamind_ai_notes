@@ -314,6 +314,21 @@ Deno.serve(async (req: Request) => {
   // Whole meetings take minutes to transcribe and summarize: answer right
   // away and let the client follow `status` over realtime instead of
   // holding the request open past the gateway timeout.
+  // If the runtime kills the worker mid-run (wall-clock / CPU limit), the
+  // catch below never runs: mark the note failed so it doesn't spin forever
+  // and stops counting toward quota. The audio is still in Storage for retry.
+  const onUnload = () => {
+    supabase
+      .from("audio_notes")
+      .update({
+        status: "failed",
+        last_processing_error: "Processing was interrupted. Please retry.",
+      })
+      .eq("id", audioNoteId)
+      .then(() => {}, () => {});
+  };
+  addEventListener("beforeunload", onUnload);
+
   const processing = (async () => {
     try {
       const { error: stErr } = await supabase
@@ -536,7 +551,7 @@ Deno.serve(async (req: Request) => {
 
       return;
     }
-  })();
+  })().finally(() => removeEventListener("beforeunload", onUnload));
   EdgeRuntime.waitUntil(processing);
 
   return jsonResponse({ ok: true, status: "processing" }, 202);

@@ -212,7 +212,7 @@ class _RefinementRecordingView extends StatelessWidget {
                   ),
                   const SizedBox(height: AppSpacing.lg),
                   Text(
-                    l10n.maxMinutes(kMaxRecordingDurationSeconds ~/ 60),
+                    l10n.maxMinutes(kMaxRefinementRecordingSeconds ~/ 60),
                     textAlign: TextAlign.center,
                     style: theme.textTheme.bodySmall?.copyWith(
                       color: t.onSurfaceVariant.withValues(alpha: 0.6),
