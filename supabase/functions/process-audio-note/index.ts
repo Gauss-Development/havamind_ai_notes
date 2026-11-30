@@ -11,13 +11,18 @@ import {
   normalizeMeetingSummary,
 } from "./meeting.ts";
 
+// Supabase Edge Runtime global (background tasks); declared for local `deno check`.
+declare const EdgeRuntime: { waitUntil(promise: Promise<unknown>): void };
+
 const corsHeaders: Record<string, string> = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers":
     "authorization, x-client-info, apikey, content-type",
 };
 
-const TRANSCRIBE_MODEL = "gpt-4o-mini-transcribe";
+// whisper-1: gpt-4o-mini-transcribe caps input at 1500 s and output at ~2k
+// tokens, which silently truncates meetings after ~10 minutes.
+const TRANSCRIBE_MODEL = "whisper-1";
 const CHAT_MODEL = "gpt-4o-mini";
 
 // Tier → monthly recording-time budget, in seconds.
@@ -306,227 +311,235 @@ Deno.serve(async (req: Request) => {
     );
   }
 
-  try {
-    const { error: stErr } = await supabase
-      .from("audio_notes")
-      .update({ status: "processing_transcription", last_processing_error: null })
-      .eq("id", audioNoteId);
-    if (stErr) throw new Error(stErr.message);
-
-    const { data: fileData, error: dlErr } = await supabase.storage
-      .from("audio-notes")
-      .download(note.audio_path);
-    if (dlErr || !fileData) {
-      throw new Error(dlErr?.message ?? "Failed to download audio");
-    }
-
-    const ab = await fileData.arrayBuffer();
-    const bytes = new Uint8Array(ab);
-
-    // Whisper API rejects payloads above 25 MB with HTTP 413 and a
-    // generic error blob. Pre-check here so the user sees a clear,
-    // actionable message instead of "Request Entity Too Large" surfaced
-    // from OpenAI.
-    const MAX_WHISPER_BYTES = 25 * 1024 * 1024;
-    if (bytes.byteLength > MAX_WHISPER_BYTES) {
-      throw new Error(
-        "Recording is too long for transcription. Please record a " +
-          "shorter clip (under ~10 minutes / 25 MB).",
-      );
-    }
-
-    // Server-authoritative recording length: read it from the audio container
-    // instead of trusting the client-supplied `duration_seconds` that the
-    // quota gate sums. A tampered client could otherwise send 0 to record for
-    // free. Falls back to the client value only if the atom can't be parsed.
-    const measuredDuration = readMp4DurationSeconds(bytes);
-    if (
-      measuredDuration != null && Number.isFinite(measuredDuration) &&
-      measuredDuration >= 0
-    ) {
-      const clamped = Math.min(measuredDuration, 24 * 60 * 60);
-      const { error: durErr } = await supabase
+  // Whole meetings take minutes to transcribe and summarize: answer right
+  // away and let the client follow `status` over realtime instead of
+  // holding the request open past the gateway timeout.
+  const processing = (async () => {
+    try {
+      const { error: stErr } = await supabase
         .from("audio_notes")
-        .update({ duration_seconds: clamped })
+        .update({ status: "processing_transcription", last_processing_error: null })
         .eq("id", audioNoteId);
-      if (durErr) {
-        console.error("duration_seconds override failed:", durErr.message);
+      if (stErr) throw new Error(stErr.message);
+
+      const { data: fileData, error: dlErr } = await supabase.storage
+        .from("audio-notes")
+        .download(note.audio_path);
+      if (dlErr || !fileData) {
+        throw new Error(dlErr?.message ?? "Failed to download audio");
       }
-    } else {
-      console.warn(
-        `Could not measure audio duration server-side for note ${audioNoteId}; keeping client value`,
-      );
-    }
 
-    const fileName = note.audio_path.split("/").pop() ?? "recording.m4a";
+      const ab = await fileData.arrayBuffer();
+      const bytes = new Uint8Array(ab);
 
-    const form = new FormData();
-    const blob = new Blob([bytes], { type: "audio/m4a" });
-    form.append("file", blob, fileName);
-    form.append("model", TRANSCRIBE_MODEL);
-    form.append("response_format", "json");
+      // Whisper API rejects payloads above 25 MB with HTTP 413 and a
+      // generic error blob. Pre-check here so the user sees a clear,
+      // actionable message instead of "Request Entity Too Large" surfaced
+      // from OpenAI.
+      const MAX_WHISPER_BYTES = 25 * 1024 * 1024;
+      if (bytes.byteLength > MAX_WHISPER_BYTES) {
+        throw new Error(
+          "Recording is too large for transcription (over 25 MB). " +
+            "Please record a shorter meeting.",
+        );
+      }
 
-    const trRes = await fetch("https://api.openai.com/v1/audio/transcriptions", {
-      method: "POST",
-      headers: { Authorization: `Bearer ${openaiKey}` },
-      body: form,
-    });
-    const trJson = (await trRes.json()) as {
-      text?: string;
-      error?: { message?: string };
-    };
-    if (!trRes.ok) {
-      throw new Error(
-        trJson.error?.message ?? `Transcription failed (${trRes.status})`,
-      );
-    }
-    const transcriptText = extractTranscriptText(trJson);
-    if (!transcriptText) {
-      throw new Error(
-        `Empty or unexpected transcription response: ${JSON.stringify(trJson).slice(0, 400)}`,
-      );
-    }
+      // Server-authoritative recording length: read it from the audio container
+      // instead of trusting the client-supplied `duration_seconds` that the
+      // quota gate sums. A tampered client could otherwise send 0 to record for
+      // free. Falls back to the client value only if the atom can't be parsed.
+      const measuredDuration = readMp4DurationSeconds(bytes);
+      if (
+        measuredDuration != null && Number.isFinite(measuredDuration) &&
+        measuredDuration >= 0
+      ) {
+        const clamped = Math.min(measuredDuration, 24 * 60 * 60);
+        const { error: durErr } = await supabase
+          .from("audio_notes")
+          .update({ duration_seconds: clamped })
+          .eq("id", audioNoteId);
+        if (durErr) {
+          console.error("duration_seconds override failed:", durErr.message);
+        }
+      } else {
+        console.warn(
+          `Could not measure audio duration server-side for note ${audioNoteId}; keeping client value`,
+        );
+      }
 
-    const { error: upTrErr } = await supabase.from("audio_note_transcripts")
-      .upsert(
-        {
-          audio_note_id: audioNoteId,
-          user_id: note.user_id,
-          transcript_text: transcriptText,
-        },
-        { onConflict: "audio_note_id" },
-      );
-    if (upTrErr) throw new Error(upTrErr.message);
+      const fileName = note.audio_path.split("/").pop() ?? "recording.m4a";
 
-    const { error: st2Err } = await supabase
-      .from("audio_notes")
-      .update({ status: "processing_analysis" })
-      .eq("id", audioNoteId);
-    if (st2Err) throw new Error(st2Err.message);
+      const form = new FormData();
+      const blob = new Blob([bytes], { type: "audio/m4a" });
+      form.append("file", blob, fileName);
+      form.append("model", TRANSCRIBE_MODEL);
+      form.append("response_format", "json");
 
-    let listTitle: string;
-    let meetingType: MeetingType | null = null;
-    if (meetingFormat) {
-      const meeting = await analyzeAndSaveMeeting(
-        supabase,
-        openaiKey,
-        note,
-        transcriptText,
-        null,
-      );
-      meetingType = meeting.meeting_type;
-      listTitle = deriveNoteTitle(meeting.title, meeting.summary, transcriptText);
-    } else {
-      const analysisPrompt = buildAnalysisPrompt(
-        note.template_id,
-        transcriptText,
-      );
-
-      const chatRes = await fetch("https://api.openai.com/v1/chat/completions", {
+      const trRes = await fetch("https://api.openai.com/v1/audio/transcriptions", {
         method: "POST",
-        headers: {
-          Authorization: `Bearer ${openaiKey}`,
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          model: CHAT_MODEL,
-          messages: [{ role: "user", content: analysisPrompt }],
-          response_format: { type: "json_object" },
-          temperature: 0.3,
-        }),
+        headers: { Authorization: `Bearer ${openaiKey}` },
+        body: form,
       });
-      const chatJson = (await chatRes.json()) as {
-        choices?: { message?: { content?: string } }[];
+      const trJson = (await trRes.json()) as {
+        text?: string;
         error?: { message?: string };
       };
-      if (!chatRes.ok) {
+      if (!trRes.ok) {
         throw new Error(
-          chatJson.error?.message ?? `Chat completion failed (${chatRes.status})`,
+          trJson.error?.message ?? `Transcription failed (${trRes.status})`,
         );
       }
-      const rawContent = chatJson.choices?.[0]?.message?.content ?? "{}";
-      let parsed: AnalysisJson;
-      try {
-        parsed = JSON.parse(rawContent) as AnalysisJson;
-      } catch {
-        throw new Error("AI returned invalid JSON");
-      }
-
-      const { error: upAnErr } = await supabase.from("startup_analyses").upsert(
-        {
-          audio_note_id: audioNoteId,
-          user_id: note.user_id,
-          short_summary: parsed.summary ?? "",
-          startup_title: parsed.startup_title ?? "",
-          problem: parsed.problem ?? "",
-          solution: parsed.solution ?? "",
-          target_audience: parsed.target_audience ?? "",
-          business_model: parsed.business_model ?? "",
-          key_metrics: parsed.key_metrics ?? "",
-          advantages: parsed.advantages ?? "",
-          risks_gaps: parsed.risks_gaps ?? "",
-          follow_up_questions: parsed.follow_up_questions ?? [],
-          market_potential_score: parsed.market_potential_score ?? 0,
-          technical_complexity_score: parsed.technical_complexity_score ?? 0,
-          raw_ai_response: parsed,
-        },
-        { onConflict: "audio_note_id" },
-      );
-      if (upAnErr) throw new Error(upAnErr.message);
-
-      listTitle = deriveNoteTitle(
-        parsed.startup_title,
-        parsed.summary,
-        transcriptText,
-      );
-    }
-
-    const { error: doneErr } = await supabase
-      .from("audio_notes")
-      .update({
-        status: "completed",
-        last_processing_error: null,
-        ...(listTitle ? { title: listTitle } : {}),
-        ...(meetingType ? { meeting_type: meetingType } : {}),
-      })
-      .eq("id", audioNoteId);
-    if (doneErr) throw new Error(doneErr.message);
-
-    // Ephemeral storage: the bucket is a staging area for the processing
-    // pipeline, not a media library. Once a note is completed the transcript
-    // and analysis are the durable artifacts, so the raw audio blob is
-    // deleted and `audio_path` is nulled. We remove the blob first and only
-    // null the column on success — a transient removal failure therefore
-    // leaves a recoverable reference for retry/cleanup instead of orphaning
-    // the object forever.
-    await cleanupAudioBlob(supabase, audioNoteId, note.audio_path);
-
-    // The note stays an event on the concept. Rewriting the speech is a
-    // separate confirmed call, never a side effect of transcription.
-    // Meeting notes don't feed the (hidden) concept.
-    if (!meetingFormat) {
-      try {
-        await linkNoteToUserThesis(supabase, note.user_id, audioNoteId);
-      } catch (e) {
-        console.error(
-          "[process-audio-note] thesis_id attach failed:",
-          e instanceof Error ? e.message : String(e),
+      const transcriptText = extractTranscriptText(trJson);
+      if (!transcriptText) {
+        throw new Error(
+          `Empty or unexpected transcription response: ${JSON.stringify(trJson).slice(0, 400)}`,
         );
       }
+
+      const { error: upTrErr } = await supabase.from("audio_note_transcripts")
+        .upsert(
+          {
+            audio_note_id: audioNoteId,
+            user_id: note.user_id,
+            transcript_text: transcriptText,
+          },
+          { onConflict: "audio_note_id" },
+        );
+      if (upTrErr) throw new Error(upTrErr.message);
+
+      const { error: st2Err } = await supabase
+        .from("audio_notes")
+        .update({ status: "processing_analysis" })
+        .eq("id", audioNoteId);
+      if (st2Err) throw new Error(st2Err.message);
+
+      let listTitle: string;
+      let meetingType: MeetingType | null = null;
+      if (meetingFormat) {
+        const meeting = await analyzeAndSaveMeeting(
+          supabase,
+          openaiKey,
+          note,
+          transcriptText,
+          null,
+        );
+        meetingType = meeting.meeting_type;
+        listTitle = deriveNoteTitle(meeting.title, meeting.summary, transcriptText);
+      } else {
+        const analysisPrompt = buildAnalysisPrompt(
+          note.template_id,
+          transcriptText,
+        );
+
+        const chatRes = await fetch("https://api.openai.com/v1/chat/completions", {
+          method: "POST",
+          headers: {
+            Authorization: `Bearer ${openaiKey}`,
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            model: CHAT_MODEL,
+            messages: [{ role: "user", content: analysisPrompt }],
+            response_format: { type: "json_object" },
+            temperature: 0.3,
+          }),
+        });
+        const chatJson = (await chatRes.json()) as {
+          choices?: { message?: { content?: string } }[];
+          error?: { message?: string };
+        };
+        if (!chatRes.ok) {
+          throw new Error(
+            chatJson.error?.message ?? `Chat completion failed (${chatRes.status})`,
+          );
+        }
+        const rawContent = chatJson.choices?.[0]?.message?.content ?? "{}";
+        let parsed: AnalysisJson;
+        try {
+          parsed = JSON.parse(rawContent) as AnalysisJson;
+        } catch {
+          throw new Error("AI returned invalid JSON");
+        }
+
+        const { error: upAnErr } = await supabase.from("startup_analyses").upsert(
+          {
+            audio_note_id: audioNoteId,
+            user_id: note.user_id,
+            short_summary: parsed.summary ?? "",
+            startup_title: parsed.startup_title ?? "",
+            problem: parsed.problem ?? "",
+            solution: parsed.solution ?? "",
+            target_audience: parsed.target_audience ?? "",
+            business_model: parsed.business_model ?? "",
+            key_metrics: parsed.key_metrics ?? "",
+            advantages: parsed.advantages ?? "",
+            risks_gaps: parsed.risks_gaps ?? "",
+            follow_up_questions: parsed.follow_up_questions ?? [],
+            market_potential_score: parsed.market_potential_score ?? 0,
+            technical_complexity_score: parsed.technical_complexity_score ?? 0,
+            raw_ai_response: parsed,
+          },
+          { onConflict: "audio_note_id" },
+        );
+        if (upAnErr) throw new Error(upAnErr.message);
+
+        listTitle = deriveNoteTitle(
+          parsed.startup_title,
+          parsed.summary,
+          transcriptText,
+        );
+      }
+
+      const { error: doneErr } = await supabase
+        .from("audio_notes")
+        .update({
+          status: "completed",
+          last_processing_error: null,
+          ...(listTitle ? { title: listTitle } : {}),
+          ...(meetingType ? { meeting_type: meetingType } : {}),
+        })
+        .eq("id", audioNoteId);
+      if (doneErr) throw new Error(doneErr.message);
+
+      // Ephemeral storage: the bucket is a staging area for the processing
+      // pipeline, not a media library. Once a note is completed the transcript
+      // and analysis are the durable artifacts, so the raw audio blob is
+      // deleted and `audio_path` is nulled. We remove the blob first and only
+      // null the column on success — a transient removal failure therefore
+      // leaves a recoverable reference for retry/cleanup instead of orphaning
+      // the object forever.
+      await cleanupAudioBlob(supabase, audioNoteId, note.audio_path);
+
+      // The note stays an event on the concept. Rewriting the speech is a
+      // separate confirmed call, never a side effect of transcription.
+      // Meeting notes don't feed the (hidden) concept.
+      if (!meetingFormat) {
+        try {
+          await linkNoteToUserThesis(supabase, note.user_id, audioNoteId);
+        } catch (e) {
+          console.error(
+            "[process-audio-note] thesis_id attach failed:",
+            e instanceof Error ? e.message : String(e),
+          );
+        }
+      }
+
+      return;
+    } catch (e) {
+      const msg = e instanceof Error ? e.message : String(e);
+      console.error("process-audio-note error:", msg);
+
+      await supabase
+        .from("audio_notes")
+        .update({ status: "failed", last_processing_error: msg })
+        .eq("id", audioNoteId);
+
+      return;
     }
+  })();
+  EdgeRuntime.waitUntil(processing);
 
-    return jsonResponse({ ok: true, status: "completed" }, 200);
-  } catch (e) {
-    const msg = e instanceof Error ? e.message : String(e);
-    console.error("process-audio-note error:", msg);
-
-    await supabase
-      .from("audio_notes")
-      .update({ status: "failed", last_processing_error: msg })
-      .eq("id", audioNoteId);
-
-    return jsonResponse({ error: msg }, 500);
-  }
+  return jsonResponse({ ok: true, status: "processing" }, 202);
 });
 
 function jsonResponse(body: Record<string, unknown>, status: number) {

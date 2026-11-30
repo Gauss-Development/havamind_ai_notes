@@ -12,9 +12,9 @@ const String kRefinePlanEdgeFunction = 'refine-plan';
 /// Maximum number of refinement rounds per plan (MVP, feature flag).
 const int kMaxRefinementRounds = 5;
 
-/// Maximum recording length in seconds (MVP). Technical ceiling — do not
-/// treat this as the debrief hint; see [kDebriefSuggestedDurationSeconds].
-const int kMaxRecordingDurationSeconds = 600;
+/// Maximum recording length in seconds: a whole meeting. At the recorder's
+/// 32 kbps mono AAC, 90 min ≈ 22 MB — under the 25 MB transcription limit.
+const int kMaxRecordingDurationSeconds = 5400;
 
 /// UI hint for a customer-discovery / debrief take. Not a hard stop;
 /// [kMaxRecordingDurationSeconds] remains the recorder ceiling.
