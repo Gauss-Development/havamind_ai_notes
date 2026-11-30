@@ -192,7 +192,7 @@ Deno.serve(async (req: Request) => {
   // Old app builds send no `format` and keep getting the startup analysis.
   const meetingFormat = body.format === "meeting";
   let forcedType: MeetingType | null = null;
-  if (body.meeting_type !== undefined) {
+  if (body.meeting_type != null) {
     if (!meetingFormat || !isMeetingType(body.meeting_type)) {
       return jsonResponse({ error: "Invalid meeting_type" }, 400);
     }
@@ -213,7 +213,9 @@ Deno.serve(async (req: Request) => {
 
   const { data: note, error: noteErr } = await supabase
     .from("audio_notes")
-    .select("id, user_id, audio_path, status, duration_seconds, template_id")
+    .select(
+      "id, user_id, audio_path, status, duration_seconds, template_id, meeting_type",
+    )
     .eq("id", audioNoteId)
     .maybeSingle();
 
@@ -314,6 +316,24 @@ Deno.serve(async (req: Request) => {
   // Whole meetings take minutes to transcribe and summarize: answer right
   // away and let the client follow `status` over realtime instead of
   // holding the request open past the gateway timeout.
+  // If the runtime kills the worker mid-run (wall-clock / CPU limit), the
+  // catch below never runs: mark the note failed so it doesn't spin forever
+  // and stops counting toward quota. The audio is still in Storage for retry.
+  const onUnload = () => {
+    supabase
+      .from("audio_notes")
+      .update({
+        status: "failed",
+        last_processing_error: "Processing was interrupted. Please retry.",
+      })
+      // Only a note still in the pipeline: past `completed` the audio may be
+      // gone and the note is done.
+      .in("status", ["uploaded", "processing_transcription", "processing_analysis"])
+      .eq("id", audioNoteId)
+      .then(() => {}, () => {});
+  };
+  addEventListener("beforeunload", onUnload);
+
   const processing = (async () => {
     try {
       const { error: stErr } = await supabase
@@ -536,7 +556,7 @@ Deno.serve(async (req: Request) => {
 
       return;
     }
-  })();
+  })().finally(() => removeEventListener("beforeunload", onUnload));
   EdgeRuntime.waitUntil(processing);
 
   return jsonResponse({ ok: true, status: "processing" }, 202);
@@ -653,7 +673,7 @@ async function reanalyzeMeeting(
   // deno-lint-ignore no-explicit-any
   supabase: any,
   openaiKey: string,
-  note: NoteRow & { status: string },
+  note: NoteRow & { status: string; meeting_type: string | null },
   forcedType: MeetingType,
 ): Promise<Response> {
   if (note.status !== "completed") {
@@ -661,6 +681,10 @@ async function reanalyzeMeeting(
       { error: "Note is not processed yet", code: "NOT_COMPLETED" },
       409,
     );
+  }
+  // Same type again: nothing to rebuild, don't pay for another LLM call.
+  if (note.meeting_type === forcedType) {
+    return jsonResponse({ ok: true, status: "completed" }, 200);
   }
   const { data: tr, error: trErr } = await supabase
     .from("audio_note_transcripts")
