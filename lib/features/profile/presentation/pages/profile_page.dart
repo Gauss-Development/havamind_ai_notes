@@ -10,6 +10,7 @@ import 'package:sample/features/auth/domain/entities/user_profile.dart';
 import 'package:sample/features/auth/domain/usecases/delete_account_usecase.dart';
 import 'package:sample/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:sample/features/subscription/presentation/widgets/subscription_status_card.dart';
+import 'package:sample/l10n/generated/app_localizations.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class ProfilePage extends StatelessWidget {
@@ -21,11 +22,12 @@ class ProfilePage extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = context.obsidian;
     final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context)!;
 
     return Scaffold(
       backgroundColor: t.surface,
       appBar: AppBar(
-        title: Text('Profile', style: theme.textTheme.headlineLarge),
+        title: Text(l10n.profile, style: theme.textTheme.headlineLarge),
       ),
       body: SafeArea(
         child: SingleChildScrollView(
@@ -40,7 +42,7 @@ class ProfilePage extends StatelessWidget {
             children: [
               _UserHeader(profile: profile),
               const SizedBox(height: AppSpacing.xxl),
-              const _SectionLabel(text: 'SUBSCRIPTION'),
+              _SectionLabel(text: l10n.profileSubscriptionSection),
               const SizedBox(height: AppSpacing.md),
               SubscriptionStatusCard(
                 accountDisplayName: profile.displayName,
@@ -48,7 +50,7 @@ class ProfilePage extends StatelessWidget {
                 memberSince: profile.createdAt,
               ),
               const SizedBox(height: AppSpacing.xxl),
-              const _SectionLabel(text: 'PREFERENCES'),
+              _SectionLabel(text: l10n.preferences),
               const SizedBox(height: AppSpacing.md),
               const _PreferencesCard(),
               const SizedBox(height: AppSpacing.xxl),
@@ -169,6 +171,7 @@ class _AppearanceRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = context.obsidian;
+    final l10n = AppLocalizations.of(context)!;
 
     return BlocBuilder<AppThemeCubit, ThemeMode>(
       builder: (context, mode) {
@@ -181,8 +184,8 @@ class _AppearanceRow extends StatelessWidget {
           icon: Icons.palette_rounded,
           iconBg: t.primaryContainer,
           iconColor: t.primary,
-          title: 'Appearance',
-          subtitle: isLight ? 'Light theme' : 'Dark theme',
+          title: l10n.appearance,
+          subtitle: isLight ? l10n.lightTheme : l10n.darkTheme,
           trailing: _ThemePillToggle(isLight: isLight),
         );
       },
@@ -198,6 +201,7 @@ class _ThemePillToggle extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = context.obsidian;
+    final l10n = AppLocalizations.of(context)!;
     return Container(
       padding: const EdgeInsets.all(3),
       decoration: BoxDecoration(
@@ -209,13 +213,13 @@ class _ThemePillToggle extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           _PillButton(
-            label: 'Light',
+            label: l10n.light,
             selected: isLight,
             onTap: () =>
                 context.read<AppThemeCubit>().setThemeMode(ThemeMode.light),
           ),
           _PillButton(
-            label: 'Dark',
+            label: l10n.dark,
             selected: !isLight,
             onTap: () =>
                 context.read<AppThemeCubit>().setThemeMode(ThemeMode.dark),
@@ -339,10 +343,11 @@ class _LegalLinksCard extends StatelessWidget {
     }
 
     final t = context.obsidian;
+    final l10n = AppLocalizations.of(context)!;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const _SectionLabel(text: 'LEGAL'),
+        _SectionLabel(text: l10n.profileLegalSection),
         const SizedBox(height: AppSpacing.md),
         Container(
           decoration: BoxDecoration(
@@ -357,7 +362,7 @@ class _LegalLinksCard extends StatelessWidget {
               if (privacy.isNotEmpty)
                 _LegalLinkTile(
                   icon: Icons.description_outlined,
-                  label: 'Privacy Policy',
+                  label: l10n.profilePrivacyPolicy,
                   onTap: () => _openExternalUrl(context, privacy),
                 ),
               if (privacy.isNotEmpty && terms.isNotEmpty)
@@ -365,7 +370,7 @@ class _LegalLinksCard extends StatelessWidget {
               if (terms.isNotEmpty)
                 _LegalLinkTile(
                   icon: Icons.gavel_outlined,
-                  label: 'Terms of Service',
+                  label: l10n.profileTermsOfService,
                   onTap: () => _openExternalUrl(context, terms),
                 ),
             ],
@@ -376,12 +381,13 @@ class _LegalLinksCard extends StatelessWidget {
   }
 
   Future<void> _openExternalUrl(BuildContext context, String url) async {
+    final l10n = AppLocalizations.of(context)!;
     final uri = Uri.tryParse(url);
     if (uri == null || !(uri.isScheme('https') || uri.isScheme('http'))) {
       if (!context.mounted) return;
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(const SnackBar(content: Text('Invalid link')));
+      ).showSnackBar(SnackBar(content: Text(l10n.profileInvalidLink)));
       return;
     }
     final ok = await launchUrl(uri, mode: LaunchMode.externalApplication);
@@ -389,7 +395,7 @@ class _LegalLinksCard extends StatelessWidget {
     if (!ok) {
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(const SnackBar(content: Text('Could not open link')));
+      ).showSnackBar(SnackBar(content: Text(l10n.profileCouldNotOpenLink)));
     }
   }
 }
@@ -454,6 +460,7 @@ class _LogOutButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
     final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context)!;
 
     return SizedBox(
       width: double.infinity,
@@ -461,7 +468,7 @@ class _LogOutButton extends StatelessWidget {
         onPressed: () =>
             context.read<AuthBloc>().add(const AuthEvent.signOutPressed()),
         icon: const Icon(Icons.logout_rounded, size: 20),
-        label: const Text('Log Out'),
+        label: Text(l10n.logOut),
         style: OutlinedButton.styleFrom(
           foregroundColor: colorScheme.error,
           side: BorderSide(color: colorScheme.error.withValues(alpha: 0.3)),
@@ -492,18 +499,16 @@ class _DeleteAccountButtonState extends State<_DeleteAccountButton> {
 
   Future<void> _confirmAndDelete() async {
     final colorScheme = Theme.of(context).colorScheme;
+    final l10n = AppLocalizations.of(context)!;
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Delete account?'),
-        content: const Text(
-          'This permanently deletes your account and all your notes, '
-          'transcripts and analyses. This cannot be undone.',
-        ),
+        title: Text(l10n.profileDeleteAccountTitle),
+        content: Text(l10n.profileDeleteAccountBody),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(false),
-            child: const Text('Cancel'),
+            child: Text(l10n.cancel),
           ),
           FilledButton(
             style: FilledButton.styleFrom(
@@ -511,7 +516,7 @@ class _DeleteAccountButtonState extends State<_DeleteAccountButton> {
               foregroundColor: colorScheme.onError,
             ),
             onPressed: () => Navigator.of(ctx).pop(true),
-            child: const Text('Delete'),
+            child: Text(l10n.delete),
           ),
         ],
       ),
@@ -524,7 +529,7 @@ class _DeleteAccountButtonState extends State<_DeleteAccountButton> {
     setState(() => _busy = false);
     result.fold(
       (f) => ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Could not delete account: ${f.message}')),
+        SnackBar(content: Text(l10n.profileDeleteAccountFailed(f.message))),
       ),
       // On success the session is cleared and the top-level auth listener
       // routes back to sign-in, so there is nothing more to do here.
@@ -536,6 +541,7 @@ class _DeleteAccountButtonState extends State<_DeleteAccountButton> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
+    final l10n = AppLocalizations.of(context)!;
 
     return SizedBox(
       width: double.infinity,
@@ -555,7 +561,7 @@ class _DeleteAccountButtonState extends State<_DeleteAccountButton> {
                 ),
               )
             : Text(
-                'Delete Account',
+                l10n.profileDeleteAccount,
                 style: theme.textTheme.titleSmall?.copyWith(
                   fontWeight: FontWeight.w700,
                   color: colorScheme.error,
