@@ -11,6 +11,7 @@ import 'package:sample/features/audio_notes/data/datasources/audio_notes_local_d
 import 'package:sample/features/audio_notes/data/datasources/audio_notes_remote_data_source.dart';
 import 'package:sample/features/audio_notes/data/datasources/audio_storage_data_source.dart';
 import 'package:sample/features/audio_notes/domain/entities/audio_note.dart';
+import 'package:sample/features/audio_notes/domain/entities/meeting_summary.dart';
 import 'package:sample/features/audio_notes/domain/entities/audio_note_status.dart';
 import 'package:sample/features/audio_notes/domain/entities/note_search_hit.dart';
 import 'package:sample/features/audio_notes/domain/entities/audio_note_transcript.dart';
@@ -289,6 +290,20 @@ class AudioNotesRepositoryImpl implements AudioNotesRepository {
         );
       } catch (_) {}
       return Left(ServerFailure(msg));
+    }
+  }
+
+  @override
+  Future<Either<Failure, Unit>> changeMeetingType({
+    required String noteId,
+    required MeetingType type,
+  }) async {
+    try {
+      await _remote.invokeProcessing(noteId, meetingType: type.id);
+      return const Right(unit);
+    } catch (e) {
+      // Server keeps `completed` + the old summary on failure; nothing to undo.
+      return Left(ServerFailure(_userFacingError(e)));
     }
   }
 

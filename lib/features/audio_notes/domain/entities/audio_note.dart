@@ -1,5 +1,6 @@
 import 'package:equatable/equatable.dart';
 import 'package:sample/features/audio_notes/domain/entities/audio_note_status.dart';
+import 'package:sample/features/audio_notes/domain/entities/meeting_summary.dart';
 import 'package:sample/features/audio_notes/domain/entities/recording_template.dart';
 
 class AudioNote extends Equatable {
@@ -14,6 +15,7 @@ class AudioNote extends Equatable {
     required this.updatedAt,
     this.templateId = RecordingTemplateIds.founderPitch,
     this.lastProcessingError,
+    this.meetingType,
   });
 
   final String id;
@@ -37,6 +39,9 @@ class AudioNote extends Equatable {
   /// Set when [status] is [AudioNoteStatus.failed] (Edge Function or client).
   final String? lastProcessingError;
 
+  /// Null for legacy (startup-analysis) notes and before processing.
+  final MeetingType? meetingType;
+
   @override
   List<Object?> get props => [
     id,
@@ -49,5 +54,6 @@ class AudioNote extends Equatable {
     updatedAt,
     templateId,
     lastProcessingError,
+    meetingType,
   ];
 }

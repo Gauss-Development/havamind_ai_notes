@@ -1,4 +1,5 @@
 import 'package:equatable/equatable.dart';
+import 'package:sample/features/audio_notes/domain/entities/meeting_summary.dart';
 
 enum StartupAnalysisEditableField {
   problem,
@@ -30,6 +31,7 @@ class StartupAnalysis extends Equatable {
     this.marketPotentialScore,
     this.technicalComplexityScore,
     required this.createdAt,
+    this.meetingSummary,
   });
 
   final String id;
@@ -49,6 +51,9 @@ class StartupAnalysis extends Equatable {
   final int? technicalComplexityScore;
   final DateTime createdAt;
 
+  /// Set for meeting notes; null for legacy startup-analysis notes.
+  final MeetingSummary? meetingSummary;
+
   @override
   List<Object?> get props => [
     id,
@@ -67,5 +72,6 @@ class StartupAnalysis extends Equatable {
     marketPotentialScore,
     technicalComplexityScore,
     createdAt,
+    meetingSummary,
   ];
 }

@@ -404,5 +404,20 @@
   "flowEmptySummaryTitle": "Итоги встречи",
   "flowEmptySummarySubtitle": "Главные выводы и о чём говорили.",
   "flowEmptyFavoritesTitle": "Избранное",
-  "flowEmptyFavoritesSubtitle": "Закрепляйте встречи, к которым вернётесь."
+  "flowEmptyFavoritesSubtitle": "Закрепляйте встречи, к которым вернётесь.",
+  "meetingNewTag": "Новый тег",
+  "meetingTagNameHint": "Название тега",
+  "meetingCreateTag": "Создать",
+  "meetingTitleHint": "Название",
+  "meetingEditField": "Изменить: {field}",
+  "meetingTypeWorkMeeting": "Рабочая встреча",
+  "meetingTypePitch": "Питч",
+  "meetingTypeClientMeeting": "Встреча с клиентом",
+  "meetingTypeOther": "Другое",
+  "meetingChangeType": "Тип встречи",
+  "meetingChangeTypeHint": "Сводка пересоберётся по расшифровке.",
+  "meetingSummary": "Кратко",
+  "meetingTakeaways": "Выводы",
+  "meetingTopics": "О чём говорили",
+  "meetingTranscript": "Расшифровка"
 }

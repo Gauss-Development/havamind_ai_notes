@@ -26,6 +26,7 @@ mixin _$NoteDetailEvent {
     analysisFieldUpdated,
     required TResult Function(String title) titleUpdated,
     required TResult Function(AudioNote note) noteUpdated,
+    required TResult Function(MeetingType type) meetingTypeChangeRequested,
   }) => throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
@@ -36,6 +37,7 @@ mixin _$NoteDetailEvent {
     analysisFieldUpdated,
     TResult? Function(String title)? titleUpdated,
     TResult? Function(AudioNote note)? noteUpdated,
+    TResult? Function(MeetingType type)? meetingTypeChangeRequested,
   }) => throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
@@ -46,6 +48,7 @@ mixin _$NoteDetailEvent {
     analysisFieldUpdated,
     TResult Function(String title)? titleUpdated,
     TResult Function(AudioNote note)? noteUpdated,
+    TResult Function(MeetingType type)? meetingTypeChangeRequested,
     required TResult orElse(),
   }) => throw _privateConstructorUsedError;
   @optionalTypeArgs
@@ -56,6 +59,8 @@ mixin _$NoteDetailEvent {
     required TResult Function(_AnalysisFieldUpdated value) analysisFieldUpdated,
     required TResult Function(_TitleUpdated value) titleUpdated,
     required TResult Function(_NoteUpdated value) noteUpdated,
+    required TResult Function(_MeetingTypeChangeRequested value)
+    meetingTypeChangeRequested,
   }) => throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
@@ -65,6 +70,8 @@ mixin _$NoteDetailEvent {
     TResult? Function(_AnalysisFieldUpdated value)? analysisFieldUpdated,
     TResult? Function(_TitleUpdated value)? titleUpdated,
     TResult? Function(_NoteUpdated value)? noteUpdated,
+    TResult? Function(_MeetingTypeChangeRequested value)?
+    meetingTypeChangeRequested,
   }) => throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
@@ -74,6 +81,8 @@ mixin _$NoteDetailEvent {
     TResult Function(_AnalysisFieldUpdated value)? analysisFieldUpdated,
     TResult Function(_TitleUpdated value)? titleUpdated,
     TResult Function(_NoteUpdated value)? noteUpdated,
+    TResult Function(_MeetingTypeChangeRequested value)?
+    meetingTypeChangeRequested,
     required TResult orElse(),
   }) => throw _privateConstructorUsedError;
 }
@@ -177,6 +186,7 @@ class _$LoadRequestedImpl implements _LoadRequested {
     analysisFieldUpdated,
     required TResult Function(String title) titleUpdated,
     required TResult Function(AudioNote note) noteUpdated,
+    required TResult Function(MeetingType type) meetingTypeChangeRequested,
   }) {
     return loadRequested(noteId);
   }
@@ -191,6 +201,7 @@ class _$LoadRequestedImpl implements _LoadRequested {
     analysisFieldUpdated,
     TResult? Function(String title)? titleUpdated,
     TResult? Function(AudioNote note)? noteUpdated,
+    TResult? Function(MeetingType type)? meetingTypeChangeRequested,
   }) {
     return loadRequested?.call(noteId);
   }
@@ -205,6 +216,7 @@ class _$LoadRequestedImpl implements _LoadRequested {
     analysisFieldUpdated,
     TResult Function(String title)? titleUpdated,
     TResult Function(AudioNote note)? noteUpdated,
+    TResult Function(MeetingType type)? meetingTypeChangeRequested,
     required TResult orElse(),
   }) {
     if (loadRequested != null) {
@@ -222,6 +234,8 @@ class _$LoadRequestedImpl implements _LoadRequested {
     required TResult Function(_AnalysisFieldUpdated value) analysisFieldUpdated,
     required TResult Function(_TitleUpdated value) titleUpdated,
     required TResult Function(_NoteUpdated value) noteUpdated,
+    required TResult Function(_MeetingTypeChangeRequested value)
+    meetingTypeChangeRequested,
   }) {
     return loadRequested(this);
   }
@@ -235,6 +249,8 @@ class _$LoadRequestedImpl implements _LoadRequested {
     TResult? Function(_AnalysisFieldUpdated value)? analysisFieldUpdated,
     TResult? Function(_TitleUpdated value)? titleUpdated,
     TResult? Function(_NoteUpdated value)? noteUpdated,
+    TResult? Function(_MeetingTypeChangeRequested value)?
+    meetingTypeChangeRequested,
   }) {
     return loadRequested?.call(this);
   }
@@ -248,6 +264,8 @@ class _$LoadRequestedImpl implements _LoadRequested {
     TResult Function(_AnalysisFieldUpdated value)? analysisFieldUpdated,
     TResult Function(_TitleUpdated value)? titleUpdated,
     TResult Function(_NoteUpdated value)? noteUpdated,
+    TResult Function(_MeetingTypeChangeRequested value)?
+    meetingTypeChangeRequested,
     required TResult orElse(),
   }) {
     if (loadRequested != null) {
@@ -319,6 +337,7 @@ class _$DeleteRequestedImpl implements _DeleteRequested {
     analysisFieldUpdated,
     required TResult Function(String title) titleUpdated,
     required TResult Function(AudioNote note) noteUpdated,
+    required TResult Function(MeetingType type) meetingTypeChangeRequested,
   }) {
     return deleteRequested();
   }
@@ -333,6 +352,7 @@ class _$DeleteRequestedImpl implements _DeleteRequested {
     analysisFieldUpdated,
     TResult? Function(String title)? titleUpdated,
     TResult? Function(AudioNote note)? noteUpdated,
+    TResult? Function(MeetingType type)? meetingTypeChangeRequested,
   }) {
     return deleteRequested?.call();
   }
@@ -347,6 +367,7 @@ class _$DeleteRequestedImpl implements _DeleteRequested {
     analysisFieldUpdated,
     TResult Function(String title)? titleUpdated,
     TResult Function(AudioNote note)? noteUpdated,
+    TResult Function(MeetingType type)? meetingTypeChangeRequested,
     required TResult orElse(),
   }) {
     if (deleteRequested != null) {
@@ -364,6 +385,8 @@ class _$DeleteRequestedImpl implements _DeleteRequested {
     required TResult Function(_AnalysisFieldUpdated value) analysisFieldUpdated,
     required TResult Function(_TitleUpdated value) titleUpdated,
     required TResult Function(_NoteUpdated value) noteUpdated,
+    required TResult Function(_MeetingTypeChangeRequested value)
+    meetingTypeChangeRequested,
   }) {
     return deleteRequested(this);
   }
@@ -377,6 +400,8 @@ class _$DeleteRequestedImpl implements _DeleteRequested {
     TResult? Function(_AnalysisFieldUpdated value)? analysisFieldUpdated,
     TResult? Function(_TitleUpdated value)? titleUpdated,
     TResult? Function(_NoteUpdated value)? noteUpdated,
+    TResult? Function(_MeetingTypeChangeRequested value)?
+    meetingTypeChangeRequested,
   }) {
     return deleteRequested?.call(this);
   }
@@ -390,6 +415,8 @@ class _$DeleteRequestedImpl implements _DeleteRequested {
     TResult Function(_AnalysisFieldUpdated value)? analysisFieldUpdated,
     TResult Function(_TitleUpdated value)? titleUpdated,
     TResult Function(_NoteUpdated value)? noteUpdated,
+    TResult Function(_MeetingTypeChangeRequested value)?
+    meetingTypeChangeRequested,
     required TResult orElse(),
   }) {
     if (deleteRequested != null) {
@@ -453,6 +480,7 @@ class _$RetryProcessingImpl implements _RetryProcessing {
     analysisFieldUpdated,
     required TResult Function(String title) titleUpdated,
     required TResult Function(AudioNote note) noteUpdated,
+    required TResult Function(MeetingType type) meetingTypeChangeRequested,
   }) {
     return retryProcessing();
   }
@@ -467,6 +495,7 @@ class _$RetryProcessingImpl implements _RetryProcessing {
     analysisFieldUpdated,
     TResult? Function(String title)? titleUpdated,
     TResult? Function(AudioNote note)? noteUpdated,
+    TResult? Function(MeetingType type)? meetingTypeChangeRequested,
   }) {
     return retryProcessing?.call();
   }
@@ -481,6 +510,7 @@ class _$RetryProcessingImpl implements _RetryProcessing {
     analysisFieldUpdated,
     TResult Function(String title)? titleUpdated,
     TResult Function(AudioNote note)? noteUpdated,
+    TResult Function(MeetingType type)? meetingTypeChangeRequested,
     required TResult orElse(),
   }) {
     if (retryProcessing != null) {
@@ -498,6 +528,8 @@ class _$RetryProcessingImpl implements _RetryProcessing {
     required TResult Function(_AnalysisFieldUpdated value) analysisFieldUpdated,
     required TResult Function(_TitleUpdated value) titleUpdated,
     required TResult Function(_NoteUpdated value) noteUpdated,
+    required TResult Function(_MeetingTypeChangeRequested value)
+    meetingTypeChangeRequested,
   }) {
     return retryProcessing(this);
   }
@@ -511,6 +543,8 @@ class _$RetryProcessingImpl implements _RetryProcessing {
     TResult? Function(_AnalysisFieldUpdated value)? analysisFieldUpdated,
     TResult? Function(_TitleUpdated value)? titleUpdated,
     TResult? Function(_NoteUpdated value)? noteUpdated,
+    TResult? Function(_MeetingTypeChangeRequested value)?
+    meetingTypeChangeRequested,
   }) {
     return retryProcessing?.call(this);
   }
@@ -524,6 +558,8 @@ class _$RetryProcessingImpl implements _RetryProcessing {
     TResult Function(_AnalysisFieldUpdated value)? analysisFieldUpdated,
     TResult Function(_TitleUpdated value)? titleUpdated,
     TResult Function(_NoteUpdated value)? noteUpdated,
+    TResult Function(_MeetingTypeChangeRequested value)?
+    meetingTypeChangeRequested,
     required TResult orElse(),
   }) {
     if (retryProcessing != null) {
@@ -625,6 +661,7 @@ class _$AnalysisFieldUpdatedImpl implements _AnalysisFieldUpdated {
     analysisFieldUpdated,
     required TResult Function(String title) titleUpdated,
     required TResult Function(AudioNote note) noteUpdated,
+    required TResult Function(MeetingType type) meetingTypeChangeRequested,
   }) {
     return analysisFieldUpdated(field, value);
   }
@@ -639,6 +676,7 @@ class _$AnalysisFieldUpdatedImpl implements _AnalysisFieldUpdated {
     analysisFieldUpdated,
     TResult? Function(String title)? titleUpdated,
     TResult? Function(AudioNote note)? noteUpdated,
+    TResult? Function(MeetingType type)? meetingTypeChangeRequested,
   }) {
     return analysisFieldUpdated?.call(field, value);
   }
@@ -653,6 +691,7 @@ class _$AnalysisFieldUpdatedImpl implements _AnalysisFieldUpdated {
     analysisFieldUpdated,
     TResult Function(String title)? titleUpdated,
     TResult Function(AudioNote note)? noteUpdated,
+    TResult Function(MeetingType type)? meetingTypeChangeRequested,
     required TResult orElse(),
   }) {
     if (analysisFieldUpdated != null) {
@@ -670,6 +709,8 @@ class _$AnalysisFieldUpdatedImpl implements _AnalysisFieldUpdated {
     required TResult Function(_AnalysisFieldUpdated value) analysisFieldUpdated,
     required TResult Function(_TitleUpdated value) titleUpdated,
     required TResult Function(_NoteUpdated value) noteUpdated,
+    required TResult Function(_MeetingTypeChangeRequested value)
+    meetingTypeChangeRequested,
   }) {
     return analysisFieldUpdated(this);
   }
@@ -683,6 +724,8 @@ class _$AnalysisFieldUpdatedImpl implements _AnalysisFieldUpdated {
     TResult? Function(_AnalysisFieldUpdated value)? analysisFieldUpdated,
     TResult? Function(_TitleUpdated value)? titleUpdated,
     TResult? Function(_NoteUpdated value)? noteUpdated,
+    TResult? Function(_MeetingTypeChangeRequested value)?
+    meetingTypeChangeRequested,
   }) {
     return analysisFieldUpdated?.call(this);
   }
@@ -696,6 +739,8 @@ class _$AnalysisFieldUpdatedImpl implements _AnalysisFieldUpdated {
     TResult Function(_AnalysisFieldUpdated value)? analysisFieldUpdated,
     TResult Function(_TitleUpdated value)? titleUpdated,
     TResult Function(_NoteUpdated value)? noteUpdated,
+    TResult Function(_MeetingTypeChangeRequested value)?
+    meetingTypeChangeRequested,
     required TResult orElse(),
   }) {
     if (analysisFieldUpdated != null) {
@@ -798,6 +843,7 @@ class _$TitleUpdatedImpl implements _TitleUpdated {
     analysisFieldUpdated,
     required TResult Function(String title) titleUpdated,
     required TResult Function(AudioNote note) noteUpdated,
+    required TResult Function(MeetingType type) meetingTypeChangeRequested,
   }) {
     return titleUpdated(title);
   }
@@ -812,6 +858,7 @@ class _$TitleUpdatedImpl implements _TitleUpdated {
     analysisFieldUpdated,
     TResult? Function(String title)? titleUpdated,
     TResult? Function(AudioNote note)? noteUpdated,
+    TResult? Function(MeetingType type)? meetingTypeChangeRequested,
   }) {
     return titleUpdated?.call(title);
   }
@@ -826,6 +873,7 @@ class _$TitleUpdatedImpl implements _TitleUpdated {
     analysisFieldUpdated,
     TResult Function(String title)? titleUpdated,
     TResult Function(AudioNote note)? noteUpdated,
+    TResult Function(MeetingType type)? meetingTypeChangeRequested,
     required TResult orElse(),
   }) {
     if (titleUpdated != null) {
@@ -843,6 +891,8 @@ class _$TitleUpdatedImpl implements _TitleUpdated {
     required TResult Function(_AnalysisFieldUpdated value) analysisFieldUpdated,
     required TResult Function(_TitleUpdated value) titleUpdated,
     required TResult Function(_NoteUpdated value) noteUpdated,
+    required TResult Function(_MeetingTypeChangeRequested value)
+    meetingTypeChangeRequested,
   }) {
     return titleUpdated(this);
   }
@@ -856,6 +906,8 @@ class _$TitleUpdatedImpl implements _TitleUpdated {
     TResult? Function(_AnalysisFieldUpdated value)? analysisFieldUpdated,
     TResult? Function(_TitleUpdated value)? titleUpdated,
     TResult? Function(_NoteUpdated value)? noteUpdated,
+    TResult? Function(_MeetingTypeChangeRequested value)?
+    meetingTypeChangeRequested,
   }) {
     return titleUpdated?.call(this);
   }
@@ -869,6 +921,8 @@ class _$TitleUpdatedImpl implements _TitleUpdated {
     TResult Function(_AnalysisFieldUpdated value)? analysisFieldUpdated,
     TResult Function(_TitleUpdated value)? titleUpdated,
     TResult Function(_NoteUpdated value)? noteUpdated,
+    TResult Function(_MeetingTypeChangeRequested value)?
+    meetingTypeChangeRequested,
     required TResult orElse(),
   }) {
     if (titleUpdated != null) {
@@ -967,6 +1021,7 @@ class _$NoteUpdatedImpl implements _NoteUpdated {
     analysisFieldUpdated,
     required TResult Function(String title) titleUpdated,
     required TResult Function(AudioNote note) noteUpdated,
+    required TResult Function(MeetingType type) meetingTypeChangeRequested,
   }) {
     return noteUpdated(note);
   }
@@ -981,6 +1036,7 @@ class _$NoteUpdatedImpl implements _NoteUpdated {
     analysisFieldUpdated,
     TResult? Function(String title)? titleUpdated,
     TResult? Function(AudioNote note)? noteUpdated,
+    TResult? Function(MeetingType type)? meetingTypeChangeRequested,
   }) {
     return noteUpdated?.call(note);
   }
@@ -995,6 +1051,7 @@ class _$NoteUpdatedImpl implements _NoteUpdated {
     analysisFieldUpdated,
     TResult Function(String title)? titleUpdated,
     TResult Function(AudioNote note)? noteUpdated,
+    TResult Function(MeetingType type)? meetingTypeChangeRequested,
     required TResult orElse(),
   }) {
     if (noteUpdated != null) {
@@ -1012,6 +1069,8 @@ class _$NoteUpdatedImpl implements _NoteUpdated {
     required TResult Function(_AnalysisFieldUpdated value) analysisFieldUpdated,
     required TResult Function(_TitleUpdated value) titleUpdated,
     required TResult Function(_NoteUpdated value) noteUpdated,
+    required TResult Function(_MeetingTypeChangeRequested value)
+    meetingTypeChangeRequested,
   }) {
     return noteUpdated(this);
   }
@@ -1025,6 +1084,8 @@ class _$NoteUpdatedImpl implements _NoteUpdated {
     TResult? Function(_AnalysisFieldUpdated value)? analysisFieldUpdated,
     TResult? Function(_TitleUpdated value)? titleUpdated,
     TResult? Function(_NoteUpdated value)? noteUpdated,
+    TResult? Function(_MeetingTypeChangeRequested value)?
+    meetingTypeChangeRequested,
   }) {
     return noteUpdated?.call(this);
   }
@@ -1038,6 +1099,8 @@ class _$NoteUpdatedImpl implements _NoteUpdated {
     TResult Function(_AnalysisFieldUpdated value)? analysisFieldUpdated,
     TResult Function(_TitleUpdated value)? titleUpdated,
     TResult Function(_NoteUpdated value)? noteUpdated,
+    TResult Function(_MeetingTypeChangeRequested value)?
+    meetingTypeChangeRequested,
     required TResult orElse(),
   }) {
     if (noteUpdated != null) {
@@ -1057,6 +1120,189 @@ abstract class _NoteUpdated implements NoteDetailEvent {
   @JsonKey(includeFromJson: false, includeToJson: false)
   _$$NoteUpdatedImplCopyWith<_$NoteUpdatedImpl> get copyWith =>
       throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class _$$MeetingTypeChangeRequestedImplCopyWith<$Res> {
+  factory _$$MeetingTypeChangeRequestedImplCopyWith(
+    _$MeetingTypeChangeRequestedImpl value,
+    $Res Function(_$MeetingTypeChangeRequestedImpl) then,
+  ) = __$$MeetingTypeChangeRequestedImplCopyWithImpl<$Res>;
+  @useResult
+  $Res call({MeetingType type});
+}
+
+/// @nodoc
+class __$$MeetingTypeChangeRequestedImplCopyWithImpl<$Res>
+    extends
+        _$NoteDetailEventCopyWithImpl<$Res, _$MeetingTypeChangeRequestedImpl>
+    implements _$$MeetingTypeChangeRequestedImplCopyWith<$Res> {
+  __$$MeetingTypeChangeRequestedImplCopyWithImpl(
+    _$MeetingTypeChangeRequestedImpl _value,
+    $Res Function(_$MeetingTypeChangeRequestedImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of NoteDetailEvent
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? type = null}) {
+    return _then(
+      _$MeetingTypeChangeRequestedImpl(
+        null == type
+            ? _value.type
+            : type // ignore: cast_nullable_to_non_nullable
+                  as MeetingType,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+
+class _$MeetingTypeChangeRequestedImpl implements _MeetingTypeChangeRequested {
+  const _$MeetingTypeChangeRequestedImpl(this.type);
+
+  @override
+  final MeetingType type;
+
+  @override
+  String toString() {
+    return 'NoteDetailEvent.meetingTypeChangeRequested(type: $type)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$MeetingTypeChangeRequestedImpl &&
+            (identical(other.type, type) || other.type == type));
+  }
+
+  @override
+  int get hashCode => Object.hash(runtimeType, type);
+
+  /// Create a copy of NoteDetailEvent
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$MeetingTypeChangeRequestedImplCopyWith<_$MeetingTypeChangeRequestedImpl>
+  get copyWith =>
+      __$$MeetingTypeChangeRequestedImplCopyWithImpl<
+        _$MeetingTypeChangeRequestedImpl
+      >(this, _$identity);
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function(String noteId) loadRequested,
+    required TResult Function() deleteRequested,
+    required TResult Function() retryProcessing,
+    required TResult Function(StartupAnalysisEditableField field, String value)
+    analysisFieldUpdated,
+    required TResult Function(String title) titleUpdated,
+    required TResult Function(AudioNote note) noteUpdated,
+    required TResult Function(MeetingType type) meetingTypeChangeRequested,
+  }) {
+    return meetingTypeChangeRequested(type);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function(String noteId)? loadRequested,
+    TResult? Function()? deleteRequested,
+    TResult? Function()? retryProcessing,
+    TResult? Function(StartupAnalysisEditableField field, String value)?
+    analysisFieldUpdated,
+    TResult? Function(String title)? titleUpdated,
+    TResult? Function(AudioNote note)? noteUpdated,
+    TResult? Function(MeetingType type)? meetingTypeChangeRequested,
+  }) {
+    return meetingTypeChangeRequested?.call(type);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function(String noteId)? loadRequested,
+    TResult Function()? deleteRequested,
+    TResult Function()? retryProcessing,
+    TResult Function(StartupAnalysisEditableField field, String value)?
+    analysisFieldUpdated,
+    TResult Function(String title)? titleUpdated,
+    TResult Function(AudioNote note)? noteUpdated,
+    TResult Function(MeetingType type)? meetingTypeChangeRequested,
+    required TResult orElse(),
+  }) {
+    if (meetingTypeChangeRequested != null) {
+      return meetingTypeChangeRequested(type);
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(_LoadRequested value) loadRequested,
+    required TResult Function(_DeleteRequested value) deleteRequested,
+    required TResult Function(_RetryProcessing value) retryProcessing,
+    required TResult Function(_AnalysisFieldUpdated value) analysisFieldUpdated,
+    required TResult Function(_TitleUpdated value) titleUpdated,
+    required TResult Function(_NoteUpdated value) noteUpdated,
+    required TResult Function(_MeetingTypeChangeRequested value)
+    meetingTypeChangeRequested,
+  }) {
+    return meetingTypeChangeRequested(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(_LoadRequested value)? loadRequested,
+    TResult? Function(_DeleteRequested value)? deleteRequested,
+    TResult? Function(_RetryProcessing value)? retryProcessing,
+    TResult? Function(_AnalysisFieldUpdated value)? analysisFieldUpdated,
+    TResult? Function(_TitleUpdated value)? titleUpdated,
+    TResult? Function(_NoteUpdated value)? noteUpdated,
+    TResult? Function(_MeetingTypeChangeRequested value)?
+    meetingTypeChangeRequested,
+  }) {
+    return meetingTypeChangeRequested?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(_LoadRequested value)? loadRequested,
+    TResult Function(_DeleteRequested value)? deleteRequested,
+    TResult Function(_RetryProcessing value)? retryProcessing,
+    TResult Function(_AnalysisFieldUpdated value)? analysisFieldUpdated,
+    TResult Function(_TitleUpdated value)? titleUpdated,
+    TResult Function(_NoteUpdated value)? noteUpdated,
+    TResult Function(_MeetingTypeChangeRequested value)?
+    meetingTypeChangeRequested,
+    required TResult orElse(),
+  }) {
+    if (meetingTypeChangeRequested != null) {
+      return meetingTypeChangeRequested(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class _MeetingTypeChangeRequested implements NoteDetailEvent {
+  const factory _MeetingTypeChangeRequested(final MeetingType type) =
+      _$MeetingTypeChangeRequestedImpl;
+
+  MeetingType get type;
+
+  /// Create a copy of NoteDetailEvent
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$MeetingTypeChangeRequestedImplCopyWith<_$MeetingTypeChangeRequestedImpl>
+  get copyWith => throw _privateConstructorUsedError;
 }
 
 /// @nodoc

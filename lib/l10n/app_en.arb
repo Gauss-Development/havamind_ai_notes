@@ -444,5 +444,25 @@
   "flowEmptySummaryTitle": "Meeting summary",
   "flowEmptySummarySubtitle": "Key takeaways and what was discussed.",
   "flowEmptyFavoritesTitle": "Favorites",
-  "flowEmptyFavoritesSubtitle": "Pin meetings you want to find fast."
+  "flowEmptyFavoritesSubtitle": "Pin meetings you want to find fast.",
+  "meetingNewTag": "New tag",
+  "meetingTagNameHint": "Tag name",
+  "meetingCreateTag": "Create",
+  "meetingTitleHint": "Title",
+  "meetingEditField": "Edit: {field}",
+  "@meetingEditField": {
+    "placeholders": {
+      "field": { "type": "String" }
+    }
+  },
+  "meetingTypeWorkMeeting": "Work meeting",
+  "meetingTypePitch": "Pitch",
+  "meetingTypeClientMeeting": "Client meeting",
+  "meetingTypeOther": "Other",
+  "meetingChangeType": "Meeting type",
+  "meetingChangeTypeHint": "The summary will be rebuilt from the transcript.",
+  "meetingSummary": "Summary",
+  "meetingTakeaways": "Takeaways",
+  "meetingTopics": "What was discussed",
+  "meetingTranscript": "Transcript"
 }
