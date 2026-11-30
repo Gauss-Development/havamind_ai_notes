@@ -16,6 +16,7 @@ import 'package:sample/features/favorites/presentation/bloc/favorites_bloc.dart'
 import 'package:sample/features/favorites/presentation/widgets/favorite_button.dart';
 import 'package:sample/features/tags/presentation/bloc/tags_cubit.dart';
 import 'package:sample/features/tags/presentation/widgets/tag_chips.dart';
+import 'package:sample/l10n/generated/app_localizations.dart';
 
 class NotesListPage extends StatelessWidget {
   const NotesListPage({super.key, required this.profile});
@@ -56,7 +57,10 @@ class _NotesListViewState extends State<_NotesListView> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text('Notes', style: theme.textTheme.headlineLarge),
+        title: Text(
+          AppLocalizations.of(context)!.notes,
+          style: theme.textTheme.headlineLarge,
+        ),
       ),
       body: Column(
         children: [
@@ -112,7 +116,7 @@ class _NotesListViewState extends State<_NotesListView> {
         child: AppGradientFab(
           onPressed: () => _openRecording(context),
           icon: Icons.mic_rounded,
-          label: 'Record',
+          label: AppLocalizations.of(context)!.record,
         ),
       ),
       floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
@@ -128,6 +132,7 @@ class _NotesListViewState extends State<_NotesListView> {
     // archive — not a recording screen — so it doesn't visually compete
     // with the floating Record CTA. Uses a stack of hint rows to give
     // the surface real content even when zero notes exist.
+    final l10n = AppLocalizations.of(context)!;
     return ListView(
       padding: EdgeInsets.fromLTRB(
         AppSpacing.base,
@@ -154,15 +159,14 @@ class _NotesListViewState extends State<_NotesListView> {
         ),
         const SizedBox(height: AppSpacing.lg),
         Text(
-          'Your notes will live here',
+          l10n.flowEmptyTitle,
           style: theme.textTheme.headlineSmall?.copyWith(
             fontWeight: FontWeight.w800,
           ),
         ),
         const SizedBox(height: AppSpacing.sm),
         Text(
-          'Capture a thought, transcribe it instantly, and keep '
-          'everything organized in one place.',
+          l10n.flowEmptySubtitle,
           style: theme.textTheme.bodyMedium?.copyWith(
             color: t.onSurfaceVariant,
             height: 1.4,
@@ -171,22 +175,22 @@ class _NotesListViewState extends State<_NotesListView> {
         const SizedBox(height: AppSpacing.xxl),
         _EmptyHint(
           icon: Icons.graphic_eq_rounded,
-          title: 'Auto-transcribed',
-          subtitle: 'Speech turns into searchable text.',
+          title: l10n.flowEmptyTranscriptTitle,
+          subtitle: l10n.flowEmptyTranscriptSubtitle,
           tokens: t,
         ),
         const SizedBox(height: AppSpacing.md),
         _EmptyHint(
           icon: Icons.bolt_rounded,
-          title: 'Smart summaries',
-          subtitle: 'Get the gist without re-listening.',
+          title: l10n.flowEmptySummaryTitle,
+          subtitle: l10n.flowEmptySummarySubtitle,
           tokens: t,
         ),
         const SizedBox(height: AppSpacing.md),
         _EmptyHint(
           icon: Icons.bookmark_added_rounded,
-          title: 'Favorites & recall',
-          subtitle: 'Pin notes you want to find fast.',
+          title: l10n.flowEmptyFavoritesTitle,
+          subtitle: l10n.flowEmptyFavoritesSubtitle,
           tokens: t,
         ),
       ],
