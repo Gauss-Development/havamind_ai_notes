@@ -192,7 +192,7 @@ Deno.serve(async (req: Request) => {
   // Old app builds send no `format` and keep getting the startup analysis.
   const meetingFormat = body.format === "meeting";
   let forcedType: MeetingType | null = null;
-  if (body.meeting_type !== undefined) {
+  if (body.meeting_type != null) {
     if (!meetingFormat || !isMeetingType(body.meeting_type)) {
       return jsonResponse({ error: "Invalid meeting_type" }, 400);
     }
@@ -213,7 +213,9 @@ Deno.serve(async (req: Request) => {
 
   const { data: note, error: noteErr } = await supabase
     .from("audio_notes")
-    .select("id, user_id, audio_path, status, duration_seconds, template_id")
+    .select(
+      "id, user_id, audio_path, status, duration_seconds, template_id, meeting_type",
+    )
     .eq("id", audioNoteId)
     .maybeSingle();
 
@@ -671,7 +673,7 @@ async function reanalyzeMeeting(
   // deno-lint-ignore no-explicit-any
   supabase: any,
   openaiKey: string,
-  note: NoteRow & { status: string },
+  note: NoteRow & { status: string; meeting_type: string | null },
   forcedType: MeetingType,
 ): Promise<Response> {
   if (note.status !== "completed") {
@@ -679,6 +681,10 @@ async function reanalyzeMeeting(
       { error: "Note is not processed yet", code: "NOT_COMPLETED" },
       409,
     );
+  }
+  // Same type again: nothing to rebuild, don't pay for another LLM call.
+  if (note.meeting_type === forcedType) {
+    return jsonResponse({ ok: true, status: "completed" }, 200);
   }
   const { data: tr, error: trErr } = await supabase
     .from("audio_note_transcripts")
