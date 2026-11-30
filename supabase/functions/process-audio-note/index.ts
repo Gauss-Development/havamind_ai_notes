@@ -324,6 +324,9 @@ Deno.serve(async (req: Request) => {
         status: "failed",
         last_processing_error: "Processing was interrupted. Please retry.",
       })
+      // Only a note still in the pipeline: past `completed` the audio may be
+      // gone and the note is done.
+      .in("status", ["uploaded", "processing_transcription", "processing_analysis"])
       .eq("id", audioNoteId)
       .then(() => {}, () => {});
   };
