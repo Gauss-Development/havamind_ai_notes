@@ -75,6 +75,8 @@
   "recordLeaveTitle": "Запись не загружена",
   "recordLeaveBody": "Удалить её и выйти?",
   "recordLeaveConfirm": "Удалить и выйти",
+  "recordDiscardConfirm": "Удалить запись? Это нельзя отменить.",
+  "recordMinutesLeft": "{count, plural, one{Осталась {count} мин, затем запись остановится} few{Осталось {count} мин, затем запись остановится} many{Осталось {count} мин, затем запись остановится} other{Осталось {count} мин, затем запись остановится}}",
   "debriefAboutMinutes": "Хватит примерно {count} минут",
   "note": "Заметка",
   "deleteNote": "Удалить заметку?",

@@ -98,6 +98,18 @@ class AudioRecordingService {
     await _recorder.cancel();
   }
 
+  /// Microphone level 0..1, sampled every [interval] while recording.
+  /// Emits nothing while paused (the plugin stops polling), so a waveform
+  /// built on it freezes on pause.
+  Stream<double> amplitudeLevels({
+    Duration interval = const Duration(milliseconds: 100),
+  }) =>
+      _recorder.onAmplitudeChanged(interval).map((a) => levelFromDb(a.current));
+
+  /// Maps dBFS (−160 silence … 0 full scale) to 0..1. Speech sits around
+  /// −40…−10 dB, so the bottom 50 dB cover the useful range.
+  static double levelFromDb(double db) => ((db + 50) / 50).clamp(0.0, 1.0);
+
   Future<bool> isRecording() => _recorder.isRecording();
 
   Future<bool> isPaused() => _recorder.isPaused();

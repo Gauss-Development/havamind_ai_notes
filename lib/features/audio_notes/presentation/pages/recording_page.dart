@@ -1,13 +1,16 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:sample/core/di/injection.dart';
 import 'package:sample/core/theme/app_spacing.dart';
+import 'package:sample/core/theme/obsidian_theme.dart';
 import 'package:sample/core/theme/obsidian_ui_tokens.dart';
 import 'package:sample/core/widgets/app_banner.dart';
 import 'package:sample/features/audio_notes/presentation/bloc/recording_bloc.dart';
 import 'package:sample/features/audio_notes/presentation/widgets/audio_note_duration_formatter.dart';
 import 'package:sample/features/audio_notes/presentation/widgets/recording/recording_mic_action_button.dart';
-import 'package:sample/features/audio_notes/presentation/widgets/recording/recording_waveform_sketch.dart';
+import 'package:sample/features/audio_notes/presentation/widgets/recording/recording_waveform.dart';
 import 'package:sample/features/subscription/presentation/widgets/paywall_sheet.dart';
 import 'package:sample/l10n/generated/app_localizations.dart';
 
@@ -28,6 +31,18 @@ class RecordingPage extends StatelessWidget {
       child: const _RecordingView(),
     );
   }
+}
+
+/// From this many seconds before the cap the hint turns into a warning.
+const int _warnSecondsLeft = 5 * 60;
+
+/// Minutes left to warn about while recording, or null while more than
+/// five minutes remain. Rounds up and never says "0 min".
+@visibleForTesting
+int? recordingWarningMinutes(int elapsedSeconds, int maxSeconds) {
+  final left = maxSeconds - elapsedSeconds;
+  if (left > _warnSecondsLeft) return null;
+  return math.max(1, (left + 59) ~/ 60);
 }
 
 class _RecordingView extends StatelessWidget {
@@ -61,6 +76,7 @@ class _RecordingView extends StatelessWidget {
       builder: (context, state) {
         final t = context.appTokens;
         final theme = Theme.of(context);
+        final bloc = context.read<RecordingBloc>();
 
         final elapsed = state.maybeWhen(
           recording: (seconds, _, _) => seconds,
@@ -82,12 +98,22 @@ class _RecordingView extends StatelessWidget {
           readyToSave: (_, _, _) => true,
           orElse: () => false,
         );
+        final maxSeconds = bloc.maxSeconds;
+        final warnMinutes = isRecording
+            ? recordingWarningMinutes(elapsed, maxSeconds)
+            : null;
 
         return PopScope(
           canPop: !hasUnsavedTake,
           onPopInvokedWithResult: (didPop, _) async {
             if (didPop) return;
-            if (await _confirmLeave(context) && context.mounted) {
+            final leave = await _confirmDelete(
+              context,
+              title: l10n.recordLeaveTitle,
+              body: l10n.recordLeaveBody,
+              confirmLabel: l10n.recordLeaveConfirm,
+            );
+            if (leave && context.mounted) {
               // bloc.close() cancels the recorder and deletes the file.
               Navigator.of(context).pop(false);
             }
@@ -134,12 +160,7 @@ class _RecordingView extends StatelessWidget {
                                   Text(
                                     AudioNoteDurationFormatter.mmSs(elapsed),
                                     textAlign: TextAlign.center,
-                                    style: theme.textTheme.displayLarge
-                                        ?.copyWith(
-                                          fontSize: compact ? 40 : 52,
-                                          fontWeight: FontWeight.w800,
-                                          letterSpacing: compact ? -0.8 : -1.2,
-                                        ),
+                                    style: theme.textTheme.timer,
                                   ),
                                   SizedBox(
                                     height: compact
@@ -166,9 +187,9 @@ class _RecordingView extends StatelessWidget {
                                         ? AppSpacing.lg
                                         : AppSpacing.xl,
                                   ),
-                                  RecordingWaveformSketch(
+                                  RecordingWaveform(
                                     color: t.primary,
-                                    isAnimating: isActivelyRecording,
+                                    levels: bloc.amplitudeLevels,
                                   ),
                                 ],
                               ),
@@ -185,19 +206,23 @@ class _RecordingView extends StatelessWidget {
                             child: RecordingMicActionButton(
                               color: t.primary,
                               iconColor: t.onPrimaryButton,
-                              icon: !isRecording
-                                  ? Icons.mic_rounded
-                                  : isPaused
-                                  ? Icons.mic_rounded
-                                  : Icons.pause_rounded,
+                              icon: isActivelyRecording
+                                  ? Icons.pause_rounded
+                                  : Icons.mic_rounded,
                               semanticLabel: !isRecording
                                   ? l10n.record
                                   : isPaused
                                   ? l10n.resumeRecording
                                   : l10n.pauseRecording,
                               scale: micScale,
+                              // Share of the allowed take already used.
+                              progress: maxSeconds > 0
+                                  ? elapsed / maxSeconds
+                                  : 0,
+                              progressColor: warnMinutes != null
+                                  ? t.warning
+                                  : t.primary,
                               onPressed: () {
-                                final bloc = context.read<RecordingBloc>();
                                 if (!isRecording) {
                                   bloc.add(const RecordingEvent.startPressed());
                                 } else if (isPaused) {
@@ -213,8 +238,8 @@ class _RecordingView extends StatelessWidget {
                         ],
                         const SizedBox(height: AppSpacing.md),
                         AnimatedSize(
-                          duration: const Duration(milliseconds: 220),
-                          curve: Curves.easeOut,
+                          duration: AppMotion.normal,
+                          curve: AppMotion.enter,
                           alignment: Alignment.topCenter,
                           child: _RecordingFooterControls(
                             state: state,
@@ -223,14 +248,20 @@ class _RecordingView extends StatelessWidget {
                           ),
                         ),
                         Text(
-                          _maxHint(
-                            l10n,
-                            context.read<RecordingBloc>().maxSeconds,
-                          ),
+                          warnMinutes != null
+                              ? l10n.recordMinutesLeft(warnMinutes)
+                              : _maxHint(l10n, maxSeconds),
                           textAlign: TextAlign.center,
-                          style: theme.textTheme.bodySmall?.copyWith(
-                            color: t.onSurfaceVariant.withValues(alpha: 0.6),
-                          ),
+                          style: warnMinutes != null
+                              ? theme.textTheme.bodySmall?.copyWith(
+                                  color: t.warning,
+                                  fontWeight: FontWeight.w700,
+                                )
+                              : theme.textTheme.bodySmall?.copyWith(
+                                  color: t.onSurfaceVariant.withValues(
+                                    alpha: 0.6,
+                                  ),
+                                ),
                         ),
                         const SizedBox(height: AppSpacing.sm),
                       ],
@@ -246,14 +277,20 @@ class _RecordingView extends StatelessWidget {
   }
 }
 
-Future<bool> _confirmLeave(BuildContext context) async {
+/// Asks before throwing away a take that exists only on this device.
+Future<bool> _confirmDelete(
+  BuildContext context, {
+  String? title,
+  required String body,
+  required String confirmLabel,
+}) async {
   final l10n = AppLocalizations.of(context)!;
   final colorScheme = Theme.of(context).colorScheme;
   final confirmed = await showDialog<bool>(
     context: context,
     builder: (ctx) => AlertDialog(
-      title: Text(l10n.recordLeaveTitle),
-      content: Text(l10n.recordLeaveBody),
+      title: title == null ? null : Text(title),
+      content: Text(body),
       actions: [
         TextButton(
           onPressed: () => Navigator.of(ctx).pop(false),
@@ -265,7 +302,7 @@ Future<bool> _confirmLeave(BuildContext context) async {
             foregroundColor: colorScheme.onError,
           ),
           onPressed: () => Navigator.of(ctx).pop(true),
-          child: Text(l10n.recordLeaveConfirm),
+          child: Text(confirmLabel),
         ),
       ],
     ),
@@ -301,77 +338,51 @@ class _RecordingFooterControls extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final bloc = context.read<RecordingBloc>();
+
+    /// Cancel throws the take away: ask first.
+    Future<void> confirmCancel() async {
+      final confirmed = await _confirmDelete(
+        context,
+        body: l10n.recordDiscardConfirm,
+        confirmLabel: l10n.recordDiscard,
+      );
+      if (confirmed) bloc.add(const RecordingEvent.cancelPressed());
+    }
 
     return state.maybeWhen(
-      recording: (_, _, _) => Padding(
-        padding: const EdgeInsets.only(bottom: AppSpacing.sm),
-        child: Row(
-          children: [
-            Expanded(
-              child: OutlinedButton(
-                onPressed: () => context.read<RecordingBloc>().add(
-                  const RecordingEvent.cancelPressed(),
-                ),
-                child: Text(l10n.cancel),
-              ),
-            ),
-            const SizedBox(width: AppSpacing.md),
-            Expanded(
-              child: FilledButton.icon(
-                onPressed: () => context.read<RecordingBloc>().add(
-                  const RecordingEvent.stopPressed(),
-                ),
-                icon: const Icon(Icons.check_rounded, size: 20),
-                label: Text(l10n.finishRecording),
-              ),
-            ),
-          ],
-        ),
+      recording: (_, _, _) => _ActionRow(
+        secondaryLabel: l10n.cancel,
+        onSecondary: confirmCancel,
+        primaryLabel: l10n.finishRecording,
+        primaryIcon: Icons.check_rounded,
+        onPrimary: () => bloc.add(const RecordingEvent.stopPressed()),
       ),
       // After a failed upload the same buttons become "delete" (cancel
-      // deletes the file) and "retry upload" (save re-sends the same file).
-      readyToSave: (path, duration, uploadFailed) => Padding(
-        padding: const EdgeInsets.only(bottom: AppSpacing.sm),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            if (uploadFailed) ...[
-              AppBanner(
-                text: l10n.recordErrorUploadFailed,
-                tone: AppBannerTone.error,
-              ),
-              const SizedBox(height: AppSpacing.md),
-            ],
-            Row(
-              children: [
-                Expanded(
-                  child: OutlinedButton(
-                    onPressed: () => context.read<RecordingBloc>().add(
-                      const RecordingEvent.cancelPressed(),
-                    ),
-                    child: Text(
-                      uploadFailed ? l10n.recordDiscard : l10n.cancel,
-                    ),
-                  ),
-                ),
-                const SizedBox(width: AppSpacing.md),
-                Expanded(
-                  child: FilledButton(
-                    onPressed: () => context.read<RecordingBloc>().add(
-                      const RecordingEvent.savePressed(),
-                    ),
-                    child: Text(
-                      uploadFailed
-                          ? l10n.recordRetryUpload
-                          : l10n.flowGetSummary,
-                    ),
-                  ),
-                ),
-              ],
+      // deletes the file, the label already says so) and "retry upload"
+      // (save re-sends the same file).
+      readyToSave: (path, duration, uploadFailed) => Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (uploadFailed) ...[
+            AppBanner(
+              text: l10n.recordErrorUploadFailed,
+              tone: AppBannerTone.error,
             ),
+            const SizedBox(height: AppSpacing.md),
           ],
-        ),
+          _ActionRow(
+            secondaryLabel: uploadFailed ? l10n.recordDiscard : l10n.cancel,
+            onSecondary: uploadFailed
+                ? () => bloc.add(const RecordingEvent.cancelPressed())
+                : confirmCancel,
+            primaryLabel: uploadFailed
+                ? l10n.recordRetryUpload
+                : l10n.flowGetSummary,
+            onPrimary: () => bloc.add(const RecordingEvent.savePressed()),
+          ),
+        ],
       ),
       uploading: () => Padding(
         padding: const EdgeInsets.only(bottom: AppSpacing.sm),
@@ -396,11 +407,55 @@ class _RecordingFooterControls extends StatelessWidget {
           _errorText(l10n, error),
           textAlign: TextAlign.center,
           style: theme.textTheme.bodySmall?.copyWith(
-            color: Theme.of(context).colorScheme.error,
+            color: theme.colorScheme.error,
           ),
         ),
       ),
       orElse: () => const SizedBox.shrink(),
+    );
+  }
+}
+
+/// Secondary (outlined) + primary (filled) buttons, side by side.
+class _ActionRow extends StatelessWidget {
+  const _ActionRow({
+    required this.secondaryLabel,
+    required this.onSecondary,
+    required this.primaryLabel,
+    required this.onPrimary,
+    this.primaryIcon,
+  });
+
+  final String secondaryLabel;
+  final VoidCallback onSecondary;
+  final String primaryLabel;
+  final VoidCallback onPrimary;
+  final IconData? primaryIcon;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+      child: Row(
+        children: [
+          Expanded(
+            child: OutlinedButton(
+              onPressed: onSecondary,
+              child: Text(secondaryLabel),
+            ),
+          ),
+          const SizedBox(width: AppSpacing.md),
+          Expanded(
+            child: primaryIcon == null
+                ? FilledButton(onPressed: onPrimary, child: Text(primaryLabel))
+                : FilledButton.icon(
+                    onPressed: onPrimary,
+                    icon: Icon(primaryIcon, size: AppIconSize.md),
+                    label: Text(primaryLabel),
+                  ),
+          ),
+        ],
+      ),
     );
   }
 }

@@ -114,6 +114,10 @@ class RecordingBloc extends Bloc<RecordingEvent, RecordingState> {
   /// See [RecordingState.idle] `maxSeconds`; kept while recording too.
   int get maxSeconds => _effectiveMaxSeconds;
 
+  /// Live microphone level 0..1 for the waveform. Deliberately not part of
+  /// [state]: 10 updates a second would rebuild the whole page.
+  late final Stream<double> amplitudeLevels = _recording.amplitudeLevels();
+
   RecordingState _idleState() => RecordingState.idle(
     templateId: _templateId,
     maxSeconds: _effectiveMaxSeconds,

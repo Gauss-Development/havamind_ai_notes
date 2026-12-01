@@ -493,4 +493,13 @@ void main() {
       },
     );
   });
+
+  test('amplitudeLevels passes the service levels through', () async {
+    when(
+      () => recording.amplitudeLevels(),
+    ).thenAnswer((_) => Stream.fromIterable([0.1, 0.8]));
+    final bloc = buildBloc();
+    expect(await bloc.amplitudeLevels.toList(), [0.1, 0.8]);
+    await bloc.close();
+  });
 }

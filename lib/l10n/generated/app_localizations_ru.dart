@@ -257,6 +257,22 @@ class AppLocalizationsRu extends AppLocalizations {
   String get recordLeaveConfirm => 'Удалить и выйти';
 
   @override
+  String get recordDiscardConfirm => 'Удалить запись? Это нельзя отменить.';
+
+  @override
+  String recordMinutesLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Осталось $count мин, затем запись остановится',
+      many: 'Осталось $count мин, затем запись остановится',
+      few: 'Осталось $count мин, затем запись остановится',
+      one: 'Осталась $count мин, затем запись остановится',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String debriefAboutMinutes(int count) {
     return 'Хватит примерно $count минут';
   }
