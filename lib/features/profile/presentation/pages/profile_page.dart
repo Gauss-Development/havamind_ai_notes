@@ -6,6 +6,7 @@ import 'package:sample/core/theme/app_spacing.dart';
 import 'package:sample/core/theme/app_theme_cubit.dart';
 import 'package:sample/core/theme/obsidian_ui_tokens.dart';
 import 'package:sample/core/usecases/usecase.dart';
+import 'package:sample/core/widgets/app_segmented_pill.dart';
 import 'package:sample/features/auth/domain/entities/user_profile.dart';
 import 'package:sample/features/auth/domain/usecases/delete_account_usecase.dart';
 import 'package:sample/features/auth/presentation/bloc/auth_bloc.dart';
@@ -170,108 +171,50 @@ class _AppearanceRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final t = context.obsidian;
+    final t = context.appTokens;
     final l10n = AppLocalizations.of(context)!;
 
     return BlocBuilder<AppThemeCubit, ThemeMode>(
       builder: (context, mode) {
-        final isLight =
-            mode == ThemeMode.light ||
-            (mode == ThemeMode.system &&
-                MediaQuery.platformBrightnessOf(context) == Brightness.light);
-
         return _PreferenceRow(
           icon: Icons.palette_rounded,
           iconBg: t.primaryContainer,
           iconColor: t.primary,
           title: l10n.appearance,
-          subtitle: isLight ? l10n.lightTheme : l10n.darkTheme,
-          trailing: _ThemePillToggle(isLight: isLight),
+          subtitle: switch (mode) {
+            ThemeMode.system => l10n.themeModeSystem,
+            ThemeMode.light => l10n.lightTheme,
+            ThemeMode.dark => l10n.darkTheme,
+          },
+          trailing: AppSegmentedPill<ThemeMode>(
+            height: AppTapTarget.minSize,
+            segmentWidth: AppTapTarget.minSize,
+            iconSize: AppIconSize.md,
+            selected: mode,
+            onChanged: (m) => context.read<AppThemeCubit>().setThemeMode(m),
+            segments: [
+              AppPillSegment(
+                value: ThemeMode.system,
+                label: l10n.themeModeSystem,
+                icon: Icons.brightness_auto_outlined,
+                activeIcon: Icons.brightness_auto_rounded,
+              ),
+              AppPillSegment(
+                value: ThemeMode.light,
+                label: l10n.light,
+                icon: Icons.light_mode_outlined,
+                activeIcon: Icons.light_mode_rounded,
+              ),
+              AppPillSegment(
+                value: ThemeMode.dark,
+                label: l10n.dark,
+                icon: Icons.dark_mode_outlined,
+                activeIcon: Icons.dark_mode_rounded,
+              ),
+            ],
+          ),
         );
       },
-    );
-  }
-}
-
-class _ThemePillToggle extends StatelessWidget {
-  const _ThemePillToggle({required this.isLight});
-
-  final bool isLight;
-
-  @override
-  Widget build(BuildContext context) {
-    final t = context.obsidian;
-    final l10n = AppLocalizations.of(context)!;
-    return Container(
-      padding: const EdgeInsets.all(3),
-      decoration: BoxDecoration(
-        color: t.surfaceContainerLow,
-        borderRadius: BorderRadius.circular(ObsidianUiTokens.radiusFull),
-        border: Border.all(color: t.outlineVariant.withValues(alpha: 0.2)),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          _PillButton(
-            label: l10n.light,
-            selected: isLight,
-            onTap: () =>
-                context.read<AppThemeCubit>().setThemeMode(ThemeMode.light),
-          ),
-          _PillButton(
-            label: l10n.dark,
-            selected: !isLight,
-            onTap: () =>
-                context.read<AppThemeCubit>().setThemeMode(ThemeMode.dark),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _PillButton extends StatelessWidget {
-  const _PillButton({
-    required this.label,
-    required this.selected,
-    required this.onTap,
-  });
-
-  final String label;
-  final bool selected;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final t = context.obsidian;
-    final theme = Theme.of(context);
-
-    return GestureDetector(
-      onTap: onTap,
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 200),
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
-        decoration: BoxDecoration(
-          color: selected ? t.surfaceContainerLowest : Colors.transparent,
-          borderRadius: BorderRadius.circular(ObsidianUiTokens.radiusFull),
-          boxShadow: selected
-              ? [
-                  BoxShadow(
-                    color: t.primary.withValues(alpha: 0.08),
-                    blurRadius: 4,
-                    offset: const Offset(0, 1),
-                  ),
-                ]
-              : null,
-        ),
-        child: Text(
-          label,
-          style: theme.textTheme.labelMedium?.copyWith(
-            fontWeight: FontWeight.w700,
-            color: selected ? t.primary : t.onSurfaceVariant,
-          ),
-        ),
-      ),
     );
   }
 }

@@ -1,3 +1,5 @@
+import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:sample/app/app.dart';
 import 'package:sample/core/config/environment_config.dart';
@@ -9,6 +11,12 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 Future<void> bootstrap(Flavor flavor) async {
   F.appFlavor = flavor;
   WidgetsFlutterBinding.ensureInitialized();
+  // Manrope ships in assets/fonts under the SIL Open Font License.
+  LicenseRegistry.addLicense(() async* {
+    yield LicenseEntryWithLineBreaks(const [
+      'Manrope',
+    ], await rootBundle.loadString('assets/fonts/OFL.txt'));
+  });
   await EnvironmentConfig.initialize(flavorName: flavor.name);
   EnvironmentConfig.instance.validate();
   await Supabase.initialize(

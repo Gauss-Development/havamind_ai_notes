@@ -55,18 +55,18 @@ class _DashboardPageState extends State<DashboardPage> {
     super.dispose();
   }
 
-  List<ObsidianNavItem> _items(AppLocalizations l10n) => [
-    ObsidianNavItem(
+  List<AppNavItem> _items(AppLocalizations l10n) => [
+    AppNavItem(
       icon: Icons.description_outlined,
       activeIcon: Icons.description_rounded,
       label: l10n.notes,
     ),
-    ObsidianNavItem(
+    AppNavItem(
       icon: Icons.favorite_border_rounded,
       activeIcon: Icons.favorite_rounded,
       label: l10n.favorites,
     ),
-    ObsidianNavItem(
+    AppNavItem(
       icon: Icons.person_outline_rounded,
       activeIcon: Icons.person_rounded,
       label: l10n.profile,
@@ -108,7 +108,7 @@ class _DashboardPageState extends State<DashboardPage> {
             ],
           ),
           extendBody: true,
-          bottomNavigationBar: ObsidianFloatingNavBar(
+          bottomNavigationBar: AppFloatingNavBar(
             items: _items(l10n),
             currentIndex: _currentIndex,
             onTap: (i) => setState(() => _currentIndex = i),

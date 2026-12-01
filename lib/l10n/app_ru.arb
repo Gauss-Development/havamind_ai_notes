@@ -1,6 +1,6 @@
 {
   "@@locale": "ru",
-  "appTitle": "Аудио Заметки",
+  "appTitle": "Hava Mind",
   "signIn": "Войти через Google",
   "signInWithGoogle": "Войти через Google",
   "signInWithApple": "Войти через Apple",
@@ -46,6 +46,7 @@
   "paused": "ПАУЗА",
   "cancel": "Отмена",
   "save": "Сохранить",
+  "editSheetHint": "Введите текст",
   "cancelRecording": "Отменить запись",
   "pauseRecording": "Пауза",
   "resumeRecording": "Продолжить",
@@ -114,6 +115,7 @@
   "darkTheme": "Тёмная тема",
   "light": "Светлая",
   "dark": "Тёмная",
+  "themeModeSystem": "Как в системе",
   "notifications": "Уведомления",
   "smartAlertsOnly": "Только важные уведомления",
   "disabled": "Отключено",
