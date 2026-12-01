@@ -12,11 +12,11 @@ import 'package:sample/core/widgets/app_status_pill.dart';
 final _themes = {
   'light': ThemeData(
     brightness: Brightness.light,
-    extensions: const [AppTokens.light],
+    extensions: [AppTokens.light],
   ),
   'dark': ThemeData(
     brightness: Brightness.dark,
-    extensions: const [AppTokens.dark],
+    extensions: [AppTokens.dark],
   ),
 };
 
