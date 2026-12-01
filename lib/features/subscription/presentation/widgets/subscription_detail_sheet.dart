@@ -2,10 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:sample/core/theme/app_spacing.dart';
 import 'package:sample/core/theme/obsidian_ui_tokens.dart';
+import 'package:sample/core/widgets/app_list_row.dart';
+import 'package:sample/core/widgets/app_sheet_scaffold.dart';
 import 'package:sample/features/subscription/domain/entities/subscription_status.dart';
 import 'package:sample/features/subscription/domain/entities/usage_info.dart';
+import 'package:sample/features/subscription/presentation/widgets/subscription_labels.dart';
+import 'package:sample/l10n/generated/app_localizations.dart';
 
-enum SubscriptionSheetAction { manageSubscription, changePlan, customerCenter }
+enum SubscriptionSheetAction { changePlan, customerCenter }
 
 Future<SubscriptionSheetAction?> showSubscriptionDetailSheet({
   required BuildContext context,
@@ -46,9 +50,13 @@ class _SubscriptionDetailSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final t = context.obsidian;
+    final t = context.appTokens;
     final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context)!;
+    final locale = Localizations.localeOf(context).toString();
     final bottom = MediaQuery.paddingOf(context).bottom;
+    final billing = status.billingLabel(l10n);
+    final banner = status.banner(context);
     final tierGradient = status.tier == SubscriptionTier.basic
         ? LinearGradient(
             colors: [t.secondary, t.secondary.withValues(alpha: 0.75)],
@@ -71,285 +79,288 @@ class _SubscriptionDetailSheet extends StatelessWidget {
         (emailLabel != null && emailLabel.isNotEmpty) ||
         memberSince != null;
 
-    return SingleChildScrollView(
-      child: Padding(
-        padding: EdgeInsets.fromLTRB(
-          AppSpacing.lg,
-          AppSpacing.lg,
-          AppSpacing.lg,
-          AppSpacing.lg + bottom,
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Center(
-              child: Container(
-                width: 40,
-                height: 4,
-                decoration: BoxDecoration(
-                  color: t.onSurfaceVariant.withValues(alpha: 0.25),
-                  borderRadius: BorderRadius.circular(2),
-                ),
-              ),
-            ),
-            const SizedBox(height: AppSpacing.xl),
-
-            Row(
-              children: [
-                Container(
-                  width: 52,
-                  height: 52,
-                  decoration: BoxDecoration(
-                    gradient: tierGradient,
-                    shape: BoxShape.circle,
+    return AppSheetScaffold(
+      child: SingleChildScrollView(
+        child: Padding(
+          padding: EdgeInsets.fromLTRB(
+            AppSpacing.lg,
+            AppSpacing.sm,
+            AppSpacing.lg,
+            AppSpacing.lg + bottom,
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Row(
+                children: [
+                  Container(
+                    width: 52,
+                    height: 52,
+                    decoration: BoxDecoration(
+                      gradient: tierGradient,
+                      shape: BoxShape.circle,
+                    ),
+                    child: Icon(tierIcon, color: t.onPrimaryButton, size: 28),
                   ),
-                  child: Icon(tierIcon, color: t.onPrimaryButton, size: 28),
-                ),
-                const SizedBox(width: AppSpacing.base),
-                Expanded(
+                  const SizedBox(width: AppSpacing.base),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          status.marketingProductName,
+                          style: theme.textTheme.titleLarge?.copyWith(
+                            fontWeight: FontWeight.w800,
+                          ),
+                        ),
+                        if (billing != null) ...[
+                          const SizedBox(height: AppSpacing.xs),
+                          Text(
+                            billing,
+                            style: theme.textTheme.bodyMedium?.copyWith(
+                              color: t.onSurfaceVariant,
+                            ),
+                          ),
+                        ],
+                      ],
+                    ),
+                  ),
+                  status.statusPill(l10n),
+                ],
+              ),
+
+              const SizedBox(height: AppSpacing.xl),
+
+              if (hasAccountBlock) ...[
+                _SectionTitle(text: l10n.subscriptionYourAccount),
+                _Section(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
-                        status.marketingProductName,
-                        style: theme.textTheme.titleLarge,
-                      ),
-                      const SizedBox(height: 4),
-                      Text(
-                        '${status.planDisplayName} billing',
-                        style: theme.textTheme.bodyMedium?.copyWith(
-                          color: t.onSurfaceVariant,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                _StatusBadge(status: status),
-              ],
-            ),
-
-            const SizedBox(height: AppSpacing.xl),
-
-            if (hasAccountBlock) ...[
-              _SectionTitle(text: 'Your account'),
-              Container(
-                padding: const EdgeInsets.all(AppSpacing.base),
-                decoration: BoxDecoration(
-                  color: t.surfaceContainerLow,
-                  borderRadius: BorderRadius.circular(
-                    ObsidianUiTokens.radiusMd,
-                  ),
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    if (primaryLabel != null && primaryLabel.isNotEmpty)
-                      Text(
-                        primaryLabel,
-                        style: theme.textTheme.titleSmall?.copyWith(
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                    if (emailLabel != null &&
-                        emailLabel.isNotEmpty &&
-                        emailLabel != primaryLabel) ...[
                       if (primaryLabel != null && primaryLabel.isNotEmpty)
-                        const SizedBox(height: 4),
-                      Text(
-                        emailLabel,
-                        style: theme.textTheme.bodySmall?.copyWith(
-                          color: t.onSurfaceVariant,
-                        ),
-                      ),
-                    ],
-                    if (memberSince != null) ...[
-                      const SizedBox(height: AppSpacing.sm),
-                      Text(
-                        'Member since ${_formatMonthYear(memberSince!)}',
-                        style: theme.textTheme.bodySmall?.copyWith(
-                          color: t.onSurfaceVariant,
-                        ),
-                      ),
-                    ],
-                  ],
-                ),
-              ),
-              const SizedBox(height: AppSpacing.xl),
-            ],
-
-            if (usageInfo != null) ...[
-              _SectionTitle(text: 'Recording quota'),
-              Container(
-                padding: const EdgeInsets.all(AppSpacing.base),
-                decoration: BoxDecoration(
-                  color: t.surfaceContainerLow,
-                  borderRadius: BorderRadius.circular(
-                    ObsidianUiTokens.radiusMd,
-                  ),
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
                         Text(
-                          '${usageInfo!.usedMinutes} / ${usageInfo!.limitMinutes} min',
+                          primaryLabel,
                           style: theme.textTheme.titleSmall?.copyWith(
                             fontWeight: FontWeight.w600,
                           ),
                         ),
+                      if (emailLabel != null &&
+                          emailLabel.isNotEmpty &&
+                          emailLabel != primaryLabel) ...[
+                        if (primaryLabel != null && primaryLabel.isNotEmpty)
+                          const SizedBox(height: 4),
                         Text(
-                          '${usageInfo!.remainingMinutes} min left',
+                          emailLabel,
                           style: theme.textTheme.bodySmall?.copyWith(
-                            color: usageInfo!.isExhausted
-                                ? theme.colorScheme.error
-                                : t.onSurfaceVariant,
-                            fontWeight: FontWeight.w600,
+                            color: t.onSurfaceVariant,
                           ),
                         ),
                       ],
-                    ),
-                    const SizedBox(height: AppSpacing.sm),
-                    ClipRRect(
-                      borderRadius: BorderRadius.circular(4),
-                      child: LinearProgressIndicator(
-                        value: usageInfo!.usageRatio.clamp(0.0, 1.0),
-                        minHeight: 6,
-                        backgroundColor: t.outlineVariant.withValues(
-                          alpha: 0.2,
+                      if (memberSince != null) ...[
+                        const SizedBox(height: AppSpacing.sm),
+                        Text(
+                          l10n.subscriptionMemberSince(
+                            DateFormat.yMMMM(
+                              locale,
+                            ).format(memberSince!.toLocal()),
+                          ),
+                          style: theme.textTheme.bodySmall?.copyWith(
+                            color: t.onSurfaceVariant,
+                          ),
                         ),
-                        color: usageInfo!.isExhausted
-                            ? theme.colorScheme.error
-                            : t.primary,
+                      ],
+                    ],
+                  ),
+                ),
+                const SizedBox(height: AppSpacing.xl),
+              ],
+
+              if (usageInfo != null) ...[
+                _SectionTitle(text: l10n.subscriptionQuotaTitle),
+                _Section(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(
+                            l10n.subscriptionUsageOf(
+                              usageInfo!.usedMinutes,
+                              usageInfo!.limitMinutes,
+                            ),
+                            style: theme.textTheme.titleSmall?.copyWith(
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                          Text(
+                            l10n.subscriptionMinutesLeft(
+                              usageInfo!.remainingMinutes,
+                            ),
+                            style: theme.textTheme.bodySmall?.copyWith(
+                              color: usageInfo!.isExhausted
+                                  ? theme.colorScheme.error
+                                  : t.onSurfaceVariant,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                        ],
                       ),
-                    ),
-                    const SizedBox(height: AppSpacing.sm),
-                    Text(
-                      'Counts transcribed audio for the current billing period (${_periodRange(usageInfo!)}).',
-                      style: theme.textTheme.bodySmall?.copyWith(
-                        color: t.onSurfaceVariant,
-                        height: 1.35,
+                      const SizedBox(height: AppSpacing.sm),
+                      ClipRRect(
+                        borderRadius: BorderRadius.circular(AppTokens.radiusXs),
+                        child: LinearProgressIndicator(
+                          value: usageInfo!.usageRatio.clamp(0.0, 1.0),
+                          minHeight: 6,
+                          backgroundColor: t.outlineVariant.withValues(
+                            alpha: 0.2,
+                          ),
+                          color: usageInfo!.isExhausted
+                              ? theme.colorScheme.error
+                              : t.primary,
+                        ),
+                      ),
+                      const SizedBox(height: AppSpacing.sm),
+                      Text(
+                        l10n.subscriptionQuotaPeriod(
+                          _periodRange(usageInfo!, locale),
+                        ),
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          color: t.onSurfaceVariant,
+                          height: 1.35,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: AppSpacing.xl),
+              ],
+
+              if (banner != null) ...[
+                banner,
+                const SizedBox(height: AppSpacing.xl),
+              ],
+
+              ..._subscriptionDetailSection(context, t, l10n),
+
+              _Section(
+                padding: const EdgeInsets.all(AppSpacing.xs),
+                child: Column(
+                  children: [
+                    if (!status.isLifetime)
+                      AppListRow(
+                        icon: Icons.swap_horiz_rounded,
+                        title: l10n.subscriptionChangePlan,
+                        subtitle: l10n.subscriptionChangePlanSubtitle,
+                        onTap: () => Navigator.pop(
+                          context,
+                          SubscriptionSheetAction.changePlan,
+                        ),
+                      ),
+                    AppListRow(
+                      icon: Icons.manage_accounts_rounded,
+                      title: l10n.subscriptionManage,
+                      subtitle: status.isCancelled
+                          ? l10n.subscriptionManageSubtitleCancelled
+                          : l10n.subscriptionManageSubtitle,
+                      onTap: () => Navigator.pop(
+                        context,
+                        SubscriptionSheetAction.customerCenter,
                       ),
                     ),
                   ],
                 ),
               ),
-              const SizedBox(height: AppSpacing.xl),
             ],
-
-            if (status.hasBillingIssue) ...[
-              _WarningBanner(
-                icon: Icons.warning_amber_rounded,
-                text:
-                    'There is a billing issue with your subscription. '
-                    'Please update your payment method to avoid interruption.',
-                color: theme.colorScheme.error,
-              ),
-              const SizedBox(height: AppSpacing.base),
-            ],
-
-            if (status.isCancelled && status.expirationDate != null) ...[
-              _WarningBanner(
-                icon: Icons.info_outline_rounded,
-                text:
-                    'Your subscription has been cancelled. '
-                    'You retain access until '
-                    '${_formatDateLong(status.expirationDate!)}.',
-                color: t.warning,
-              ),
-              const SizedBox(height: AppSpacing.base),
-            ],
-
-            if (status.isTrial) ...[
-              _WarningBanner(
-                icon: Icons.star_outline_rounded,
-                text:
-                    'You are currently on a free trial. '
-                    '${status.expirationDate != null ? 'Trial ends ${_formatDateLong(status.expirationDate!)}.' : ''}',
-                color: t.secondary,
-              ),
-              const SizedBox(height: AppSpacing.base),
-            ],
-
-            ..._subscriptionDetailSection(t),
-
-            const SizedBox(height: AppSpacing.xl),
-
-            if (!status.isLifetime) ...[
-              _ActionTile(
-                icon: Icons.swap_horiz_rounded,
-                label: 'Change Plan',
-                subtitle: 'Switch between monthly and yearly',
-                onTap: () =>
-                    Navigator.pop(context, SubscriptionSheetAction.changePlan),
-              ),
-              const SizedBox(height: AppSpacing.sm),
-            ],
-            _ActionTile(
-              icon: Icons.manage_accounts_rounded,
-              label: 'Manage Subscription',
-              subtitle: status.isCancelled
-                  ? 'Resubscribe or update payment'
-                  : 'Cancel, update payment, or get help',
-              onTap: () => Navigator.pop(
-                context,
-                SubscriptionSheetAction.customerCenter,
-              ),
-            ),
-          ],
+          ),
         ),
       ),
     );
   }
 
-  List<Widget> _subscriptionDetailSection(ObsidianUiTokens t) {
+  List<Widget> _subscriptionDetailSection(
+    BuildContext context,
+    AppTokens t,
+    AppLocalizations l10n,
+  ) {
+    final store = status.storeLabel(l10n);
     final rows = <Widget>[
       if (status.expirationDate != null && !status.isLifetime)
         _DetailRow(
-          label: status.willRenew ? 'Next renewal' : 'Expires',
-          value: _formatDateLong(status.expirationDate!),
+          label: status.willRenew
+              ? l10n.subscriptionNextRenewal
+              : l10n.subscriptionExpires,
+          value: formatSubscriptionDate(context, status.expirationDate!),
         ),
       if (status.isLifetime)
-        const _DetailRow(label: 'Duration', value: 'Forever'),
+        _DetailRow(
+          label: l10n.subscriptionDuration,
+          value: l10n.subscriptionForever,
+        ),
       if (status.originalPurchaseDate != null)
         _DetailRow(
-          label: 'Subscribed since',
-          value: _formatDateLong(status.originalPurchaseDate!),
+          label: l10n.subscriptionSince,
+          value: formatSubscriptionDate(context, status.originalPurchaseDate!),
         ),
-      if (status.store != SubscriptionStore.unknown)
-        _DetailRow(label: 'Purchased via', value: status.storeDisplayName),
+      if (store != null)
+        _DetailRow(label: l10n.subscriptionPurchasedVia, value: store),
       if (status.isTrial)
-        const _DetailRow(label: 'Period', value: 'Free trial'),
+        _DetailRow(
+          label: l10n.subscriptionPeriod,
+          value: l10n.subscriptionFreeTrial,
+        ),
       if (status.isIntroOffer)
-        const _DetailRow(label: 'Period', value: 'Introductory offer'),
+        _DetailRow(
+          label: l10n.subscriptionPeriod,
+          value: l10n.subscriptionIntroOffer,
+        ),
       if (status.isSandbox)
         _DetailRow(
-          label: 'Environment',
-          value: 'Sandbox (testing)',
+          label: l10n.subscriptionEnvironment,
+          value: l10n.subscriptionSandbox,
           valueColor: t.warning,
         ),
     ];
     if (rows.isEmpty) return const [];
+    // No-Divider Rule: rows are separated by their own vertical padding.
     return [
-      _SectionTitle(text: 'Subscription'),
-      _DetailCard(t: t, children: rows),
+      _SectionTitle(text: l10n.subscriptionSection),
+      _Section(
+        padding: EdgeInsets.zero,
+        child: Column(children: rows),
+      ),
+      const SizedBox(height: AppSpacing.xl),
     ];
   }
 
-  String _formatDateLong(DateTime date) {
-    return DateFormat.yMMMd().format(date.toLocal());
+  String _periodRange(UsageInfo u, String locale) {
+    final f = DateFormat.MMMd(locale);
+    return '${f.format(u.periodStart.toLocal())} – ${f.format(u.periodEnd.toLocal())}';
   }
+}
 
-  String _formatMonthYear(DateTime date) {
-    return DateFormat.yMMMM().format(date.toLocal());
-  }
+/// Tonal section surface inside the sheet.
+class _Section extends StatelessWidget {
+  const _Section({
+    required this.child,
+    this.padding = const EdgeInsets.all(AppSpacing.base),
+  });
 
-  String _periodRange(UsageInfo u) {
-    final a = DateFormat.MMMd().format(u.periodStart.toLocal());
-    final b = DateFormat.MMMd().format(u.periodEnd.toLocal());
-    return '$a – $b';
+  final Widget child;
+  final EdgeInsetsGeometry padding;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      padding: padding,
+      decoration: BoxDecoration(
+        color: context.appTokens.surfaceContainerLow,
+        borderRadius: BorderRadius.circular(AppTokens.radiusXl),
+      ),
+      child: child,
+    );
   }
 }
 
@@ -360,7 +371,7 @@ class _SectionTitle extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final t = context.obsidian;
+    final t = context.appTokens;
     final theme = Theme.of(context);
 
     return Padding(
@@ -377,108 +388,6 @@ class _SectionTitle extends StatelessWidget {
   }
 }
 
-class _DetailCard extends StatelessWidget {
-  const _DetailCard({required this.t, required this.children});
-
-  final ObsidianUiTokens t;
-  final List<Widget> children;
-
-  @override
-  Widget build(BuildContext context) {
-    // No-Divider Rule: rely on each `_DetailRow`'s inner vertical padding
-    // (≈ AppSpacing.md top & bottom) to keep rows visually separated.
-    return Container(
-      decoration: BoxDecoration(
-        color: t.surfaceContainerLow,
-        borderRadius: BorderRadius.circular(ObsidianUiTokens.radiusMd),
-      ),
-      clipBehavior: Clip.antiAlias,
-      child: Column(children: children),
-    );
-  }
-}
-
-class _StatusBadge extends StatelessWidget {
-  const _StatusBadge({required this.status});
-
-  final SubscriptionStatus status;
-
-  @override
-  Widget build(BuildContext context) {
-    final t = context.obsidian;
-    final theme = Theme.of(context);
-
-    final (label, color) = _resolve(t, theme);
-
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-      decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.12),
-        borderRadius: BorderRadius.circular(ObsidianUiTokens.radiusFull),
-      ),
-      child: Text(
-        label,
-        style: theme.textTheme.labelSmall?.copyWith(
-          color: color,
-          fontWeight: FontWeight.w700,
-        ),
-      ),
-    );
-  }
-
-  (String, Color) _resolve(ObsidianUiTokens t, ThemeData theme) {
-    if (status.hasBillingIssue) {
-      return ('Billing Issue', theme.colorScheme.error);
-    }
-    if (status.isTrial) return ('Trial', t.secondary);
-    if (status.isCancelled) return ('Cancelled', t.warning);
-    return ('Active', t.primary);
-  }
-}
-
-class _WarningBanner extends StatelessWidget {
-  const _WarningBanner({
-    required this.icon,
-    required this.text,
-    required this.color,
-  });
-
-  final IconData icon;
-  final String text;
-  final Color color;
-
-  @override
-  Widget build(BuildContext context) {
-    final t = context.obsidian;
-    final theme = Theme.of(context);
-
-    return Container(
-      padding: const EdgeInsets.all(AppSpacing.base),
-      decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.08),
-        borderRadius: BorderRadius.circular(ObsidianUiTokens.radiusMd),
-        border: Border.all(color: color.withValues(alpha: 0.2)),
-      ),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Icon(icon, size: 20, color: color),
-          const SizedBox(width: AppSpacing.sm),
-          Expanded(
-            child: Text(
-              text,
-              style: theme.textTheme.bodySmall?.copyWith(
-                color: t.onSurface,
-                height: 1.4,
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
 class _DetailRow extends StatelessWidget {
   const _DetailRow({required this.label, required this.value, this.valueColor});
 
@@ -488,7 +397,7 @@ class _DetailRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final t = context.obsidian;
+    final t = context.appTokens;
     final theme = Theme.of(context);
 
     return Padding(
@@ -516,70 +425,6 @@ class _DetailRow extends StatelessWidget {
             ),
           ),
         ],
-      ),
-    );
-  }
-}
-
-class _ActionTile extends StatelessWidget {
-  const _ActionTile({
-    required this.icon,
-    required this.label,
-    required this.subtitle,
-    required this.onTap,
-  });
-
-  final IconData icon;
-  final String label;
-  final String subtitle;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final t = context.obsidian;
-    final theme = Theme.of(context);
-
-    return Material(
-      color: t.surfaceContainerLowest,
-      borderRadius: BorderRadius.circular(ObsidianUiTokens.radiusMd),
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.all(AppSpacing.base),
-          child: Row(
-            children: [
-              Container(
-                width: 40,
-                height: 40,
-                decoration: BoxDecoration(
-                  color: t.surfaceContainerHigh,
-                  borderRadius: BorderRadius.circular(
-                    ObsidianUiTokens.radiusSm,
-                  ),
-                ),
-                child: Icon(icon, size: 20, color: t.onSurfaceVariant),
-              ),
-              const SizedBox(width: AppSpacing.md),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(label, style: theme.textTheme.titleSmall),
-                    const SizedBox(height: 2),
-                    Text(
-                      subtitle,
-                      style: theme.textTheme.bodySmall?.copyWith(
-                        color: t.onSurfaceVariant,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              Icon(Icons.chevron_right_rounded, color: t.outlineVariant),
-            ],
-          ),
-        ),
       ),
     );
   }

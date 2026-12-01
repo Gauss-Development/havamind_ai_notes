@@ -138,12 +138,18 @@ class __$$OpenedImplCopyWithImpl<$Res>
 
 /// @nodoc
 
-class _$OpenedImpl implements _Opened {
+class _$OpenedImpl with DiagnosticableTreeMixin implements _Opened {
   const _$OpenedImpl();
 
   @override
-  String toString() {
+  String toString({DiagnosticLevel minLevel = DiagnosticLevel.info}) {
     return 'RecordingEvent.opened()';
+  }
+
+  @override
+  void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+    super.debugFillProperties(properties);
+    properties..add(DiagnosticsProperty('type', 'RecordingEvent.opened'));
   }
 
   @override
@@ -287,12 +293,18 @@ class __$$StartPressedImplCopyWithImpl<$Res>
 
 /// @nodoc
 
-class _$StartPressedImpl implements _StartPressed {
+class _$StartPressedImpl with DiagnosticableTreeMixin implements _StartPressed {
   const _$StartPressedImpl();
 
   @override
-  String toString() {
+  String toString({DiagnosticLevel minLevel = DiagnosticLevel.info}) {
     return 'RecordingEvent.startPressed()';
+  }
+
+  @override
+  void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+    super.debugFillProperties(properties);
+    properties..add(DiagnosticsProperty('type', 'RecordingEvent.startPressed'));
   }
 
   @override
@@ -436,12 +448,18 @@ class __$$PausePressedImplCopyWithImpl<$Res>
 
 /// @nodoc
 
-class _$PausePressedImpl implements _PausePressed {
+class _$PausePressedImpl with DiagnosticableTreeMixin implements _PausePressed {
   const _$PausePressedImpl();
 
   @override
-  String toString() {
+  String toString({DiagnosticLevel minLevel = DiagnosticLevel.info}) {
     return 'RecordingEvent.pausePressed()';
+  }
+
+  @override
+  void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+    super.debugFillProperties(properties);
+    properties..add(DiagnosticsProperty('type', 'RecordingEvent.pausePressed'));
   }
 
   @override
@@ -585,12 +603,21 @@ class __$$ResumePressedImplCopyWithImpl<$Res>
 
 /// @nodoc
 
-class _$ResumePressedImpl implements _ResumePressed {
+class _$ResumePressedImpl
+    with DiagnosticableTreeMixin
+    implements _ResumePressed {
   const _$ResumePressedImpl();
 
   @override
-  String toString() {
+  String toString({DiagnosticLevel minLevel = DiagnosticLevel.info}) {
     return 'RecordingEvent.resumePressed()';
+  }
+
+  @override
+  void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+    super.debugFillProperties(properties);
+    properties
+      ..add(DiagnosticsProperty('type', 'RecordingEvent.resumePressed'));
   }
 
   @override
@@ -734,12 +761,18 @@ class __$$StopPressedImplCopyWithImpl<$Res>
 
 /// @nodoc
 
-class _$StopPressedImpl implements _StopPressed {
+class _$StopPressedImpl with DiagnosticableTreeMixin implements _StopPressed {
   const _$StopPressedImpl();
 
   @override
-  String toString() {
+  String toString({DiagnosticLevel minLevel = DiagnosticLevel.info}) {
     return 'RecordingEvent.stopPressed()';
+  }
+
+  @override
+  void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+    super.debugFillProperties(properties);
+    properties..add(DiagnosticsProperty('type', 'RecordingEvent.stopPressed'));
   }
 
   @override
@@ -883,12 +916,21 @@ class __$$CancelPressedImplCopyWithImpl<$Res>
 
 /// @nodoc
 
-class _$CancelPressedImpl implements _CancelPressed {
+class _$CancelPressedImpl
+    with DiagnosticableTreeMixin
+    implements _CancelPressed {
   const _$CancelPressedImpl();
 
   @override
-  String toString() {
+  String toString({DiagnosticLevel minLevel = DiagnosticLevel.info}) {
     return 'RecordingEvent.cancelPressed()';
+  }
+
+  @override
+  void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+    super.debugFillProperties(properties);
+    properties
+      ..add(DiagnosticsProperty('type', 'RecordingEvent.cancelPressed'));
   }
 
   @override
@@ -1032,12 +1074,18 @@ class __$$SavePressedImplCopyWithImpl<$Res>
 
 /// @nodoc
 
-class _$SavePressedImpl implements _SavePressed {
+class _$SavePressedImpl with DiagnosticableTreeMixin implements _SavePressed {
   const _$SavePressedImpl();
 
   @override
-  String toString() {
+  String toString({DiagnosticLevel minLevel = DiagnosticLevel.info}) {
     return 'RecordingEvent.savePressed()';
+  }
+
+  @override
+  void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+    super.debugFillProperties(properties);
+    properties..add(DiagnosticsProperty('type', 'RecordingEvent.savePressed'));
   }
 
   @override
@@ -1179,12 +1227,18 @@ class __$$TickImplCopyWithImpl<$Res>
 
 /// @nodoc
 
-class _$TickImpl implements _Tick {
+class _$TickImpl with DiagnosticableTreeMixin implements _Tick {
   const _$TickImpl();
 
   @override
-  String toString() {
+  String toString({DiagnosticLevel minLevel = DiagnosticLevel.info}) {
     return 'RecordingEvent.tick()';
+  }
+
+  @override
+  void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+    super.debugFillProperties(properties);
+    properties..add(DiagnosticsProperty('type', 'RecordingEvent.tick'));
   }
 
   @override
@@ -1342,15 +1396,25 @@ class __$$TemplateSelectedImplCopyWithImpl<$Res>
 
 /// @nodoc
 
-class _$TemplateSelectedImpl implements _TemplateSelected {
+class _$TemplateSelectedImpl
+    with DiagnosticableTreeMixin
+    implements _TemplateSelected {
   const _$TemplateSelectedImpl(this.templateId);
 
   @override
   final String templateId;
 
   @override
-  String toString() {
+  String toString({DiagnosticLevel minLevel = DiagnosticLevel.info}) {
     return 'RecordingEvent.templateSelected(templateId: $templateId)';
+  }
+
+  @override
+  void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+    super.debugFillProperties(properties);
+    properties
+      ..add(DiagnosticsProperty('type', 'RecordingEvent.templateSelected'))
+      ..add(DiagnosticsProperty('templateId', templateId));
   }
 
   @override
@@ -1508,7 +1572,7 @@ mixin _$RecordingState {
     required TResult Function(String filePath, int durationSeconds) readyToSave,
     required TResult Function() uploading,
     required TResult Function(AudioNote note) success,
-    required TResult Function(String message) failure,
+    required TResult Function(RecordingError error) failure,
     required TResult Function() limitReached,
   }) => throw _privateConstructorUsedError;
   @optionalTypeArgs
@@ -1519,7 +1583,7 @@ mixin _$RecordingState {
     TResult? Function(String filePath, int durationSeconds)? readyToSave,
     TResult? Function()? uploading,
     TResult? Function(AudioNote note)? success,
-    TResult? Function(String message)? failure,
+    TResult? Function(RecordingError error)? failure,
     TResult? Function()? limitReached,
   }) => throw _privateConstructorUsedError;
   @optionalTypeArgs
@@ -1530,7 +1594,7 @@ mixin _$RecordingState {
     TResult Function(String filePath, int durationSeconds)? readyToSave,
     TResult Function()? uploading,
     TResult Function(AudioNote note)? success,
-    TResult Function(String message)? failure,
+    TResult Function(RecordingError error)? failure,
     TResult Function()? limitReached,
     required TResult orElse(),
   }) => throw _privateConstructorUsedError;
@@ -1628,7 +1692,7 @@ class __$$IdleImplCopyWithImpl<$Res>
 
 /// @nodoc
 
-class _$IdleImpl implements _Idle {
+class _$IdleImpl with DiagnosticableTreeMixin implements _Idle {
   const _$IdleImpl({
     this.templateId = RecordingTemplateIds.founderPitch,
     this.maxSeconds = kMaxRecordingDurationSeconds,
@@ -1644,8 +1708,17 @@ class _$IdleImpl implements _Idle {
   final int maxSeconds;
 
   @override
-  String toString() {
+  String toString({DiagnosticLevel minLevel = DiagnosticLevel.info}) {
     return 'RecordingState.idle(templateId: $templateId, maxSeconds: $maxSeconds)';
+  }
+
+  @override
+  void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+    super.debugFillProperties(properties);
+    properties
+      ..add(DiagnosticsProperty('type', 'RecordingState.idle'))
+      ..add(DiagnosticsProperty('templateId', templateId))
+      ..add(DiagnosticsProperty('maxSeconds', maxSeconds));
   }
 
   @override
@@ -1683,7 +1756,7 @@ class _$IdleImpl implements _Idle {
     required TResult Function(String filePath, int durationSeconds) readyToSave,
     required TResult Function() uploading,
     required TResult Function(AudioNote note) success,
-    required TResult Function(String message) failure,
+    required TResult Function(RecordingError error) failure,
     required TResult Function() limitReached,
   }) {
     return idle(templateId, maxSeconds);
@@ -1698,7 +1771,7 @@ class _$IdleImpl implements _Idle {
     TResult? Function(String filePath, int durationSeconds)? readyToSave,
     TResult? Function()? uploading,
     TResult? Function(AudioNote note)? success,
-    TResult? Function(String message)? failure,
+    TResult? Function(RecordingError error)? failure,
     TResult? Function()? limitReached,
   }) {
     return idle?.call(templateId, maxSeconds);
@@ -1713,7 +1786,7 @@ class _$IdleImpl implements _Idle {
     TResult Function(String filePath, int durationSeconds)? readyToSave,
     TResult Function()? uploading,
     TResult Function(AudioNote note)? success,
-    TResult Function(String message)? failure,
+    TResult Function(RecordingError error)? failure,
     TResult Function()? limitReached,
     required TResult orElse(),
   }) {
@@ -1835,7 +1908,7 @@ class __$$RecordingImplCopyWithImpl<$Res>
 
 /// @nodoc
 
-class _$RecordingImpl implements _Recording {
+class _$RecordingImpl with DiagnosticableTreeMixin implements _Recording {
   const _$RecordingImpl({
     required this.elapsedSeconds,
     required this.filePath,
@@ -1851,8 +1924,18 @@ class _$RecordingImpl implements _Recording {
   final bool isPaused;
 
   @override
-  String toString() {
+  String toString({DiagnosticLevel minLevel = DiagnosticLevel.info}) {
     return 'RecordingState.recording(elapsedSeconds: $elapsedSeconds, filePath: $filePath, isPaused: $isPaused)';
+  }
+
+  @override
+  void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+    super.debugFillProperties(properties);
+    properties
+      ..add(DiagnosticsProperty('type', 'RecordingState.recording'))
+      ..add(DiagnosticsProperty('elapsedSeconds', elapsedSeconds))
+      ..add(DiagnosticsProperty('filePath', filePath))
+      ..add(DiagnosticsProperty('isPaused', isPaused));
   }
 
   @override
@@ -1893,7 +1976,7 @@ class _$RecordingImpl implements _Recording {
     required TResult Function(String filePath, int durationSeconds) readyToSave,
     required TResult Function() uploading,
     required TResult Function(AudioNote note) success,
-    required TResult Function(String message) failure,
+    required TResult Function(RecordingError error) failure,
     required TResult Function() limitReached,
   }) {
     return recording(elapsedSeconds, filePath, isPaused);
@@ -1908,7 +1991,7 @@ class _$RecordingImpl implements _Recording {
     TResult? Function(String filePath, int durationSeconds)? readyToSave,
     TResult? Function()? uploading,
     TResult? Function(AudioNote note)? success,
-    TResult? Function(String message)? failure,
+    TResult? Function(RecordingError error)? failure,
     TResult? Function()? limitReached,
   }) {
     return recording?.call(elapsedSeconds, filePath, isPaused);
@@ -1923,7 +2006,7 @@ class _$RecordingImpl implements _Recording {
     TResult Function(String filePath, int durationSeconds)? readyToSave,
     TResult Function()? uploading,
     TResult Function(AudioNote note)? success,
-    TResult Function(String message)? failure,
+    TResult Function(RecordingError error)? failure,
     TResult Function()? limitReached,
     required TResult orElse(),
   }) {
@@ -2039,7 +2122,7 @@ class __$$ReadyToSaveImplCopyWithImpl<$Res>
 
 /// @nodoc
 
-class _$ReadyToSaveImpl implements _ReadyToSave {
+class _$ReadyToSaveImpl with DiagnosticableTreeMixin implements _ReadyToSave {
   const _$ReadyToSaveImpl({
     required this.filePath,
     required this.durationSeconds,
@@ -2051,8 +2134,17 @@ class _$ReadyToSaveImpl implements _ReadyToSave {
   final int durationSeconds;
 
   @override
-  String toString() {
+  String toString({DiagnosticLevel minLevel = DiagnosticLevel.info}) {
     return 'RecordingState.readyToSave(filePath: $filePath, durationSeconds: $durationSeconds)';
+  }
+
+  @override
+  void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+    super.debugFillProperties(properties);
+    properties
+      ..add(DiagnosticsProperty('type', 'RecordingState.readyToSave'))
+      ..add(DiagnosticsProperty('filePath', filePath))
+      ..add(DiagnosticsProperty('durationSeconds', durationSeconds));
   }
 
   @override
@@ -2090,7 +2182,7 @@ class _$ReadyToSaveImpl implements _ReadyToSave {
     required TResult Function(String filePath, int durationSeconds) readyToSave,
     required TResult Function() uploading,
     required TResult Function(AudioNote note) success,
-    required TResult Function(String message) failure,
+    required TResult Function(RecordingError error) failure,
     required TResult Function() limitReached,
   }) {
     return readyToSave(filePath, durationSeconds);
@@ -2105,7 +2197,7 @@ class _$ReadyToSaveImpl implements _ReadyToSave {
     TResult? Function(String filePath, int durationSeconds)? readyToSave,
     TResult? Function()? uploading,
     TResult? Function(AudioNote note)? success,
-    TResult? Function(String message)? failure,
+    TResult? Function(RecordingError error)? failure,
     TResult? Function()? limitReached,
   }) {
     return readyToSave?.call(filePath, durationSeconds);
@@ -2120,7 +2212,7 @@ class _$ReadyToSaveImpl implements _ReadyToSave {
     TResult Function(String filePath, int durationSeconds)? readyToSave,
     TResult Function()? uploading,
     TResult Function(AudioNote note)? success,
-    TResult Function(String message)? failure,
+    TResult Function(RecordingError error)? failure,
     TResult Function()? limitReached,
     required TResult orElse(),
   }) {
@@ -2216,12 +2308,18 @@ class __$$UploadingImplCopyWithImpl<$Res>
 
 /// @nodoc
 
-class _$UploadingImpl implements _Uploading {
+class _$UploadingImpl with DiagnosticableTreeMixin implements _Uploading {
   const _$UploadingImpl();
 
   @override
-  String toString() {
+  String toString({DiagnosticLevel minLevel = DiagnosticLevel.info}) {
     return 'RecordingState.uploading()';
+  }
+
+  @override
+  void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+    super.debugFillProperties(properties);
+    properties..add(DiagnosticsProperty('type', 'RecordingState.uploading'));
   }
 
   @override
@@ -2246,7 +2344,7 @@ class _$UploadingImpl implements _Uploading {
     required TResult Function(String filePath, int durationSeconds) readyToSave,
     required TResult Function() uploading,
     required TResult Function(AudioNote note) success,
-    required TResult Function(String message) failure,
+    required TResult Function(RecordingError error) failure,
     required TResult Function() limitReached,
   }) {
     return uploading();
@@ -2261,7 +2359,7 @@ class _$UploadingImpl implements _Uploading {
     TResult? Function(String filePath, int durationSeconds)? readyToSave,
     TResult? Function()? uploading,
     TResult? Function(AudioNote note)? success,
-    TResult? Function(String message)? failure,
+    TResult? Function(RecordingError error)? failure,
     TResult? Function()? limitReached,
   }) {
     return uploading?.call();
@@ -2276,7 +2374,7 @@ class _$UploadingImpl implements _Uploading {
     TResult Function(String filePath, int durationSeconds)? readyToSave,
     TResult Function()? uploading,
     TResult Function(AudioNote note)? success,
-    TResult Function(String message)? failure,
+    TResult Function(RecordingError error)? failure,
     TResult Function()? limitReached,
     required TResult orElse(),
   }) {
@@ -2374,15 +2472,23 @@ class __$$SuccessImplCopyWithImpl<$Res>
 
 /// @nodoc
 
-class _$SuccessImpl implements _Success {
+class _$SuccessImpl with DiagnosticableTreeMixin implements _Success {
   const _$SuccessImpl(this.note);
 
   @override
   final AudioNote note;
 
   @override
-  String toString() {
+  String toString({DiagnosticLevel minLevel = DiagnosticLevel.info}) {
     return 'RecordingState.success(note: $note)';
+  }
+
+  @override
+  void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+    super.debugFillProperties(properties);
+    properties
+      ..add(DiagnosticsProperty('type', 'RecordingState.success'))
+      ..add(DiagnosticsProperty('note', note));
   }
 
   @override
@@ -2417,7 +2523,7 @@ class _$SuccessImpl implements _Success {
     required TResult Function(String filePath, int durationSeconds) readyToSave,
     required TResult Function() uploading,
     required TResult Function(AudioNote note) success,
-    required TResult Function(String message) failure,
+    required TResult Function(RecordingError error) failure,
     required TResult Function() limitReached,
   }) {
     return success(note);
@@ -2432,7 +2538,7 @@ class _$SuccessImpl implements _Success {
     TResult? Function(String filePath, int durationSeconds)? readyToSave,
     TResult? Function()? uploading,
     TResult? Function(AudioNote note)? success,
-    TResult? Function(String message)? failure,
+    TResult? Function(RecordingError error)? failure,
     TResult? Function()? limitReached,
   }) {
     return success?.call(note);
@@ -2447,7 +2553,7 @@ class _$SuccessImpl implements _Success {
     TResult Function(String filePath, int durationSeconds)? readyToSave,
     TResult Function()? uploading,
     TResult Function(AudioNote note)? success,
-    TResult Function(String message)? failure,
+    TResult Function(RecordingError error)? failure,
     TResult Function()? limitReached,
     required TResult orElse(),
   }) {
@@ -2523,7 +2629,7 @@ abstract class _$$FailureImplCopyWith<$Res> {
     $Res Function(_$FailureImpl) then,
   ) = __$$FailureImplCopyWithImpl<$Res>;
   @useResult
-  $Res call({String message});
+  $Res call({RecordingError error});
 }
 
 /// @nodoc
@@ -2539,13 +2645,13 @@ class __$$FailureImplCopyWithImpl<$Res>
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
-  $Res call({Object? message = null}) {
+  $Res call({Object? error = null}) {
     return _then(
       _$FailureImpl(
-        null == message
-            ? _value.message
-            : message // ignore: cast_nullable_to_non_nullable
-                  as String,
+        null == error
+            ? _value.error
+            : error // ignore: cast_nullable_to_non_nullable
+                  as RecordingError,
       ),
     );
   }
@@ -2553,15 +2659,23 @@ class __$$FailureImplCopyWithImpl<$Res>
 
 /// @nodoc
 
-class _$FailureImpl implements _Failure {
-  const _$FailureImpl(this.message);
+class _$FailureImpl with DiagnosticableTreeMixin implements _Failure {
+  const _$FailureImpl(this.error);
 
   @override
-  final String message;
+  final RecordingError error;
 
   @override
-  String toString() {
-    return 'RecordingState.failure(message: $message)';
+  String toString({DiagnosticLevel minLevel = DiagnosticLevel.info}) {
+    return 'RecordingState.failure(error: $error)';
+  }
+
+  @override
+  void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+    super.debugFillProperties(properties);
+    properties
+      ..add(DiagnosticsProperty('type', 'RecordingState.failure'))
+      ..add(DiagnosticsProperty('error', error));
   }
 
   @override
@@ -2569,11 +2683,11 @@ class _$FailureImpl implements _Failure {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _$FailureImpl &&
-            (identical(other.message, message) || other.message == message));
+            (identical(other.error, error) || other.error == error));
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, message);
+  int get hashCode => Object.hash(runtimeType, error);
 
   /// Create a copy of RecordingState
   /// with the given fields replaced by the non-null parameter values.
@@ -2596,10 +2710,10 @@ class _$FailureImpl implements _Failure {
     required TResult Function(String filePath, int durationSeconds) readyToSave,
     required TResult Function() uploading,
     required TResult Function(AudioNote note) success,
-    required TResult Function(String message) failure,
+    required TResult Function(RecordingError error) failure,
     required TResult Function() limitReached,
   }) {
-    return failure(message);
+    return failure(error);
   }
 
   @override
@@ -2611,10 +2725,10 @@ class _$FailureImpl implements _Failure {
     TResult? Function(String filePath, int durationSeconds)? readyToSave,
     TResult? Function()? uploading,
     TResult? Function(AudioNote note)? success,
-    TResult? Function(String message)? failure,
+    TResult? Function(RecordingError error)? failure,
     TResult? Function()? limitReached,
   }) {
-    return failure?.call(message);
+    return failure?.call(error);
   }
 
   @override
@@ -2626,12 +2740,12 @@ class _$FailureImpl implements _Failure {
     TResult Function(String filePath, int durationSeconds)? readyToSave,
     TResult Function()? uploading,
     TResult Function(AudioNote note)? success,
-    TResult Function(String message)? failure,
+    TResult Function(RecordingError error)? failure,
     TResult Function()? limitReached,
     required TResult orElse(),
   }) {
     if (failure != null) {
-      return failure(message);
+      return failure(error);
     }
     return orElse();
   }
@@ -2684,9 +2798,9 @@ class _$FailureImpl implements _Failure {
 }
 
 abstract class _Failure implements RecordingState {
-  const factory _Failure(final String message) = _$FailureImpl;
+  const factory _Failure(final RecordingError error) = _$FailureImpl;
 
-  String get message;
+  RecordingError get error;
 
   /// Create a copy of RecordingState
   /// with the given fields replaced by the non-null parameter values.
@@ -2718,12 +2832,18 @@ class __$$LimitReachedImplCopyWithImpl<$Res>
 
 /// @nodoc
 
-class _$LimitReachedImpl implements _LimitReached {
+class _$LimitReachedImpl with DiagnosticableTreeMixin implements _LimitReached {
   const _$LimitReachedImpl();
 
   @override
-  String toString() {
+  String toString({DiagnosticLevel minLevel = DiagnosticLevel.info}) {
     return 'RecordingState.limitReached()';
+  }
+
+  @override
+  void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+    super.debugFillProperties(properties);
+    properties..add(DiagnosticsProperty('type', 'RecordingState.limitReached'));
   }
 
   @override
@@ -2748,7 +2868,7 @@ class _$LimitReachedImpl implements _LimitReached {
     required TResult Function(String filePath, int durationSeconds) readyToSave,
     required TResult Function() uploading,
     required TResult Function(AudioNote note) success,
-    required TResult Function(String message) failure,
+    required TResult Function(RecordingError error) failure,
     required TResult Function() limitReached,
   }) {
     return limitReached();
@@ -2763,7 +2883,7 @@ class _$LimitReachedImpl implements _LimitReached {
     TResult? Function(String filePath, int durationSeconds)? readyToSave,
     TResult? Function()? uploading,
     TResult? Function(AudioNote note)? success,
-    TResult? Function(String message)? failure,
+    TResult? Function(RecordingError error)? failure,
     TResult? Function()? limitReached,
   }) {
     return limitReached?.call();
@@ -2778,7 +2898,7 @@ class _$LimitReachedImpl implements _LimitReached {
     TResult Function(String filePath, int durationSeconds)? readyToSave,
     TResult Function()? uploading,
     TResult Function(AudioNote note)? success,
-    TResult Function(String message)? failure,
+    TResult Function(RecordingError error)? failure,
     TResult Function()? limitReached,
     required TResult orElse(),
   }) {

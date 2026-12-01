@@ -19,7 +19,7 @@ class PaywallPage extends StatelessWidget {
         leading: IconButton(
           icon: const Icon(Icons.close_rounded),
           onPressed: () => Navigator.of(context).maybePop(),
-          tooltip: 'Close',
+          tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
         ),
         title: const SizedBox.shrink(),
       ),

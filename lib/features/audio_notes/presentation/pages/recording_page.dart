@@ -45,10 +45,10 @@ class _RecordingView extends StatelessWidget {
     return BlocConsumer<RecordingBloc, RecordingState>(
       listener: (context, state) {
         state.maybeWhen(
-          failure: (m) {
+          failure: (error) {
             ScaffoldMessenger.of(
               context,
-            ).showSnackBar(SnackBar(content: Text(m)));
+            ).showSnackBar(SnackBar(content: Text(_errorText(l10n, error))));
           },
           limitReached: () {
             showPaywallSheet(context, limitReached: true);
@@ -226,6 +226,15 @@ class _RecordingView extends StatelessWidget {
   }
 }
 
+String _errorText(AppLocalizations l10n, RecordingError error) =>
+    switch (error) {
+      RecordingError.micDenied => l10n.recordErrorMicDenied,
+      RecordingError.micBlocked => l10n.recordErrorMicBlocked,
+      RecordingError.micBusy => l10n.recordErrorMicBusy,
+      RecordingError.failed => l10n.recordErrorFailed,
+      RecordingError.uploadFailed => l10n.recordErrorUploadFailed,
+    };
+
 /// Quota left caps the take; round up so 30 s left reads "1 minute", not 0.
 String _maxHint(AppLocalizations l10n, int maxSeconds) => maxSeconds > 0
     ? l10n.maxMinutes((maxSeconds + 59) ~/ 60)
@@ -313,10 +322,10 @@ class _RecordingFooterControls extends StatelessWidget {
           ],
         ),
       ),
-      failure: (message) => Padding(
+      failure: (error) => Padding(
         padding: const EdgeInsets.only(bottom: AppSpacing.sm),
         child: Text(
-          message,
+          _errorText(l10n, error),
           textAlign: TextAlign.center,
           style: theme.textTheme.bodySmall?.copyWith(
             color: Theme.of(context).colorScheme.error,

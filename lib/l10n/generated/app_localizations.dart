@@ -476,6 +476,36 @@ abstract class AppLocalizations {
   /// **'Recording continues while the screen is off.'**
   String get recordNotificationContent;
 
+  /// No description provided for @recordErrorMicDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Hava Mind needs microphone access to record.'**
+  String get recordErrorMicDenied;
+
+  /// No description provided for @recordErrorMicBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Microphone access is off. Turn it on in Settings → Hava Mind → Microphone.'**
+  String get recordErrorMicBlocked;
+
+  /// No description provided for @recordErrorMicBusy.
+  ///
+  /// In en, this message translates to:
+  /// **'The microphone is busy with another recording. Finish it first.'**
+  String get recordErrorMicBusy;
+
+  /// No description provided for @recordErrorFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong with the recording. Try again.'**
+  String get recordErrorFailed;
+
+  /// No description provided for @recordErrorUploadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t upload the recording. Check your connection.'**
+  String get recordErrorUploadFailed;
+
   /// No description provided for @debriefAboutMinutes.
   ///
   /// In en, this message translates to:
@@ -971,25 +1001,25 @@ abstract class AppLocalizations {
   /// No description provided for @paywallTitle.
   ///
   /// In en, this message translates to:
-  /// **'A living thesis, not another note'**
+  /// **'Every meeting, summed up'**
   String get paywallTitle;
 
   /// No description provided for @paywallSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Debrief the call you just finished. See what changed, what is still a bet, and who to talk to next.'**
+  /// **'Record the meeting. Right after it ends you get the summary, key takeaways and next steps, ready to share.'**
   String get paywallSubtitle;
 
   /// No description provided for @paywallLimitReachedTitle.
   ///
   /// In en, this message translates to:
-  /// **'You\'ve used all your minutes'**
+  /// **'You\'ve used this month\'s minutes'**
   String get paywallLimitReachedTitle;
 
   /// No description provided for @paywallLimitReachedSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Upgrade to keep debriefing conversations this month — not to score another note.'**
+  /// **'Upgrade to keep recording meetings. Your summaries stay with you.'**
   String get paywallLimitReachedSubtitle;
 
   /// No description provided for @paywallEverythingYouGet.
@@ -1019,19 +1049,19 @@ abstract class AppLocalizations {
   /// No description provided for @paywallTagFree.
   ///
   /// In en, this message translates to:
-  /// **'One short week-one loop.'**
+  /// **'Try it on a couple of meetings.'**
   String get paywallTagFree;
 
   /// No description provided for @paywallTagBasic.
   ///
   /// In en, this message translates to:
-  /// **'Thesis plus the week\'s debriefs.'**
+  /// **'For a few meetings a week.'**
   String get paywallTagBasic;
 
   /// No description provided for @paywallTagPro.
   ///
   /// In en, this message translates to:
-  /// **'Full week loop — versions, artifact, next conversation.'**
+  /// **'For a busy calendar.'**
   String get paywallTagPro;
 
   /// No description provided for @paywallBillingMonthly.
@@ -1112,83 +1142,107 @@ abstract class AppLocalizations {
   /// **'No active purchases to restore.'**
   String get paywallNoActivePurchases;
 
-  /// No description provided for @paywallMinutesPerMonth.
+  /// No description provided for @paywallBadge.
   ///
   /// In en, this message translates to:
-  /// **'{count} minutes of recordings / month'**
-  String paywallMinutesPerMonth(int count);
+  /// **'HAVA MIND PRO'**
+  String get paywallBadge;
 
-  /// No description provided for @paywallValueThesisTitle.
+  /// No description provided for @paywallPriceFree.
   ///
   /// In en, this message translates to:
-  /// **'Living thesis'**
-  String get paywallValueThesisTitle;
+  /// **'Free'**
+  String get paywallPriceFree;
 
-  /// No description provided for @paywallValueThesisBody.
+  /// No description provided for @paywallPurchaseFailed.
   ///
   /// In en, this message translates to:
-  /// **'One thesis that gets sharper after every conversation — not a new analysis of every note.'**
-  String get paywallValueThesisBody;
+  /// **'Couldn\'t complete the purchase. Try again.'**
+  String get paywallPurchaseFailed;
 
-  /// No description provided for @paywallValueDebriefTitle.
+  /// No description provided for @paywallPaymentPending.
   ///
   /// In en, this message translates to:
-  /// **'Debrief after the call'**
-  String get paywallValueDebriefTitle;
+  /// **'Payment is pending approval. Your plan unlocks once it goes through.'**
+  String get paywallPaymentPending;
 
-  /// No description provided for @paywallValueDebriefBody.
+  /// No description provided for @paywallPurchaseNotAllowed.
   ///
   /// In en, this message translates to:
-  /// **'Two-minute voice notes after a real conversation. What died, what held, what is still unbacked.'**
-  String get paywallValueDebriefBody;
+  /// **'Purchases aren\'t allowed on this device.'**
+  String get paywallPurchaseNotAllowed;
 
-  /// No description provided for @paywallValueNextTitle.
+  /// No description provided for @paywallHoursPerMonth.
   ///
   /// In en, this message translates to:
-  /// **'Next conversation'**
-  String get paywallValueNextTitle;
+  /// **'{count, plural, one{{count} hour of meetings a month} other{{count} hours of meetings a month}}'**
+  String paywallHoursPerMonth(int count);
 
-  /// No description provided for @paywallValueNextBody.
+  /// No description provided for @paywallValueSummaryTitle.
   ///
   /// In en, this message translates to:
-  /// **'Who to talk to next, and what not to ask.'**
-  String get paywallValueNextBody;
+  /// **'Summary right after the meeting'**
+  String get paywallValueSummaryTitle;
 
-  /// No description provided for @paywallValueArtifactTitle.
+  /// No description provided for @paywallValueSummaryBody.
   ///
   /// In en, this message translates to:
-  /// **'Weekly artifact'**
-  String get paywallValueArtifactTitle;
+  /// **'Who, what and how it ended, plus the main takeaways.'**
+  String get paywallValueSummaryBody;
 
-  /// No description provided for @paywallValueArtifactBody.
+  /// No description provided for @paywallValueActionsTitle.
   ///
   /// In en, this message translates to:
-  /// **'Highlights, metrics, and an ask from the week\'s corpus — ready to send.'**
-  String get paywallValueArtifactBody;
+  /// **'Decisions and next steps'**
+  String get paywallValueActionsTitle;
 
-  /// No description provided for @paywallFeatureThesisDebriefs.
+  /// No description provided for @paywallValueActionsBody.
   ///
   /// In en, this message translates to:
-  /// **'Living thesis + debriefs'**
-  String get paywallFeatureThesisDebriefs;
+  /// **'Tasks, open questions and objections, depending on the meeting type.'**
+  String get paywallValueActionsBody;
 
-  /// No description provided for @paywallFeatureWeeklyArtifact.
+  /// No description provided for @paywallValueLongTitle.
   ///
   /// In en, this message translates to:
-  /// **'Weekly artifact you can send'**
-  String get paywallFeatureWeeklyArtifact;
+  /// **'{count, plural, one{Up to {count} minute} other{Up to {count} minutes}}'**
+  String paywallValueLongTitle(int count);
 
-  /// No description provided for @paywallFeatureThesisFromDebriefs.
+  /// No description provided for @paywallValueLongBody.
   ///
   /// In en, this message translates to:
-  /// **'Living thesis that updates from debriefs'**
-  String get paywallFeatureThesisFromDebriefs;
+  /// **'Keeps recording with the screen off or the app in the background.'**
+  String get paywallValueLongBody;
 
-  /// No description provided for @paywallFeatureSearchTags.
+  /// No description provided for @paywallValueShareTitle.
   ///
   /// In en, this message translates to:
-  /// **'Search, tags & favorites'**
-  String get paywallFeatureSearchTags;
+  /// **'Share in one tap'**
+  String get paywallValueShareTitle;
+
+  /// No description provided for @paywallValueShareBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Send the summary to your team as text: chat, email, notes.'**
+  String get paywallValueShareBody;
+
+  /// No description provided for @paywallFeatureSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Summary, takeaways and next steps'**
+  String get paywallFeatureSummary;
+
+  /// No description provided for @paywallFeatureShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Share as text'**
+  String get paywallFeatureShare;
+
+  /// No description provided for @paywallFeatureEverythingFree.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything in Free'**
+  String get paywallFeatureEverythingFree;
 
   /// No description provided for @paywallFeatureEverythingBasic.
   ///
@@ -1196,17 +1250,305 @@ abstract class AppLocalizations {
   /// **'Everything in Basic'**
   String get paywallFeatureEverythingBasic;
 
-  /// No description provided for @paywallFeatureThesisVersions.
+  /// No description provided for @subscriptionStatusActive.
   ///
   /// In en, this message translates to:
-  /// **'Thesis versions without a 5-round cap'**
-  String get paywallFeatureThesisVersions;
+  /// **'Active'**
+  String get subscriptionStatusActive;
 
-  /// No description provided for @paywallFeatureArtifactAndScript.
+  /// No description provided for @subscriptionStatusTrial.
   ///
   /// In en, this message translates to:
-  /// **'Weekly artifact + next-conversation script'**
-  String get paywallFeatureArtifactAndScript;
+  /// **'Trial'**
+  String get subscriptionStatusTrial;
+
+  /// No description provided for @subscriptionStatusCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get subscriptionStatusCancelled;
+
+  /// No description provided for @subscriptionStatusBillingIssue.
+  ///
+  /// In en, this message translates to:
+  /// **'Billing issue'**
+  String get subscriptionStatusBillingIssue;
+
+  /// No description provided for @subscriptionBilledMonthly.
+  ///
+  /// In en, this message translates to:
+  /// **'Billed monthly'**
+  String get subscriptionBilledMonthly;
+
+  /// No description provided for @subscriptionBilledYearly.
+  ///
+  /// In en, this message translates to:
+  /// **'Billed yearly'**
+  String get subscriptionBilledYearly;
+
+  /// No description provided for @subscriptionLifetime.
+  ///
+  /// In en, this message translates to:
+  /// **'Lifetime access'**
+  String get subscriptionLifetime;
+
+  /// No description provided for @subscriptionBannerBillingIssue.
+  ///
+  /// In en, this message translates to:
+  /// **'There\'s a problem with your payment. Update your payment method to keep your plan.'**
+  String get subscriptionBannerBillingIssue;
+
+  /// No description provided for @subscriptionBannerAccessUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscription cancelled. Access until {date}.'**
+  String subscriptionBannerAccessUntil(String date);
+
+  /// No description provided for @subscriptionBannerCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscription cancelled.'**
+  String get subscriptionBannerCancelled;
+
+  /// No description provided for @subscriptionBannerTrialEnds.
+  ///
+  /// In en, this message translates to:
+  /// **'Free trial ends {date}.'**
+  String subscriptionBannerTrialEnds(String date);
+
+  /// No description provided for @subscriptionBannerTrialActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Free trial is active.'**
+  String get subscriptionBannerTrialActive;
+
+  /// No description provided for @subscriptionRenewsOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Renews {date}'**
+  String subscriptionRenewsOn(String date);
+
+  /// No description provided for @subscriptionDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscription details'**
+  String get subscriptionDetails;
+
+  /// No description provided for @subscriptionManage.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage subscription'**
+  String get subscriptionManage;
+
+  /// No description provided for @subscriptionResubscribe.
+  ///
+  /// In en, this message translates to:
+  /// **'Resubscribe or get help'**
+  String get subscriptionResubscribe;
+
+  /// No description provided for @subscriptionFreeSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Upgrade for more recording time'**
+  String get subscriptionFreeSubtitle;
+
+  /// No description provided for @subscriptionUpgrade.
+  ///
+  /// In en, this message translates to:
+  /// **'Upgrade to Pro'**
+  String get subscriptionUpgrade;
+
+  /// No description provided for @subscriptionLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load your subscription.'**
+  String get subscriptionLoadError;
+
+  /// No description provided for @subscriptionYourAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account'**
+  String get subscriptionYourAccount;
+
+  /// No description provided for @subscriptionMemberSince.
+  ///
+  /// In en, this message translates to:
+  /// **'Member since {date}'**
+  String subscriptionMemberSince(String date);
+
+  /// No description provided for @subscriptionQuotaTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Recording quota'**
+  String get subscriptionQuotaTitle;
+
+  /// No description provided for @subscriptionUsageOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{used} of {limit} min'**
+  String subscriptionUsageOf(int used, int limit);
+
+  /// No description provided for @subscriptionMinutesLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} min left'**
+  String subscriptionMinutesLeft(int count);
+
+  /// No description provided for @subscriptionRingMinLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'min left'**
+  String get subscriptionRingMinLeft;
+
+  /// No description provided for @subscriptionUsageLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Usage'**
+  String get subscriptionUsageLabel;
+
+  /// No description provided for @subscriptionQuotaPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Counts transcribed audio for the current billing period ({range}).'**
+  String subscriptionQuotaPeriod(String range);
+
+  /// No description provided for @subscriptionQuotaExhausted.
+  ///
+  /// In en, this message translates to:
+  /// **'Quota used for this period. Upgrade for more recording time.'**
+  String get subscriptionQuotaExhausted;
+
+  /// No description provided for @subscriptionUsageRemaining.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{tier} · {count} minute left this period} other{{tier} · {count} minutes left this period}}'**
+  String subscriptionUsageRemaining(String tier, int count);
+
+  /// No description provided for @subscriptionChangePlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Change plan'**
+  String get subscriptionChangePlan;
+
+  /// No description provided for @subscriptionChangePlanSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare plans and billing periods'**
+  String get subscriptionChangePlanSubtitle;
+
+  /// No description provided for @subscriptionManageSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel, update payment, or get help'**
+  String get subscriptionManageSubtitle;
+
+  /// No description provided for @subscriptionManageSubtitleCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Resubscribe or update payment'**
+  String get subscriptionManageSubtitleCancelled;
+
+  /// No description provided for @subscriptionSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscription'**
+  String get subscriptionSection;
+
+  /// No description provided for @subscriptionNextRenewal.
+  ///
+  /// In en, this message translates to:
+  /// **'Next renewal'**
+  String get subscriptionNextRenewal;
+
+  /// No description provided for @subscriptionExpires.
+  ///
+  /// In en, this message translates to:
+  /// **'Expires'**
+  String get subscriptionExpires;
+
+  /// No description provided for @subscriptionDuration.
+  ///
+  /// In en, this message translates to:
+  /// **'Duration'**
+  String get subscriptionDuration;
+
+  /// No description provided for @subscriptionForever.
+  ///
+  /// In en, this message translates to:
+  /// **'Forever'**
+  String get subscriptionForever;
+
+  /// No description provided for @subscriptionSince.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscribed since'**
+  String get subscriptionSince;
+
+  /// No description provided for @subscriptionPurchasedVia.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchased via'**
+  String get subscriptionPurchasedVia;
+
+  /// No description provided for @subscriptionStoreWeb.
+  ///
+  /// In en, this message translates to:
+  /// **'Web'**
+  String get subscriptionStoreWeb;
+
+  /// No description provided for @subscriptionStorePromotional.
+  ///
+  /// In en, this message translates to:
+  /// **'Promotional'**
+  String get subscriptionStorePromotional;
+
+  /// No description provided for @subscriptionPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Period'**
+  String get subscriptionPeriod;
+
+  /// No description provided for @subscriptionFreeTrial.
+  ///
+  /// In en, this message translates to:
+  /// **'Free trial'**
+  String get subscriptionFreeTrial;
+
+  /// No description provided for @subscriptionIntroOffer.
+  ///
+  /// In en, this message translates to:
+  /// **'Introductory offer'**
+  String get subscriptionIntroOffer;
+
+  /// No description provided for @subscriptionEnvironment.
+  ///
+  /// In en, this message translates to:
+  /// **'Environment'**
+  String get subscriptionEnvironment;
+
+  /// No description provided for @subscriptionSandbox.
+  ///
+  /// In en, this message translates to:
+  /// **'Sandbox (testing)'**
+  String get subscriptionSandbox;
+
+  /// No description provided for @subscriptionCenterTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscription & billing'**
+  String get subscriptionCenterTitle;
+
+  /// No description provided for @subscriptionCenterSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Plans, payments, and renewals'**
+  String get subscriptionCenterSubtitle;
+
+  /// No description provided for @subscriptionCenterIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage your plan, fix payment issues, or get help. Some changes go through the App Store or Google Play and may take a few minutes.'**
+  String get subscriptionCenterIntro;
 
   /// No description provided for @planGapsTitle.
   ///

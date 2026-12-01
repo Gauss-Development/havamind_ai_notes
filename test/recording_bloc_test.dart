@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:sample/core/constants/audio_notes_constants.dart';
+import 'package:sample/core/error/failure.dart';
 import 'package:sample/core/usecases/usecase.dart';
 import 'package:sample/features/audio_notes/data/services/audio_recording_service.dart';
 import 'package:sample/features/audio_notes/domain/usecases/process_local_audio_note_usecase.dart';
@@ -291,5 +292,84 @@ void main() {
     );
     verify(() => recording.stopRecording()).called(1);
     await bloc.close();
+  });
+
+  group('errors reach the page as codes, not raw exception text', () {
+    bool isIdle(RecordingState s) =>
+        s.maybeWhen(idle: (_, _) => true, orElse: () => false);
+
+    test('busy microphone maps to micBusy', () async {
+      when(
+        () => recording.startRecording(any()),
+      ).thenThrow(const MicrophoneBusyException());
+      final bloc = buildBloc()..add(const RecordingEvent.startPressed());
+      await expectLater(
+        bloc.stream,
+        emitsInOrder([
+          const RecordingState.failure(RecordingError.micBusy),
+          predicate<RecordingState>(isIdle),
+        ]),
+      );
+      await bloc.close();
+    });
+
+    test('any other start error maps to failed', () async {
+      when(
+        () => recording.startRecording(any()),
+      ).thenThrow(Exception('PlatformException(record, boom)'));
+      final bloc = buildBloc()..add(const RecordingEvent.startPressed());
+      await expectLater(
+        bloc.stream,
+        emits(const RecordingState.failure(RecordingError.failed)),
+      );
+      await bloc.close();
+    });
+
+    test('denied microphone maps to micDenied', () async {
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(permissionsChannel, (call) async {
+            // PermissionStatus.denied == 0.
+            if (call.method == 'checkPermissionStatus') return 0;
+            if (call.method == 'requestPermissions') return <int, int>{7: 0};
+            return null;
+          });
+      final bloc = buildBloc()..add(const RecordingEvent.startPressed());
+      await expectLater(
+        bloc.stream,
+        emits(const RecordingState.failure(RecordingError.micDenied)),
+      );
+      verifyNever(() => recording.startRecording(any()));
+      await bloc.close();
+    });
+
+    test('upload failure maps to uploadFailed', () async {
+      registerFallbackValue(
+        const ProcessLocalAudioNoteParams(
+          localFilePath: path,
+          durationSeconds: 1,
+          templateId: 'x',
+        ),
+      );
+      when(() => processLocalAudioNote(any())).thenAnswer(
+        (_) async => const Left(ServerFailure('SocketException: host lookup')),
+      );
+      final bloc = buildBloc()..add(const RecordingEvent.startPressed());
+      await bloc.stream.firstWhere(
+        (s) => s.maybeWhen(recording: (_, _, _) => true, orElse: () => false),
+      );
+      bloc.add(const RecordingEvent.stopPressed());
+      await bloc.stream.firstWhere(
+        (s) => s.maybeWhen(readyToSave: (_, _) => true, orElse: () => false),
+      );
+      bloc.add(const RecordingEvent.savePressed());
+      await expectLater(
+        bloc.stream,
+        emitsInOrder([
+          const RecordingState.uploading(),
+          const RecordingState.failure(RecordingError.uploadFailed),
+        ]),
+      );
+      await bloc.close();
+    });
   });
 }

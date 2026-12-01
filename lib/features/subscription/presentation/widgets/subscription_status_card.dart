@@ -1,14 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:intl/intl.dart';
 import 'package:sample/core/theme/app_spacing.dart';
 import 'package:sample/core/theme/obsidian_ui_tokens.dart';
+import 'package:sample/core/widgets/app_list_row.dart';
 import 'package:sample/features/subscription/domain/entities/subscription_status.dart';
 import 'package:sample/features/subscription/domain/entities/usage_info.dart';
 import 'package:sample/features/subscription/presentation/cubit/subscription_cubit.dart';
 import 'package:sample/features/subscription/presentation/cubit/subscription_state.dart';
 import 'package:sample/features/subscription/presentation/widgets/subscription_detail_sheet.dart';
+import 'package:sample/features/subscription/presentation/widgets/subscription_labels.dart';
 import 'package:sample/features/subscription/presentation/widgets/usage_circular_indicator.dart';
+import 'package:sample/l10n/generated/app_localizations.dart';
 
 class SubscriptionStatusCard extends StatelessWidget {
   const SubscriptionStatusCard({
@@ -31,9 +33,14 @@ class SubscriptionStatusCard extends StatelessWidget {
           (prev is SubscriptionLoading && curr is SubscriptionLoaded),
       listener: (context, state) {
         if (state is SubscriptionError) {
-          ScaffoldMessenger.of(
-            context,
-          ).showSnackBar(SnackBar(content: Text(state.message)));
+          debugPrint('Subscription error: ${state.message}');
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(
+                AppLocalizations.of(context)!.subscriptionLoadError,
+              ),
+            ),
+          );
         }
       },
       builder: (context, state) {
@@ -61,7 +68,7 @@ class SubscriptionStatusCard extends StatelessWidget {
         }
 
         if (state is SubscriptionError) {
-          return _ErrorCard(message: state.message);
+          return const _ErrorCard();
         }
 
         return const SizedBox.shrink();
@@ -72,6 +79,8 @@ class SubscriptionStatusCard extends StatelessWidget {
 
 // ── Card shell ────────────────────────────────────────────────────────────────
 
+/// Tonal surface, no border or shadow (No-Line Rule, shadows only on
+/// floating elements).
 class _CardShell extends StatelessWidget {
   const _CardShell({required this.child});
 
@@ -79,13 +88,10 @@ class _CardShell extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final t = context.obsidian;
     return Container(
       decoration: BoxDecoration(
-        color: t.surfaceContainerLowest,
-        borderRadius: BorderRadius.circular(ObsidianUiTokens.radiusMd),
-        border: Border.all(color: t.ghostBorder(0.12)),
-        boxShadow: t.elevationMd,
+        color: context.appTokens.surfaceContainerLow,
+        borderRadius: BorderRadius.circular(AppTokens.radiusXl),
       ),
       clipBehavior: Clip.antiAlias,
       child: child,
@@ -112,8 +118,9 @@ class _ProActiveCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final t = context.obsidian;
+    final t = context.appTokens;
     final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context)!;
     final tierGradient = status.tier == SubscriptionTier.basic
         ? LinearGradient(
             colors: [t.secondary, t.secondary.withValues(alpha: 0.75)],
@@ -128,6 +135,9 @@ class _ProActiveCard extends StatelessWidget {
     final tierIcon = status.tier == SubscriptionTier.basic
         ? Icons.record_voice_over_rounded
         : Icons.workspace_premium_rounded;
+    final billing = status.billingLabel(l10n);
+    final banner = status.banner(context);
+    final expires = status.expirationDate;
 
     return _CardShell(
       child: Column(
@@ -157,17 +167,19 @@ class _ProActiveCard extends StatelessWidget {
                           fontWeight: FontWeight.w700,
                         ),
                       ),
-                      const SizedBox(height: 2),
-                      Text(
-                        '${status.planDisplayName} plan',
-                        style: theme.textTheme.bodySmall?.copyWith(
-                          color: t.onSurfaceVariant,
+                      if (billing != null) ...[
+                        const SizedBox(height: 2),
+                        Text(
+                          billing,
+                          style: theme.textTheme.bodySmall?.copyWith(
+                            color: t.onSurfaceVariant,
+                          ),
                         ),
-                      ),
+                      ],
                     ],
                   ),
                 ),
-                _StatusChip(status: status),
+                status.statusPill(l10n),
               ],
             ),
           ),
@@ -175,36 +187,20 @@ class _ProActiveCard extends StatelessWidget {
           // ── Usage indicator ──
           if (usageInfo != null) UsageCircularIndicator(usageInfo: usageInfo!),
 
-          // ── Billing issue / cancelled banner ──
-          if (status.hasBillingIssue)
-            _InlineBanner(
-              icon: Icons.warning_amber_rounded,
-              text: 'Billing issue — update your payment method',
-              color: theme.colorScheme.error,
-            ),
-          if (status.isCancelled && !status.hasBillingIssue)
-            _InlineBanner(
-              icon: Icons.info_outline_rounded,
-              text: status.expirationDate != null
-                  ? 'Access until ${DateFormat.yMMMd().format(status.expirationDate!.toLocal())}'
-                  : 'Subscription cancelled',
-              color: t.warning,
-            ),
-          if (status.isTrial && !status.hasBillingIssue && !status.isCancelled)
-            _InlineBanner(
-              icon: Icons.star_outline_rounded,
-              text: status.expirationDate != null
-                  ? 'Trial ends ${DateFormat.yMMMd().format(status.expirationDate!.toLocal())}'
-                  : 'Free trial active',
-              color: t.secondary,
+          // ── Billing issue / cancelled / trial banner ──
+          if (banner != null)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(
+                AppSpacing.lg,
+                0,
+                AppSpacing.lg,
+                AppSpacing.md,
+              ),
+              child: banner,
             ),
 
-          // ── Renewal / expiry info ──
-          if (!status.isLifetime &&
-              !status.isCancelled &&
-              !status.hasBillingIssue &&
-              !status.isTrial &&
-              status.expirationDate != null)
+          // ── Renewal info ──
+          if (banner == null && !status.isLifetime && expires != null)
             Padding(
               padding: const EdgeInsets.fromLTRB(
                 AppSpacing.lg,
@@ -221,7 +217,9 @@ class _ProActiveCard extends StatelessWidget {
                   ),
                   const SizedBox(width: AppSpacing.xs),
                   Text(
-                    'Renews ${DateFormat.yMMMd().format(status.expirationDate!.toLocal())}',
+                    l10n.subscriptionRenewsOn(
+                      formatSubscriptionDate(context, expires),
+                    ),
                     style: theme.textTheme.bodySmall?.copyWith(
                       color: t.onSurfaceVariant,
                     ),
@@ -231,19 +229,33 @@ class _ProActiveCard extends StatelessWidget {
             ),
 
           // ── Actions ──
-          _ActionRow(
-            icon: Icons.info_outline_rounded,
-            label: 'Subscription Details',
-            onTap: () => _openDetails(context),
-          ),
-          _ActionRow(
-            icon: Icons.settings_rounded,
-            label: status.isCancelled
-                ? 'Resubscribe or Get Help'
-                : 'Manage Subscription',
-            onTap: () {
-              context.read<SubscriptionCubit>().showCustomerCenter(context);
-            },
+          Padding(
+            padding: const EdgeInsets.fromLTRB(
+              AppSpacing.sm,
+              0,
+              AppSpacing.sm,
+              AppSpacing.sm,
+            ),
+            child: Column(
+              children: [
+                AppListRow(
+                  icon: Icons.info_outline_rounded,
+                  title: l10n.subscriptionDetails,
+                  onTap: () => _openDetails(context),
+                ),
+                AppListRow(
+                  icon: Icons.settings_rounded,
+                  title: status.isCancelled
+                      ? l10n.subscriptionResubscribe
+                      : l10n.subscriptionManage,
+                  onTap: () {
+                    context.read<SubscriptionCubit>().showCustomerCenter(
+                      context,
+                    );
+                  },
+                ),
+              ],
+            ),
           ),
         ],
       ),
@@ -266,151 +278,8 @@ class _ProActiveCard extends StatelessWidget {
       case SubscriptionSheetAction.changePlan:
         cubit.showPaywall(context);
       case SubscriptionSheetAction.customerCenter:
-      case SubscriptionSheetAction.manageSubscription:
         cubit.showCustomerCenter(context);
     }
-  }
-}
-
-// ── Status chip ───────────────────────────────────────────────────────────────
-
-class _StatusChip extends StatelessWidget {
-  const _StatusChip({required this.status});
-
-  final SubscriptionStatus status;
-
-  @override
-  Widget build(BuildContext context) {
-    final t = context.obsidian;
-    final theme = Theme.of(context);
-
-    final (label, color) = _resolve(t, theme);
-
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-      decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.12),
-        borderRadius: BorderRadius.circular(ObsidianUiTokens.radiusFull),
-      ),
-      child: Text(
-        label,
-        style: theme.textTheme.labelSmall?.copyWith(
-          color: color,
-          fontWeight: FontWeight.w700,
-        ),
-      ),
-    );
-  }
-
-  (String, Color) _resolve(ObsidianUiTokens t, ThemeData theme) {
-    if (status.hasBillingIssue) {
-      return ('Billing Issue', theme.colorScheme.error);
-    }
-    if (status.isTrial) return ('Trial', t.secondary);
-    if (status.isCancelled) return ('Cancelled', t.warning);
-    return ('Active', t.primary);
-  }
-}
-
-// ── Inline banner ─────────────────────────────────────────────────────────────
-
-class _InlineBanner extends StatelessWidget {
-  const _InlineBanner({
-    required this.icon,
-    required this.text,
-    required this.color,
-  });
-
-  final IconData icon;
-  final String text;
-  final Color color;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(
-        AppSpacing.lg,
-        0,
-        AppSpacing.lg,
-        AppSpacing.md,
-      ),
-      child: Container(
-        width: double.infinity,
-        padding: const EdgeInsets.symmetric(
-          horizontal: AppSpacing.md,
-          vertical: AppSpacing.sm,
-        ),
-        decoration: BoxDecoration(
-          color: color.withValues(alpha: 0.08),
-          borderRadius: BorderRadius.circular(ObsidianUiTokens.radiusSm),
-        ),
-        child: Row(
-          children: [
-            Icon(icon, size: 16, color: color),
-            const SizedBox(width: AppSpacing.sm),
-            Expanded(
-              child: Text(
-                text,
-                style: theme.textTheme.bodySmall?.copyWith(
-                  color: color,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-// ── Action row ────────────────────────────────────────────────────────────────
-
-class _ActionRow extends StatelessWidget {
-  const _ActionRow({
-    required this.icon,
-    required this.label,
-    required this.onTap,
-  });
-
-  final IconData icon;
-  final String label;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final t = context.obsidian;
-    final theme = Theme.of(context);
-
-    return Material(
-      color: Colors.transparent,
-      child: InkWell(
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(
-            horizontal: AppSpacing.lg,
-            vertical: AppSpacing.base,
-          ),
-          child: Row(
-            children: [
-              Icon(icon, size: 20, color: t.onSurfaceVariant),
-              const SizedBox(width: AppSpacing.sm),
-              Expanded(
-                child: Text(
-                  label,
-                  style: theme.textTheme.bodyMedium?.copyWith(
-                    color: t.onSurfaceVariant,
-                  ),
-                ),
-              ),
-              Icon(Icons.chevron_right_rounded, color: t.outlineVariant),
-            ],
-          ),
-        ),
-      ),
-    );
   }
 }
 
@@ -423,8 +292,9 @@ class _FreeCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final t = context.obsidian;
+    final t = context.appTokens;
     final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context)!;
 
     return _CardShell(
       child: Column(
@@ -452,14 +322,14 @@ class _FreeCard extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Havamind Voice Free',
+                        SubscriptionStatus.inactive.marketingProductName,
                         style: theme.textTheme.titleSmall?.copyWith(
                           fontWeight: FontWeight.w700,
                         ),
                       ),
                       const SizedBox(height: 2),
                       Text(
-                        'Upgrade for more recording time',
+                        l10n.subscriptionFreeSubtitle,
                         style: theme.textTheme.bodySmall?.copyWith(
                           color: t.onSurfaceVariant,
                         ),
@@ -488,12 +358,10 @@ class _FreeCard extends StatelessWidget {
                   style: FilledButton.styleFrom(
                     padding: const EdgeInsets.symmetric(vertical: 14),
                     shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(
-                        ObsidianUiTokens.radiusMd,
-                      ),
+                      borderRadius: BorderRadius.circular(AppTokens.radiusMd),
                     ),
                   ),
-                  child: const Text('Upgrade to Pro'),
+                  child: Text(l10n.subscriptionUpgrade),
                 ),
                 const SizedBox(height: AppSpacing.sm),
                 TextButton(
@@ -501,7 +369,7 @@ class _FreeCard extends StatelessWidget {
                     context.read<SubscriptionCubit>().restore();
                   },
                   child: Text(
-                    'Restore Purchases',
+                    l10n.paywallRestore,
                     style: theme.textTheme.bodySmall?.copyWith(
                       color: t.onSurfaceVariant,
                     ),
@@ -519,26 +387,24 @@ class _FreeCard extends StatelessWidget {
 // ── Error card ────────────────────────────────────────────────────────────────
 
 class _ErrorCard extends StatelessWidget {
-  const _ErrorCard({required this.message});
-
-  final String message;
+  const _ErrorCard();
 
   @override
   Widget build(BuildContext context) {
-    final t = context.obsidian;
+    final t = context.appTokens;
     final theme = Theme.of(context);
-    final colorScheme = theme.colorScheme;
+    final l10n = AppLocalizations.of(context)!;
 
     return _CardShell(
       child: Padding(
         padding: const EdgeInsets.all(AppSpacing.lg),
         child: Row(
           children: [
-            Icon(Icons.error_outline_rounded, color: colorScheme.error),
+            Icon(Icons.error_outline_rounded, color: theme.colorScheme.error),
             const SizedBox(width: AppSpacing.md),
             Expanded(
               child: Text(
-                message,
+                l10n.subscriptionLoadError,
                 style: theme.textTheme.bodySmall?.copyWith(
                   color: t.onSurfaceVariant,
                 ),
@@ -548,7 +414,7 @@ class _ErrorCard extends StatelessWidget {
               onPressed: () {
                 context.read<SubscriptionCubit>().loadStatus();
               },
-              child: const Text('Retry'),
+              child: Text(l10n.retry),
             ),
           ],
         ),

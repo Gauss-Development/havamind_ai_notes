@@ -57,9 +57,9 @@ class SubscriptionStatus extends Equatable {
 
   /// Store-facing product line (tier). Never exposes raw store product ids.
   String get marketingProductName => switch (tier) {
-    SubscriptionTier.free => 'Havamind Voice Free',
-    SubscriptionTier.basic => 'Havamind Voice Basic',
-    SubscriptionTier.pro => 'Havamind Voice Pro',
+    SubscriptionTier.free => 'Hava Mind Free',
+    SubscriptionTier.basic => 'Hava Mind Basic',
+    SubscriptionTier.pro => 'Hava Mind Pro',
   };
 
   String get planDisplayName {
