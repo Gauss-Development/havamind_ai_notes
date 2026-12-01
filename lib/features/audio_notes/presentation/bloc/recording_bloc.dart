@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:io';
 import 'dart:math' as math;
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:permission_handler/permission_handler.dart';
@@ -15,6 +16,10 @@ import 'package:sample/features/subscription/domain/entities/usage_info.dart';
 import 'package:sample/features/subscription/domain/usecases/get_current_usage_usecase.dart';
 
 part 'recording_bloc.freezed.dart';
+
+/// What went wrong, for the page to turn into a localized message. Raw
+/// exception text goes to the debug log, never to the user.
+enum RecordingError { micDenied, micBlocked, micBusy, failed, uploadFailed }
 
 @freezed
 class RecordingEvent with _$RecordingEvent {
@@ -50,7 +55,7 @@ class RecordingState with _$RecordingState {
   }) = _ReadyToSave;
   const factory RecordingState.uploading() = _Uploading;
   const factory RecordingState.success(AudioNote note) = _Success;
-  const factory RecordingState.failure(String message) = _Failure;
+  const factory RecordingState.failure(RecordingError error) = _Failure;
 
   /// User attempted to record but their monthly quota is exhausted.
   /// Triggers the paywall sheet at the listening page.
@@ -164,10 +169,13 @@ class RecordingBloc extends Bloc<RecordingEvent, RecordingState> {
       status = await Permission.microphone.request();
     }
     if (!status.isGranted) {
-      final msg = status.isPermanentlyDenied
-          ? 'Microphone access is disabled. Enable it in Settings → Audio Notes → Microphone.'
-          : 'Microphone access denied';
-      emit(RecordingState.failure(msg));
+      emit(
+        RecordingState.failure(
+          status.isPermanentlyDenied
+              ? RecordingError.micBlocked
+              : RecordingError.micDenied,
+        ),
+      );
       emit(_idleState());
       if (status.isPermanentlyDenied) {
         await openAppSettings();
@@ -178,8 +186,12 @@ class RecordingBloc extends Bloc<RecordingEvent, RecordingState> {
     final path = await _recording.createRecordingPath();
     try {
       await _recording.startRecording(path);
+    } on MicrophoneBusyException {
+      emit(const RecordingState.failure(RecordingError.micBusy));
+      emit(_idleState());
+      return;
     } catch (e) {
-      emit(RecordingState.failure(e.toString()));
+      _fail(emit, 'start', e);
       emit(_idleState());
       return;
     }
@@ -230,7 +242,7 @@ class RecordingBloc extends Bloc<RecordingEvent, RecordingState> {
           await _recording.pauseRecording();
           _stopwatch.stop();
         } catch (e) {
-          emit(RecordingState.failure(e.toString()));
+          _fail(emit, 'pause', e);
           emit(_idleState());
           return;
         }
@@ -257,7 +269,7 @@ class RecordingBloc extends Bloc<RecordingEvent, RecordingState> {
           await _recording.resumeRecording();
           _stopwatch.start();
         } catch (e) {
-          emit(RecordingState.failure(e.toString()));
+          _fail(emit, 'resume', e);
           emit(_idleState());
           return;
         }
@@ -292,7 +304,7 @@ class RecordingBloc extends Bloc<RecordingEvent, RecordingState> {
     try {
       await _recording.stopRecording();
     } catch (e) {
-      emit(RecordingState.failure(e.toString()));
+      _fail(emit, 'stop', e);
       emit(_idleState());
       return;
     }
@@ -340,12 +352,20 @@ class RecordingBloc extends Bloc<RecordingEvent, RecordingState> {
           ),
         );
         result.fold((f) {
-          emit(RecordingState.failure(f.message));
+          debugPrint('Recording upload failed: ${f.message}');
+          emit(const RecordingState.failure(RecordingError.uploadFailed));
           emit(_idleState());
         }, (note) => emit(RecordingState.success(note)));
       },
       orElse: () async {},
     );
+  }
+
+  /// Logs the raw error and emits the generic failure; callers then emit
+  /// idle themselves.
+  void _fail(Emitter<RecordingState> emit, String step, Object e) {
+    debugPrint('Recording $step failed: $e');
+    emit(const RecordingState.failure(RecordingError.failed));
   }
 
   @override

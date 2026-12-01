@@ -124,7 +124,7 @@ class SubscriptionCubit extends Cubit<SubscriptionState> {
         if (failure is PurchaseCancelledFailure) {
           return const PurchaseOutcome.cancelled();
         }
-        return PurchaseOutcome.error(failure.message);
+        return PurchaseOutcome.error(failure);
       },
       (status) async {
         final usageResult = await _getCurrentUsage(const NoParams());
@@ -171,7 +171,7 @@ sealed class PurchaseOutcome {
 
   const factory PurchaseOutcome.success() = PurchaseSuccess;
   const factory PurchaseOutcome.cancelled() = PurchaseCancelled;
-  const factory PurchaseOutcome.error(String message) = PurchaseError;
+  const factory PurchaseOutcome.error(Failure failure) = PurchaseError;
 }
 
 class PurchaseSuccess extends PurchaseOutcome {
@@ -183,6 +183,6 @@ class PurchaseCancelled extends PurchaseOutcome {
 }
 
 class PurchaseError extends PurchaseOutcome {
-  const PurchaseError(this.message);
-  final String message;
+  const PurchaseError(this.failure);
+  final Failure failure;
 }

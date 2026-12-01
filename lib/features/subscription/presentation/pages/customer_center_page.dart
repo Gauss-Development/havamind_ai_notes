@@ -3,7 +3,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:purchases_ui_flutter/purchases_ui_flutter.dart';
 import 'package:sample/core/theme/app_spacing.dart';
 import 'package:sample/core/theme/obsidian_ui_tokens.dart';
+import 'package:sample/core/widgets/app_banner.dart';
 import 'package:sample/features/subscription/presentation/cubit/subscription_cubit.dart';
+import 'package:sample/l10n/generated/app_localizations.dart';
 
 /// Full-screen host for RevenueCat [CustomerCenterView] with app chrome and
 /// Obsidian styling. Replaces the default modal `presentCustomerCenter` flow.
@@ -12,8 +14,9 @@ class CustomerCenterPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final t = context.obsidian;
+    final t = context.appTokens;
     final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context)!;
     final top = MediaQuery.paddingOf(context).top;
 
     return Scaffold(
@@ -32,9 +35,7 @@ class CustomerCenterPage extends StatelessWidget {
               children: [
                 Material(
                   color: t.surfaceContainerHigh.withValues(alpha: 0.5),
-                  borderRadius: BorderRadius.circular(
-                    ObsidianUiTokens.radiusFull,
-                  ),
+                  borderRadius: BorderRadius.circular(AppTokens.radiusFull),
                   child: IconButton(
                     tooltip: MaterialLocalizations.of(
                       context,
@@ -53,15 +54,15 @@ class CustomerCenterPage extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Subscription & billing',
+                        l10n.subscriptionCenterTitle,
                         style: theme.textTheme.headlineSmall?.copyWith(
-                          fontWeight: FontWeight.w700,
+                          fontWeight: FontWeight.w800,
                           letterSpacing: -0.25,
                         ),
                       ),
-                      const SizedBox(height: 4),
+                      const SizedBox(height: AppSpacing.xs),
                       Text(
-                        'Plans, payments, and renewals',
+                        l10n.subscriptionCenterSubtitle,
                         style: theme.textTheme.bodyMedium?.copyWith(
                           color: t.onSurfaceVariant,
                         ),
@@ -75,7 +76,7 @@ class CustomerCenterPage extends StatelessWidget {
 
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
-            child: _IntroPanel(t: t, theme: theme),
+            child: AppBanner(text: l10n.subscriptionCenterIntro),
           ),
 
           const SizedBox(height: AppSpacing.md),
@@ -88,21 +89,10 @@ class CustomerCenterPage extends StatelessWidget {
                 bottom: AppSpacing.lg,
               ),
               child: Container(
+                // Embedded surface: tonal fill, no border, no shadow.
                 decoration: BoxDecoration(
-                  color: t.surfaceContainerLowest,
-                  borderRadius: BorderRadius.circular(
-                    ObsidianUiTokens.radiusLg,
-                  ),
-                  border: Border.all(
-                    color: t.outlineVariant.withValues(alpha: 0.14),
-                  ),
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.black.withValues(alpha: 0.06),
-                      blurRadius: 24,
-                      offset: const Offset(0, 10),
-                    ),
-                  ],
+                  color: t.surfaceContainerLow,
+                  borderRadius: BorderRadius.circular(AppTokens.radiusXl),
                 ),
                 clipBehavior: Clip.antiAlias,
                 child: CustomerCenterView(
@@ -116,42 +106,6 @@ class CustomerCenterPage extends StatelessWidget {
                         context.read<SubscriptionCubit>().loadStatus();
                       },
                 ),
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _IntroPanel extends StatelessWidget {
-  const _IntroPanel({required this.t, required this.theme});
-
-  final ObsidianUiTokens t;
-  final ThemeData theme;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(AppSpacing.base),
-      decoration: BoxDecoration(
-        color: t.primary.withValues(alpha: 0.06),
-        borderRadius: BorderRadius.circular(ObsidianUiTokens.radiusMd),
-        border: Border.all(color: t.primary.withValues(alpha: 0.12)),
-      ),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Icon(Icons.info_outline_rounded, color: t.primary, size: 22),
-          const SizedBox(width: AppSpacing.sm),
-          Expanded(
-            child: Text(
-              'Manage your plan, fix payment issues, or request help. '
-              'Some changes are processed by the App Store or Google Play and may take a few minutes.',
-              style: theme.textTheme.bodySmall?.copyWith(
-                color: t.onSurface,
-                height: 1.45,
               ),
             ),
           ),

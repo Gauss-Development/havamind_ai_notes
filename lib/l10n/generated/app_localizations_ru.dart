@@ -216,6 +216,25 @@ class AppLocalizationsRu extends AppLocalizations {
       'Запись продолжается при выключенном экране.';
 
   @override
+  String get recordErrorMicDenied =>
+      'Для записи Hava Mind нужен доступ к микрофону.';
+
+  @override
+  String get recordErrorMicBlocked =>
+      'Доступ к микрофону выключен. Включите его в Настройках → Hava Mind → Микрофон.';
+
+  @override
+  String get recordErrorMicBusy =>
+      'Микрофон занят другой записью. Сначала завершите её.';
+
+  @override
+  String get recordErrorFailed => 'Не получилось записать. Попробуйте ещё раз.';
+
+  @override
+  String get recordErrorUploadFailed =>
+      'Не удалось загрузить запись. Проверьте подключение.';
+
+  @override
   String debriefAboutMinutes(int count) {
     return 'Хватит примерно $count минут';
   }
@@ -478,40 +497,39 @@ class AppLocalizationsRu extends AppLocalizations {
   String get notesFavoriteRemove => 'Убрать из избранного';
 
   @override
-  String get paywallTitle => 'Живой тезис. Не ещё одна заметка';
+  String get paywallTitle => 'Каждая встреча в короткой сводке';
 
   @override
   String get paywallSubtitle =>
-      'Дебриф только что закончившегося разговора. Что изменилось, какая ставка ещё без улик и с кем говорить дальше.';
+      'Запишите встречу, и сразу после неё получите сводку, главные выводы и следующие шаги, готовые к отправке.';
 
   @override
   String get paywallLimitReachedTitle => 'Минуты на этот месяц закончились';
 
   @override
   String get paywallLimitReachedSubtitle =>
-      'Оформите подписку, чтобы продолжить дебрифы в этом месяце — не чтобы оценить ещё одну заметку.';
+      'Перейдите на тариф выше, чтобы записывать встречи дальше. Готовые сводки останутся с вами.';
 
   @override
   String get paywallEverythingYouGet => 'Что вы получаете';
 
   @override
-  String get paywallTierFree => 'Бесплатно';
+  String get paywallTierFree => 'Free';
 
   @override
-  String get paywallTierBasic => 'Базовый';
+  String get paywallTierBasic => 'Basic';
 
   @override
   String get paywallTierPro => 'Pro';
 
   @override
-  String get paywallTagFree => 'Один короткий цикл на первой неделе.';
+  String get paywallTagFree => 'Попробовать на паре встреч.';
 
   @override
-  String get paywallTagBasic => 'Тезис плюс дебрифы недели.';
+  String get paywallTagBasic => 'Для нескольких встреч в неделю.';
 
   @override
-  String get paywallTagPro =>
-      'Полный недельный цикл: версии, артефакт, следующий разговор.';
+  String get paywallTagPro => 'Для плотного календаря.';
 
   @override
   String get paywallBillingMonthly => 'Месяц';
@@ -560,62 +578,266 @@ class AppLocalizationsRu extends AppLocalizations {
       'Нет активных покупок для восстановления.';
 
   @override
-  String paywallMinutesPerMonth(int count) {
-    return '$count минут записи в месяц';
+  String get paywallBadge => 'HAVA MIND PRO';
+
+  @override
+  String get paywallPriceFree => 'Бесплатно';
+
+  @override
+  String get paywallPurchaseFailed =>
+      'Не удалось оформить покупку. Попробуйте ещё раз.';
+
+  @override
+  String get paywallPaymentPending =>
+      'Платёж ожидает подтверждения. Тариф откроется, как только он пройдёт.';
+
+  @override
+  String get paywallPurchaseNotAllowed =>
+      'Покупки на этом устройстве запрещены.';
+
+  @override
+  String paywallHoursPerMonth(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count часа встреч в месяц',
+      many: '$count часов встреч в месяц',
+      few: '$count часа встреч в месяц',
+      one: '$count час встреч в месяц',
+    );
+    return '$_temp0';
   }
 
   @override
-  String get paywallValueThesisTitle => 'Живой тезис';
+  String get paywallValueSummaryTitle => 'Сводка сразу после встречи';
 
   @override
-  String get paywallValueThesisBody =>
-      'Один тезис, который становится острее после каждого разговора — не новый разбор каждой заметки.';
+  String get paywallValueSummaryBody =>
+      'Кто, о чём и чем закончилось, плюс главные выводы.';
 
   @override
-  String get paywallValueDebriefTitle => 'Дебриф после звонка';
+  String get paywallValueActionsTitle => 'Решения и следующие шаги';
 
   @override
-  String get paywallValueDebriefBody =>
-      'Двухминутная запись после реального разговора. Что умерло, что подтвердилось, что всё ещё без улик.';
+  String get paywallValueActionsBody =>
+      'Задачи, открытые вопросы и возражения, в зависимости от типа встречи.';
 
   @override
-  String get paywallValueNextTitle => 'Следующий разговор';
+  String paywallValueLongTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'До $count минуты',
+      many: 'До $count минут',
+      few: 'До $count минут',
+      one: 'До $count минуты',
+    );
+    return '$_temp0';
+  }
 
   @override
-  String get paywallValueNextBody =>
-      'С кем говорить дальше и о чём не спрашивать.';
+  String get paywallValueLongBody =>
+      'Запись идёт, даже когда экран погас или приложение свёрнуто.';
 
   @override
-  String get paywallValueArtifactTitle => 'Недельный артефакт';
+  String get paywallValueShareTitle => 'Поделиться в одно касание';
 
   @override
-  String get paywallValueArtifactBody =>
-      'Highlights, метрики и ask из корпуса недели — можно сразу отправить.';
+  String get paywallValueShareBody =>
+      'Отправьте сводку команде текстом в чат, почту или заметки.';
 
   @override
-  String get paywallFeatureThesisDebriefs => 'Живой тезис и дебрифы';
+  String get paywallFeatureSummary => 'Сводка, выводы и следующие шаги';
 
   @override
-  String get paywallFeatureWeeklyArtifact =>
-      'Недельный артефакт, который можно отправить';
+  String get paywallFeatureShare => 'Отправка текстом';
 
   @override
-  String get paywallFeatureThesisFromDebriefs =>
-      'Тезис, который обновляется из дебрифов';
+  String get paywallFeatureEverythingFree => 'Всё из Free';
 
   @override
-  String get paywallFeatureSearchTags => 'Поиск, теги и избранное';
+  String get paywallFeatureEverythingBasic => 'Всё из Basic';
 
   @override
-  String get paywallFeatureEverythingBasic => 'Всё из Базового';
+  String get subscriptionStatusActive => 'Активна';
 
   @override
-  String get paywallFeatureThesisVersions =>
-      'Версии тезиса без потолка в 5 раундов';
+  String get subscriptionStatusTrial => 'Пробный период';
 
   @override
-  String get paywallFeatureArtifactAndScript =>
-      'Недельный артефакт и скрипт следующего разговора';
+  String get subscriptionStatusCancelled => 'Отменена';
+
+  @override
+  String get subscriptionStatusBillingIssue => 'Проблема с оплатой';
+
+  @override
+  String get subscriptionBilledMonthly => 'Оплата раз в месяц';
+
+  @override
+  String get subscriptionBilledYearly => 'Оплата раз в год';
+
+  @override
+  String get subscriptionLifetime => 'Бессрочный доступ';
+
+  @override
+  String get subscriptionBannerBillingIssue =>
+      'Возникла проблема с оплатой. Обновите способ оплаты, чтобы сохранить тариф.';
+
+  @override
+  String subscriptionBannerAccessUntil(String date) {
+    return 'Подписка отменена. Доступ до $date.';
+  }
+
+  @override
+  String get subscriptionBannerCancelled => 'Подписка отменена.';
+
+  @override
+  String subscriptionBannerTrialEnds(String date) {
+    return 'Пробный период закончится $date.';
+  }
+
+  @override
+  String get subscriptionBannerTrialActive => 'Идёт пробный период.';
+
+  @override
+  String subscriptionRenewsOn(String date) {
+    return 'Продление $date';
+  }
+
+  @override
+  String get subscriptionDetails => 'Детали подписки';
+
+  @override
+  String get subscriptionManage => 'Управление подпиской';
+
+  @override
+  String get subscriptionResubscribe => 'Возобновить или получить помощь';
+
+  @override
+  String get subscriptionFreeSubtitle =>
+      'Больше времени записи на платном тарифе';
+
+  @override
+  String get subscriptionUpgrade => 'Перейти на Pro';
+
+  @override
+  String get subscriptionLoadError => 'Не удалось загрузить подписку.';
+
+  @override
+  String get subscriptionYourAccount => 'Ваш аккаунт';
+
+  @override
+  String subscriptionMemberSince(String date) {
+    return 'Аккаунт создан: $date';
+  }
+
+  @override
+  String get subscriptionQuotaTitle => 'Квота записи';
+
+  @override
+  String subscriptionUsageOf(int used, int limit) {
+    return '$used из $limit мин';
+  }
+
+  @override
+  String subscriptionMinutesLeft(int count) {
+    return 'Осталось $count мин';
+  }
+
+  @override
+  String get subscriptionRingMinLeft => 'мин осталось';
+
+  @override
+  String get subscriptionUsageLabel => 'Использовано';
+
+  @override
+  String subscriptionQuotaPeriod(String range) {
+    return 'Учитывается расшифрованное аудио за текущий период ($range).';
+  }
+
+  @override
+  String get subscriptionQuotaExhausted =>
+      'Квота на этот период исчерпана. Перейдите на тариф выше, чтобы записывать больше.';
+
+  @override
+  String subscriptionUsageRemaining(String tier, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$tier · осталось $count минуты в этом периоде',
+      many: '$tier · осталось $count минут в этом периоде',
+      few: '$tier · осталось $count минуты в этом периоде',
+      one: '$tier · осталась $count минута в этом периоде',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get subscriptionChangePlan => 'Сменить тариф';
+
+  @override
+  String get subscriptionChangePlanSubtitle =>
+      'Сравнить тарифы и периоды оплаты';
+
+  @override
+  String get subscriptionManageSubtitle =>
+      'Отменить, обновить оплату или получить помощь';
+
+  @override
+  String get subscriptionManageSubtitleCancelled =>
+      'Возобновить или обновить оплату';
+
+  @override
+  String get subscriptionSection => 'Подписка';
+
+  @override
+  String get subscriptionNextRenewal => 'Следующее продление';
+
+  @override
+  String get subscriptionExpires => 'Действует до';
+
+  @override
+  String get subscriptionDuration => 'Срок';
+
+  @override
+  String get subscriptionForever => 'Бессрочно';
+
+  @override
+  String get subscriptionSince => 'Подписка с';
+
+  @override
+  String get subscriptionPurchasedVia => 'Куплено через';
+
+  @override
+  String get subscriptionStoreWeb => 'Веб';
+
+  @override
+  String get subscriptionStorePromotional => 'Промо';
+
+  @override
+  String get subscriptionPeriod => 'Период';
+
+  @override
+  String get subscriptionFreeTrial => 'Пробный период';
+
+  @override
+  String get subscriptionIntroOffer => 'Вводное предложение';
+
+  @override
+  String get subscriptionEnvironment => 'Среда';
+
+  @override
+  String get subscriptionSandbox => 'Песочница (тест)';
+
+  @override
+  String get subscriptionCenterTitle => 'Подписка и оплата';
+
+  @override
+  String get subscriptionCenterSubtitle => 'Тарифы, платежи и продления';
+
+  @override
+  String get subscriptionCenterIntro =>
+      'Управляйте тарифом, решайте проблемы с оплатой или обратитесь за помощью. Некоторые изменения проходят через App Store или Google Play и занимают несколько минут.';
 
   @override
   String get planGapsTitle => 'ЗАПОЛНИТЕ ПРОБЕЛЫ';

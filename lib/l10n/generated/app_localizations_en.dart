@@ -214,6 +214,26 @@ class AppLocalizationsEn extends AppLocalizations {
       'Recording continues while the screen is off.';
 
   @override
+  String get recordErrorMicDenied =>
+      'Hava Mind needs microphone access to record.';
+
+  @override
+  String get recordErrorMicBlocked =>
+      'Microphone access is off. Turn it on in Settings → Hava Mind → Microphone.';
+
+  @override
+  String get recordErrorMicBusy =>
+      'The microphone is busy with another recording. Finish it first.';
+
+  @override
+  String get recordErrorFailed =>
+      'Something went wrong with the recording. Try again.';
+
+  @override
+  String get recordErrorUploadFailed =>
+      'Couldn\'t upload the recording. Check your connection.';
+
+  @override
   String debriefAboutMinutes(int count) {
     return 'About $count minutes is enough';
   }
@@ -475,18 +495,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get notesFavoriteRemove => 'Remove from favorites';
 
   @override
-  String get paywallTitle => 'A living thesis, not another note';
+  String get paywallTitle => 'Every meeting, summed up';
 
   @override
   String get paywallSubtitle =>
-      'Debrief the call you just finished. See what changed, what is still a bet, and who to talk to next.';
+      'Record the meeting. Right after it ends you get the summary, key takeaways and next steps, ready to share.';
 
   @override
-  String get paywallLimitReachedTitle => 'You\'ve used all your minutes';
+  String get paywallLimitReachedTitle => 'You\'ve used this month\'s minutes';
 
   @override
   String get paywallLimitReachedSubtitle =>
-      'Upgrade to keep debriefing conversations this month — not to score another note.';
+      'Upgrade to keep recording meetings. Your summaries stay with you.';
 
   @override
   String get paywallEverythingYouGet => 'Everything you get';
@@ -501,14 +521,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get paywallTierPro => 'Pro';
 
   @override
-  String get paywallTagFree => 'One short week-one loop.';
+  String get paywallTagFree => 'Try it on a couple of meetings.';
 
   @override
-  String get paywallTagBasic => 'Thesis plus the week\'s debriefs.';
+  String get paywallTagBasic => 'For a few meetings a week.';
 
   @override
-  String get paywallTagPro =>
-      'Full week loop — versions, artifact, next conversation.';
+  String get paywallTagPro => 'For a busy calendar.';
 
   @override
   String get paywallBillingMonthly => 'Monthly';
@@ -555,61 +574,259 @@ class AppLocalizationsEn extends AppLocalizations {
   String get paywallNoActivePurchases => 'No active purchases to restore.';
 
   @override
-  String paywallMinutesPerMonth(int count) {
-    return '$count minutes of recordings / month';
+  String get paywallBadge => 'HAVA MIND PRO';
+
+  @override
+  String get paywallPriceFree => 'Free';
+
+  @override
+  String get paywallPurchaseFailed =>
+      'Couldn\'t complete the purchase. Try again.';
+
+  @override
+  String get paywallPaymentPending =>
+      'Payment is pending approval. Your plan unlocks once it goes through.';
+
+  @override
+  String get paywallPurchaseNotAllowed =>
+      'Purchases aren\'t allowed on this device.';
+
+  @override
+  String paywallHoursPerMonth(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count hours of meetings a month',
+      one: '$count hour of meetings a month',
+    );
+    return '$_temp0';
   }
 
   @override
-  String get paywallValueThesisTitle => 'Living thesis';
+  String get paywallValueSummaryTitle => 'Summary right after the meeting';
 
   @override
-  String get paywallValueThesisBody =>
-      'One thesis that gets sharper after every conversation — not a new analysis of every note.';
+  String get paywallValueSummaryBody =>
+      'Who, what and how it ended, plus the main takeaways.';
 
   @override
-  String get paywallValueDebriefTitle => 'Debrief after the call';
+  String get paywallValueActionsTitle => 'Decisions and next steps';
 
   @override
-  String get paywallValueDebriefBody =>
-      'Two-minute voice notes after a real conversation. What died, what held, what is still unbacked.';
+  String get paywallValueActionsBody =>
+      'Tasks, open questions and objections, depending on the meeting type.';
 
   @override
-  String get paywallValueNextTitle => 'Next conversation';
+  String paywallValueLongTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Up to $count minutes',
+      one: 'Up to $count minute',
+    );
+    return '$_temp0';
+  }
 
   @override
-  String get paywallValueNextBody =>
-      'Who to talk to next, and what not to ask.';
+  String get paywallValueLongBody =>
+      'Keeps recording with the screen off or the app in the background.';
 
   @override
-  String get paywallValueArtifactTitle => 'Weekly artifact';
+  String get paywallValueShareTitle => 'Share in one tap';
 
   @override
-  String get paywallValueArtifactBody =>
-      'Highlights, metrics, and an ask from the week\'s corpus — ready to send.';
+  String get paywallValueShareBody =>
+      'Send the summary to your team as text: chat, email, notes.';
 
   @override
-  String get paywallFeatureThesisDebriefs => 'Living thesis + debriefs';
+  String get paywallFeatureSummary => 'Summary, takeaways and next steps';
 
   @override
-  String get paywallFeatureWeeklyArtifact => 'Weekly artifact you can send';
+  String get paywallFeatureShare => 'Share as text';
 
   @override
-  String get paywallFeatureThesisFromDebriefs =>
-      'Living thesis that updates from debriefs';
-
-  @override
-  String get paywallFeatureSearchTags => 'Search, tags & favorites';
+  String get paywallFeatureEverythingFree => 'Everything in Free';
 
   @override
   String get paywallFeatureEverythingBasic => 'Everything in Basic';
 
   @override
-  String get paywallFeatureThesisVersions =>
-      'Thesis versions without a 5-round cap';
+  String get subscriptionStatusActive => 'Active';
 
   @override
-  String get paywallFeatureArtifactAndScript =>
-      'Weekly artifact + next-conversation script';
+  String get subscriptionStatusTrial => 'Trial';
+
+  @override
+  String get subscriptionStatusCancelled => 'Cancelled';
+
+  @override
+  String get subscriptionStatusBillingIssue => 'Billing issue';
+
+  @override
+  String get subscriptionBilledMonthly => 'Billed monthly';
+
+  @override
+  String get subscriptionBilledYearly => 'Billed yearly';
+
+  @override
+  String get subscriptionLifetime => 'Lifetime access';
+
+  @override
+  String get subscriptionBannerBillingIssue =>
+      'There\'s a problem with your payment. Update your payment method to keep your plan.';
+
+  @override
+  String subscriptionBannerAccessUntil(String date) {
+    return 'Subscription cancelled. Access until $date.';
+  }
+
+  @override
+  String get subscriptionBannerCancelled => 'Subscription cancelled.';
+
+  @override
+  String subscriptionBannerTrialEnds(String date) {
+    return 'Free trial ends $date.';
+  }
+
+  @override
+  String get subscriptionBannerTrialActive => 'Free trial is active.';
+
+  @override
+  String subscriptionRenewsOn(String date) {
+    return 'Renews $date';
+  }
+
+  @override
+  String get subscriptionDetails => 'Subscription details';
+
+  @override
+  String get subscriptionManage => 'Manage subscription';
+
+  @override
+  String get subscriptionResubscribe => 'Resubscribe or get help';
+
+  @override
+  String get subscriptionFreeSubtitle => 'Upgrade for more recording time';
+
+  @override
+  String get subscriptionUpgrade => 'Upgrade to Pro';
+
+  @override
+  String get subscriptionLoadError => 'Couldn\'t load your subscription.';
+
+  @override
+  String get subscriptionYourAccount => 'Your account';
+
+  @override
+  String subscriptionMemberSince(String date) {
+    return 'Member since $date';
+  }
+
+  @override
+  String get subscriptionQuotaTitle => 'Recording quota';
+
+  @override
+  String subscriptionUsageOf(int used, int limit) {
+    return '$used of $limit min';
+  }
+
+  @override
+  String subscriptionMinutesLeft(int count) {
+    return '$count min left';
+  }
+
+  @override
+  String get subscriptionRingMinLeft => 'min left';
+
+  @override
+  String get subscriptionUsageLabel => 'Usage';
+
+  @override
+  String subscriptionQuotaPeriod(String range) {
+    return 'Counts transcribed audio for the current billing period ($range).';
+  }
+
+  @override
+  String get subscriptionQuotaExhausted =>
+      'Quota used for this period. Upgrade for more recording time.';
+
+  @override
+  String subscriptionUsageRemaining(String tier, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$tier · $count minutes left this period',
+      one: '$tier · $count minute left this period',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get subscriptionChangePlan => 'Change plan';
+
+  @override
+  String get subscriptionChangePlanSubtitle =>
+      'Compare plans and billing periods';
+
+  @override
+  String get subscriptionManageSubtitle =>
+      'Cancel, update payment, or get help';
+
+  @override
+  String get subscriptionManageSubtitleCancelled =>
+      'Resubscribe or update payment';
+
+  @override
+  String get subscriptionSection => 'Subscription';
+
+  @override
+  String get subscriptionNextRenewal => 'Next renewal';
+
+  @override
+  String get subscriptionExpires => 'Expires';
+
+  @override
+  String get subscriptionDuration => 'Duration';
+
+  @override
+  String get subscriptionForever => 'Forever';
+
+  @override
+  String get subscriptionSince => 'Subscribed since';
+
+  @override
+  String get subscriptionPurchasedVia => 'Purchased via';
+
+  @override
+  String get subscriptionStoreWeb => 'Web';
+
+  @override
+  String get subscriptionStorePromotional => 'Promotional';
+
+  @override
+  String get subscriptionPeriod => 'Period';
+
+  @override
+  String get subscriptionFreeTrial => 'Free trial';
+
+  @override
+  String get subscriptionIntroOffer => 'Introductory offer';
+
+  @override
+  String get subscriptionEnvironment => 'Environment';
+
+  @override
+  String get subscriptionSandbox => 'Sandbox (testing)';
+
+  @override
+  String get subscriptionCenterTitle => 'Subscription & billing';
+
+  @override
+  String get subscriptionCenterSubtitle => 'Plans, payments, and renewals';
+
+  @override
+  String get subscriptionCenterIntro =>
+      'Manage your plan, fix payment issues, or get help. Some changes go through the App Store or Google Play and may take a few minutes.';
 
   @override
   String get planGapsTitle => 'FILL IN THE GAPS';

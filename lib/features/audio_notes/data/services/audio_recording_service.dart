@@ -8,6 +8,17 @@ import 'package:uuid/uuid.dart';
 
 const _uuid = Uuid();
 
+/// Thrown by [AudioRecordingService.startRecording] when another take still
+/// holds the microphone. The UI shows its own localized text for it.
+class MicrophoneBusyException implements Exception {
+  const MicrophoneBusyException();
+
+  @override
+  String toString() =>
+      'Microphone is already in use by another recording. '
+      'Finish or cancel that recording before starting a new one.';
+}
+
 /// Wraps [AudioRecorder] for recording sessions (no domain logic).
 class AudioRecordingService {
   AudioRecordingService() : _recorder = AudioRecorder();
@@ -35,12 +46,9 @@ class AudioRecordingService {
     // and a parallel RefinementRecordingPage from a double-tap) is still
     // recording, the second `start` would either throw deep inside the
     // platform plugin or silently overwrite the active file. Fail fast
-    // here with a user-facing message instead.
+    // here with a typed error the UI can localize.
     if (await _recorder.isRecording()) {
-      throw StateError(
-        'Microphone is already in use by another recording. '
-        'Finish or cancel that recording before starting a new one.',
-      );
+      throw const MicrophoneBusyException();
     }
     // No BuildContext here: resolve strings like MaterialApp does (system
     // locale, English when unsupported).
