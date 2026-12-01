@@ -171,6 +171,13 @@ void main() {
         (_) => fail('expected Left'),
       );
       expect(await file.exists(), false);
+      verify(
+        () => remote.updateStatus(
+          any(),
+          AudioNoteStatus.failed,
+          lastProcessingError: any(named: 'lastProcessingError'),
+        ),
+      ).called(1);
 
       await dir.delete(recursive: true);
     });
@@ -187,6 +194,115 @@ void main() {
         const Left<Failure, AudioNote>(AuthFailure('Authentication required')),
       );
     });
+  });
+
+  group('processLocalAudioNote keeps the recording until the row exists', () {
+    late Directory dir;
+    late File file;
+
+    setUp(() {
+      when(() => auth.currentUser).thenReturn(testUser);
+      dir = Directory.systemTemp.createTempSync('audio_notes_keep_');
+      file = File('${dir.path}/rec.m4a')..writeAsStringSync('x');
+      when(
+        () => storage.uploadObject(
+          objectPath: any(named: 'objectPath'),
+          file: any(named: 'file'),
+        ),
+      ).thenAnswer((_) async {});
+      when(() => storage.removeObject(any())).thenAnswer((_) async {});
+      when(
+        () => remote.insertDraft(
+          id: any(named: 'id'),
+          userId: any(named: 'userId'),
+          title: any(named: 'title'),
+          audioPath: any(named: 'audioPath'),
+          durationSeconds: any(named: 'durationSeconds'),
+          templateId: any(named: 'templateId'),
+        ),
+      ).thenAnswer((_) async {});
+      when(
+        () => remote.updateStatus(
+          any(),
+          any(),
+          clearLastProcessingError: any(named: 'clearLastProcessingError'),
+          lastProcessingError: any(named: 'lastProcessingError'),
+        ),
+      ).thenAnswer((_) async {});
+      when(() => remote.invokeProcessing(any())).thenAnswer((_) async {});
+    });
+
+    tearDown(() => dir.deleteSync(recursive: true));
+
+    Future<Either<Failure, AudioNote>> process() => repo.processLocalAudioNote(
+      localFilePath: file.path,
+      durationSeconds: 5,
+      templateId: 'meeting',
+    );
+
+    test('upload failure keeps the file and creates no row', () async {
+      when(
+        () => storage.uploadObject(
+          objectPath: any(named: 'objectPath'),
+          file: any(named: 'file'),
+        ),
+      ).thenThrow(const SocketException('offline'));
+
+      final result = await process();
+
+      expect(result.isLeft(), isTrue);
+      expect(file.existsSync(), isTrue);
+      verifyNever(
+        () => remote.insertDraft(
+          id: any(named: 'id'),
+          userId: any(named: 'userId'),
+          title: any(named: 'title'),
+          audioPath: any(named: 'audioPath'),
+          durationSeconds: any(named: 'durationSeconds'),
+          templateId: any(named: 'templateId'),
+        ),
+      );
+    });
+
+    test('insertDraft failure keeps the file and removes the blob', () async {
+      when(
+        () => remote.insertDraft(
+          id: any(named: 'id'),
+          userId: any(named: 'userId'),
+          title: any(named: 'title'),
+          audioPath: any(named: 'audioPath'),
+          durationSeconds: any(named: 'durationSeconds'),
+          templateId: any(named: 'templateId'),
+        ),
+      ).thenThrow(Exception('insert failed'));
+
+      final result = await process();
+
+      expect(result.isLeft(), isTrue);
+      expect(file.existsSync(), isTrue);
+      verify(() => storage.removeObject(any())).called(1);
+    });
+
+    test(
+      'failure after processing started does not mark the note failed',
+      () async {
+        when(
+          () => remote.fetchById(any()),
+        ).thenThrow(Exception('fetch failed'));
+
+        final result = await process();
+
+        expect(result.isLeft(), isTrue);
+        expect(file.existsSync(), isFalse);
+        verifyNever(
+          () => remote.updateStatus(
+            any(),
+            AudioNoteStatus.failed,
+            lastProcessingError: any(named: 'lastProcessingError'),
+          ),
+        );
+      },
+    );
   });
 
   group('searchNotes', () {

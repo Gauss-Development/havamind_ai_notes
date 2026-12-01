@@ -19,7 +19,7 @@ part 'recording_bloc.freezed.dart';
 
 /// What went wrong, for the page to turn into a localized message. Raw
 /// exception text goes to the debug log, never to the user.
-enum RecordingError { micDenied, micBlocked, micBusy, failed, uploadFailed }
+enum RecordingError { micDenied, micBlocked, micBusy, failed, processingFailed }
 
 @freezed
 class RecordingEvent with _$RecordingEvent {
@@ -52,6 +52,10 @@ class RecordingState with _$RecordingState {
   const factory RecordingState.readyToSave({
     required String filePath,
     required int durationSeconds,
+
+    /// The last upload failed but the take is still on disk: the page
+    /// offers "retry upload" (savePressed) or "delete" (cancelPressed).
+    @Default(false) bool uploadFailed,
   }) = _ReadyToSave;
   const factory RecordingState.uploading() = _Uploading;
   const factory RecordingState.success(AudioNote note) = _Success;
@@ -329,7 +333,7 @@ class RecordingBloc extends Bloc<RecordingEvent, RecordingState> {
           if (await f.exists()) await f.delete();
         } catch (_) {}
       },
-      readyToSave: (filePath, durationSeconds) async {
+      readyToSave: (filePath, durationSeconds, _) async {
         try {
           final f = File(filePath);
           if (await f.exists()) await f.delete();
@@ -342,7 +346,7 @@ class RecordingBloc extends Bloc<RecordingEvent, RecordingState> {
 
   Future<void> _onSave(_SavePressed event, Emitter<RecordingState> emit) async {
     await state.maybeWhen(
-      readyToSave: (filePath, durationSeconds) async {
+      readyToSave: (filePath, durationSeconds, _) async {
         emit(const RecordingState.uploading());
         final result = await _processLocalAudioNote(
           ProcessLocalAudioNoteParams(
@@ -351,11 +355,23 @@ class RecordingBloc extends Bloc<RecordingEvent, RecordingState> {
             templateId: _templateId,
           ),
         );
-        result.fold((f) {
+        await result.fold<Future<void>>((f) async {
           debugPrint('Recording upload failed: ${f.message}');
-          emit(const RecordingState.failure(RecordingError.uploadFailed));
-          emit(_idleState());
-        }, (note) => emit(RecordingState.success(note)));
+          // The repository keeps the file until the note row exists, so
+          // a file on disk means the meeting is not uploaded yet.
+          if (await File(filePath).exists()) {
+            emit(
+              RecordingState.readyToSave(
+                filePath: filePath,
+                durationSeconds: durationSeconds,
+                uploadFailed: true,
+              ),
+            );
+          } else {
+            emit(const RecordingState.failure(RecordingError.processingFailed));
+            emit(_idleState());
+          }
+        }, (note) async => emit(RecordingState.success(note)));
       },
       orElse: () async {},
     );
@@ -383,7 +399,7 @@ class RecordingBloc extends Bloc<RecordingEvent, RecordingState> {
           if (await f.exists()) await f.delete();
         } catch (_) {}
       },
-      readyToSave: (filePath, _) async {
+      readyToSave: (filePath, _, _) async {
         // Stop was already called; nothing to cancel — just remove the
         // stranded file the user never got around to saving.
         try {

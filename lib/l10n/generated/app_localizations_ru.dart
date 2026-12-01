@@ -232,7 +232,26 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get recordErrorUploadFailed =>
-      'Не удалось загрузить запись. Проверьте подключение.';
+      'Не удалось загрузить запись. Она сохранена на устройстве: проверьте подключение и повторите.';
+
+  @override
+  String get recordErrorProcessingFailed =>
+      'Запись загружена, но что-то пошло не так. Проверьте её в списке встреч.';
+
+  @override
+  String get recordRetryUpload => 'Повторить загрузку';
+
+  @override
+  String get recordDiscard => 'Удалить запись';
+
+  @override
+  String get recordLeaveTitle => 'Запись не загружена';
+
+  @override
+  String get recordLeaveBody => 'Удалить её и выйти?';
+
+  @override
+  String get recordLeaveConfirm => 'Удалить и выйти';
 
   @override
   String debriefAboutMinutes(int count) {
