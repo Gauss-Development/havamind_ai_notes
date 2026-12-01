@@ -1569,7 +1569,12 @@ mixin _$RecordingState {
       bool isPaused,
     )
     recording,
-    required TResult Function(String filePath, int durationSeconds) readyToSave,
+    required TResult Function(
+      String filePath,
+      int durationSeconds,
+      bool uploadFailed,
+    )
+    readyToSave,
     required TResult Function() uploading,
     required TResult Function(AudioNote note) success,
     required TResult Function(RecordingError error) failure,
@@ -1580,7 +1585,8 @@ mixin _$RecordingState {
     TResult? Function(String templateId, int maxSeconds)? idle,
     TResult? Function(int elapsedSeconds, String filePath, bool isPaused)?
     recording,
-    TResult? Function(String filePath, int durationSeconds)? readyToSave,
+    TResult? Function(String filePath, int durationSeconds, bool uploadFailed)?
+    readyToSave,
     TResult? Function()? uploading,
     TResult? Function(AudioNote note)? success,
     TResult? Function(RecordingError error)? failure,
@@ -1591,7 +1597,8 @@ mixin _$RecordingState {
     TResult Function(String templateId, int maxSeconds)? idle,
     TResult Function(int elapsedSeconds, String filePath, bool isPaused)?
     recording,
-    TResult Function(String filePath, int durationSeconds)? readyToSave,
+    TResult Function(String filePath, int durationSeconds, bool uploadFailed)?
+    readyToSave,
     TResult Function()? uploading,
     TResult Function(AudioNote note)? success,
     TResult Function(RecordingError error)? failure,
@@ -1753,7 +1760,12 @@ class _$IdleImpl with DiagnosticableTreeMixin implements _Idle {
       bool isPaused,
     )
     recording,
-    required TResult Function(String filePath, int durationSeconds) readyToSave,
+    required TResult Function(
+      String filePath,
+      int durationSeconds,
+      bool uploadFailed,
+    )
+    readyToSave,
     required TResult Function() uploading,
     required TResult Function(AudioNote note) success,
     required TResult Function(RecordingError error) failure,
@@ -1768,7 +1780,8 @@ class _$IdleImpl with DiagnosticableTreeMixin implements _Idle {
     TResult? Function(String templateId, int maxSeconds)? idle,
     TResult? Function(int elapsedSeconds, String filePath, bool isPaused)?
     recording,
-    TResult? Function(String filePath, int durationSeconds)? readyToSave,
+    TResult? Function(String filePath, int durationSeconds, bool uploadFailed)?
+    readyToSave,
     TResult? Function()? uploading,
     TResult? Function(AudioNote note)? success,
     TResult? Function(RecordingError error)? failure,
@@ -1783,7 +1796,8 @@ class _$IdleImpl with DiagnosticableTreeMixin implements _Idle {
     TResult Function(String templateId, int maxSeconds)? idle,
     TResult Function(int elapsedSeconds, String filePath, bool isPaused)?
     recording,
-    TResult Function(String filePath, int durationSeconds)? readyToSave,
+    TResult Function(String filePath, int durationSeconds, bool uploadFailed)?
+    readyToSave,
     TResult Function()? uploading,
     TResult Function(AudioNote note)? success,
     TResult Function(RecordingError error)? failure,
@@ -1973,7 +1987,12 @@ class _$RecordingImpl with DiagnosticableTreeMixin implements _Recording {
       bool isPaused,
     )
     recording,
-    required TResult Function(String filePath, int durationSeconds) readyToSave,
+    required TResult Function(
+      String filePath,
+      int durationSeconds,
+      bool uploadFailed,
+    )
+    readyToSave,
     required TResult Function() uploading,
     required TResult Function(AudioNote note) success,
     required TResult Function(RecordingError error) failure,
@@ -1988,7 +2007,8 @@ class _$RecordingImpl with DiagnosticableTreeMixin implements _Recording {
     TResult? Function(String templateId, int maxSeconds)? idle,
     TResult? Function(int elapsedSeconds, String filePath, bool isPaused)?
     recording,
-    TResult? Function(String filePath, int durationSeconds)? readyToSave,
+    TResult? Function(String filePath, int durationSeconds, bool uploadFailed)?
+    readyToSave,
     TResult? Function()? uploading,
     TResult? Function(AudioNote note)? success,
     TResult? Function(RecordingError error)? failure,
@@ -2003,7 +2023,8 @@ class _$RecordingImpl with DiagnosticableTreeMixin implements _Recording {
     TResult Function(String templateId, int maxSeconds)? idle,
     TResult Function(int elapsedSeconds, String filePath, bool isPaused)?
     recording,
-    TResult Function(String filePath, int durationSeconds)? readyToSave,
+    TResult Function(String filePath, int durationSeconds, bool uploadFailed)?
+    readyToSave,
     TResult Function()? uploading,
     TResult Function(AudioNote note)? success,
     TResult Function(RecordingError error)? failure,
@@ -2088,7 +2109,7 @@ abstract class _$$ReadyToSaveImplCopyWith<$Res> {
     $Res Function(_$ReadyToSaveImpl) then,
   ) = __$$ReadyToSaveImplCopyWithImpl<$Res>;
   @useResult
-  $Res call({String filePath, int durationSeconds});
+  $Res call({String filePath, int durationSeconds, bool uploadFailed});
 }
 
 /// @nodoc
@@ -2104,7 +2125,11 @@ class __$$ReadyToSaveImplCopyWithImpl<$Res>
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
-  $Res call({Object? filePath = null, Object? durationSeconds = null}) {
+  $Res call({
+    Object? filePath = null,
+    Object? durationSeconds = null,
+    Object? uploadFailed = null,
+  }) {
     return _then(
       _$ReadyToSaveImpl(
         filePath: null == filePath
@@ -2115,6 +2140,10 @@ class __$$ReadyToSaveImplCopyWithImpl<$Res>
             ? _value.durationSeconds
             : durationSeconds // ignore: cast_nullable_to_non_nullable
                   as int,
+        uploadFailed: null == uploadFailed
+            ? _value.uploadFailed
+            : uploadFailed // ignore: cast_nullable_to_non_nullable
+                  as bool,
       ),
     );
   }
@@ -2126,6 +2155,7 @@ class _$ReadyToSaveImpl with DiagnosticableTreeMixin implements _ReadyToSave {
   const _$ReadyToSaveImpl({
     required this.filePath,
     required this.durationSeconds,
+    this.uploadFailed = false,
   });
 
   @override
@@ -2133,9 +2163,15 @@ class _$ReadyToSaveImpl with DiagnosticableTreeMixin implements _ReadyToSave {
   @override
   final int durationSeconds;
 
+  /// The last upload failed but the take is still on disk: the page
+  /// offers "retry upload" (savePressed) or "delete" (cancelPressed).
+  @override
+  @JsonKey()
+  final bool uploadFailed;
+
   @override
   String toString({DiagnosticLevel minLevel = DiagnosticLevel.info}) {
-    return 'RecordingState.readyToSave(filePath: $filePath, durationSeconds: $durationSeconds)';
+    return 'RecordingState.readyToSave(filePath: $filePath, durationSeconds: $durationSeconds, uploadFailed: $uploadFailed)';
   }
 
   @override
@@ -2144,7 +2180,8 @@ class _$ReadyToSaveImpl with DiagnosticableTreeMixin implements _ReadyToSave {
     properties
       ..add(DiagnosticsProperty('type', 'RecordingState.readyToSave'))
       ..add(DiagnosticsProperty('filePath', filePath))
-      ..add(DiagnosticsProperty('durationSeconds', durationSeconds));
+      ..add(DiagnosticsProperty('durationSeconds', durationSeconds))
+      ..add(DiagnosticsProperty('uploadFailed', uploadFailed));
   }
 
   @override
@@ -2155,11 +2192,14 @@ class _$ReadyToSaveImpl with DiagnosticableTreeMixin implements _ReadyToSave {
             (identical(other.filePath, filePath) ||
                 other.filePath == filePath) &&
             (identical(other.durationSeconds, durationSeconds) ||
-                other.durationSeconds == durationSeconds));
+                other.durationSeconds == durationSeconds) &&
+            (identical(other.uploadFailed, uploadFailed) ||
+                other.uploadFailed == uploadFailed));
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, filePath, durationSeconds);
+  int get hashCode =>
+      Object.hash(runtimeType, filePath, durationSeconds, uploadFailed);
 
   /// Create a copy of RecordingState
   /// with the given fields replaced by the non-null parameter values.
@@ -2179,13 +2219,18 @@ class _$ReadyToSaveImpl with DiagnosticableTreeMixin implements _ReadyToSave {
       bool isPaused,
     )
     recording,
-    required TResult Function(String filePath, int durationSeconds) readyToSave,
+    required TResult Function(
+      String filePath,
+      int durationSeconds,
+      bool uploadFailed,
+    )
+    readyToSave,
     required TResult Function() uploading,
     required TResult Function(AudioNote note) success,
     required TResult Function(RecordingError error) failure,
     required TResult Function() limitReached,
   }) {
-    return readyToSave(filePath, durationSeconds);
+    return readyToSave(filePath, durationSeconds, uploadFailed);
   }
 
   @override
@@ -2194,13 +2239,14 @@ class _$ReadyToSaveImpl with DiagnosticableTreeMixin implements _ReadyToSave {
     TResult? Function(String templateId, int maxSeconds)? idle,
     TResult? Function(int elapsedSeconds, String filePath, bool isPaused)?
     recording,
-    TResult? Function(String filePath, int durationSeconds)? readyToSave,
+    TResult? Function(String filePath, int durationSeconds, bool uploadFailed)?
+    readyToSave,
     TResult? Function()? uploading,
     TResult? Function(AudioNote note)? success,
     TResult? Function(RecordingError error)? failure,
     TResult? Function()? limitReached,
   }) {
-    return readyToSave?.call(filePath, durationSeconds);
+    return readyToSave?.call(filePath, durationSeconds, uploadFailed);
   }
 
   @override
@@ -2209,7 +2255,8 @@ class _$ReadyToSaveImpl with DiagnosticableTreeMixin implements _ReadyToSave {
     TResult Function(String templateId, int maxSeconds)? idle,
     TResult Function(int elapsedSeconds, String filePath, bool isPaused)?
     recording,
-    TResult Function(String filePath, int durationSeconds)? readyToSave,
+    TResult Function(String filePath, int durationSeconds, bool uploadFailed)?
+    readyToSave,
     TResult Function()? uploading,
     TResult Function(AudioNote note)? success,
     TResult Function(RecordingError error)? failure,
@@ -2217,7 +2264,7 @@ class _$ReadyToSaveImpl with DiagnosticableTreeMixin implements _ReadyToSave {
     required TResult orElse(),
   }) {
     if (readyToSave != null) {
-      return readyToSave(filePath, durationSeconds);
+      return readyToSave(filePath, durationSeconds, uploadFailed);
     }
     return orElse();
   }
@@ -2273,10 +2320,15 @@ abstract class _ReadyToSave implements RecordingState {
   const factory _ReadyToSave({
     required final String filePath,
     required final int durationSeconds,
+    final bool uploadFailed,
   }) = _$ReadyToSaveImpl;
 
   String get filePath;
   int get durationSeconds;
+
+  /// The last upload failed but the take is still on disk: the page
+  /// offers "retry upload" (savePressed) or "delete" (cancelPressed).
+  bool get uploadFailed;
 
   /// Create a copy of RecordingState
   /// with the given fields replaced by the non-null parameter values.
@@ -2341,7 +2393,12 @@ class _$UploadingImpl with DiagnosticableTreeMixin implements _Uploading {
       bool isPaused,
     )
     recording,
-    required TResult Function(String filePath, int durationSeconds) readyToSave,
+    required TResult Function(
+      String filePath,
+      int durationSeconds,
+      bool uploadFailed,
+    )
+    readyToSave,
     required TResult Function() uploading,
     required TResult Function(AudioNote note) success,
     required TResult Function(RecordingError error) failure,
@@ -2356,7 +2413,8 @@ class _$UploadingImpl with DiagnosticableTreeMixin implements _Uploading {
     TResult? Function(String templateId, int maxSeconds)? idle,
     TResult? Function(int elapsedSeconds, String filePath, bool isPaused)?
     recording,
-    TResult? Function(String filePath, int durationSeconds)? readyToSave,
+    TResult? Function(String filePath, int durationSeconds, bool uploadFailed)?
+    readyToSave,
     TResult? Function()? uploading,
     TResult? Function(AudioNote note)? success,
     TResult? Function(RecordingError error)? failure,
@@ -2371,7 +2429,8 @@ class _$UploadingImpl with DiagnosticableTreeMixin implements _Uploading {
     TResult Function(String templateId, int maxSeconds)? idle,
     TResult Function(int elapsedSeconds, String filePath, bool isPaused)?
     recording,
-    TResult Function(String filePath, int durationSeconds)? readyToSave,
+    TResult Function(String filePath, int durationSeconds, bool uploadFailed)?
+    readyToSave,
     TResult Function()? uploading,
     TResult Function(AudioNote note)? success,
     TResult Function(RecordingError error)? failure,
@@ -2520,7 +2579,12 @@ class _$SuccessImpl with DiagnosticableTreeMixin implements _Success {
       bool isPaused,
     )
     recording,
-    required TResult Function(String filePath, int durationSeconds) readyToSave,
+    required TResult Function(
+      String filePath,
+      int durationSeconds,
+      bool uploadFailed,
+    )
+    readyToSave,
     required TResult Function() uploading,
     required TResult Function(AudioNote note) success,
     required TResult Function(RecordingError error) failure,
@@ -2535,7 +2599,8 @@ class _$SuccessImpl with DiagnosticableTreeMixin implements _Success {
     TResult? Function(String templateId, int maxSeconds)? idle,
     TResult? Function(int elapsedSeconds, String filePath, bool isPaused)?
     recording,
-    TResult? Function(String filePath, int durationSeconds)? readyToSave,
+    TResult? Function(String filePath, int durationSeconds, bool uploadFailed)?
+    readyToSave,
     TResult? Function()? uploading,
     TResult? Function(AudioNote note)? success,
     TResult? Function(RecordingError error)? failure,
@@ -2550,7 +2615,8 @@ class _$SuccessImpl with DiagnosticableTreeMixin implements _Success {
     TResult Function(String templateId, int maxSeconds)? idle,
     TResult Function(int elapsedSeconds, String filePath, bool isPaused)?
     recording,
-    TResult Function(String filePath, int durationSeconds)? readyToSave,
+    TResult Function(String filePath, int durationSeconds, bool uploadFailed)?
+    readyToSave,
     TResult Function()? uploading,
     TResult Function(AudioNote note)? success,
     TResult Function(RecordingError error)? failure,
@@ -2707,7 +2773,12 @@ class _$FailureImpl with DiagnosticableTreeMixin implements _Failure {
       bool isPaused,
     )
     recording,
-    required TResult Function(String filePath, int durationSeconds) readyToSave,
+    required TResult Function(
+      String filePath,
+      int durationSeconds,
+      bool uploadFailed,
+    )
+    readyToSave,
     required TResult Function() uploading,
     required TResult Function(AudioNote note) success,
     required TResult Function(RecordingError error) failure,
@@ -2722,7 +2793,8 @@ class _$FailureImpl with DiagnosticableTreeMixin implements _Failure {
     TResult? Function(String templateId, int maxSeconds)? idle,
     TResult? Function(int elapsedSeconds, String filePath, bool isPaused)?
     recording,
-    TResult? Function(String filePath, int durationSeconds)? readyToSave,
+    TResult? Function(String filePath, int durationSeconds, bool uploadFailed)?
+    readyToSave,
     TResult? Function()? uploading,
     TResult? Function(AudioNote note)? success,
     TResult? Function(RecordingError error)? failure,
@@ -2737,7 +2809,8 @@ class _$FailureImpl with DiagnosticableTreeMixin implements _Failure {
     TResult Function(String templateId, int maxSeconds)? idle,
     TResult Function(int elapsedSeconds, String filePath, bool isPaused)?
     recording,
-    TResult Function(String filePath, int durationSeconds)? readyToSave,
+    TResult Function(String filePath, int durationSeconds, bool uploadFailed)?
+    readyToSave,
     TResult Function()? uploading,
     TResult Function(AudioNote note)? success,
     TResult Function(RecordingError error)? failure,
@@ -2865,7 +2938,12 @@ class _$LimitReachedImpl with DiagnosticableTreeMixin implements _LimitReached {
       bool isPaused,
     )
     recording,
-    required TResult Function(String filePath, int durationSeconds) readyToSave,
+    required TResult Function(
+      String filePath,
+      int durationSeconds,
+      bool uploadFailed,
+    )
+    readyToSave,
     required TResult Function() uploading,
     required TResult Function(AudioNote note) success,
     required TResult Function(RecordingError error) failure,
@@ -2880,7 +2958,8 @@ class _$LimitReachedImpl with DiagnosticableTreeMixin implements _LimitReached {
     TResult? Function(String templateId, int maxSeconds)? idle,
     TResult? Function(int elapsedSeconds, String filePath, bool isPaused)?
     recording,
-    TResult? Function(String filePath, int durationSeconds)? readyToSave,
+    TResult? Function(String filePath, int durationSeconds, bool uploadFailed)?
+    readyToSave,
     TResult? Function()? uploading,
     TResult? Function(AudioNote note)? success,
     TResult? Function(RecordingError error)? failure,
@@ -2895,7 +2974,8 @@ class _$LimitReachedImpl with DiagnosticableTreeMixin implements _LimitReached {
     TResult Function(String templateId, int maxSeconds)? idle,
     TResult Function(int elapsedSeconds, String filePath, bool isPaused)?
     recording,
-    TResult Function(String filePath, int durationSeconds)? readyToSave,
+    TResult Function(String filePath, int durationSeconds, bool uploadFailed)?
+    readyToSave,
     TResult Function()? uploading,
     TResult Function(AudioNote note)? success,
     TResult Function(RecordingError error)? failure,

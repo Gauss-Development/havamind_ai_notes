@@ -509,8 +509,44 @@ abstract class AppLocalizations {
   /// No description provided for @recordErrorUploadFailed.
   ///
   /// In en, this message translates to:
-  /// **'Couldn\'t upload the recording. Check your connection.'**
+  /// **'Couldn\'t upload the recording. It\'s saved on this device: check your connection and retry.'**
   String get recordErrorUploadFailed;
+
+  /// No description provided for @recordErrorProcessingFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The recording is uploaded, but something went wrong. Check it in your meetings list.'**
+  String get recordErrorProcessingFailed;
+
+  /// No description provided for @recordRetryUpload.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry upload'**
+  String get recordRetryUpload;
+
+  /// No description provided for @recordDiscard.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete recording'**
+  String get recordDiscard;
+
+  /// No description provided for @recordLeaveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Recording not uploaded'**
+  String get recordLeaveTitle;
+
+  /// No description provided for @recordLeaveBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete it and leave?'**
+  String get recordLeaveBody;
+
+  /// No description provided for @recordLeaveConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete and leave'**
+  String get recordLeaveConfirm;
 
   /// No description provided for @debriefAboutMinutes.
   ///

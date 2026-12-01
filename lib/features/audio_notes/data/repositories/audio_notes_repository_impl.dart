@@ -166,6 +166,7 @@ class AudioNotesRepositoryImpl implements AudioNotesRepository {
     final storagePath = '$userId/$noteId/audio.m4a';
     var uploaded = false;
     var rowInserted = false;
+    var processingStarted = false;
 
     try {
       await _storage.uploadObject(objectPath: storagePath, file: file);
@@ -188,6 +189,7 @@ class AudioNotesRepositoryImpl implements AudioNotesRepository {
       );
 
       await _remote.invokeProcessing(noteId);
+      processingStarted = true;
 
       // Local recording is now safely in remote storage and the edge
       // function has been kicked off — purge the on-device copy so the
@@ -198,12 +200,15 @@ class AudioNotesRepositoryImpl implements AudioNotesRepository {
       return Right(note);
     } catch (e) {
       final msg = _userFacingError(e);
-      // Cleanup branches:
-      //  * row exists  → mark it failed so the UI shows a retry path
+      // Remote cleanup:
+      //  * processing started → the server owns the note; a `failed` mark
+      //    could overwrite the `completed` it writes, so leave it alone
+      //  * row exists → mark it failed so the note offers a server retry
       //  * row missing but file was uploaded → remove the orphan blob;
       //    otherwise Storage accumulates files with no DB reference
-      //  * neither happened → nothing to do
-      if (rowInserted) {
+      if (processingStarted) {
+        // Nothing to undo remotely.
+      } else if (rowInserted) {
         try {
           await _remote.updateStatus(
             noteId,
@@ -216,7 +221,13 @@ class AudioNotesRepositoryImpl implements AudioNotesRepository {
           await _storage.removeObject(storagePath);
         } catch (_) {}
       }
-      await _deleteLocalFileIfExists(file);
+      // Until the row exists the local file is the only copy of the
+      // meeting: keep it so RecordingPage can retry the upload.
+      // ponytail: the kept file is retried only while RecordingPage is
+      // open; if the app is killed (or the user leaves mid-upload) it stays
+      // orphaned in documents/recordings. Add a startup sweep or re-upload
+      // queue if that shows up in practice.
+      if (rowInserted) await _deleteLocalFileIfExists(file);
       return Left(ServerFailure(msg));
     }
   }

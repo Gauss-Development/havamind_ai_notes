@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:dartz/dartz.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -6,6 +8,8 @@ import 'package:sample/core/constants/audio_notes_constants.dart';
 import 'package:sample/core/error/failure.dart';
 import 'package:sample/core/usecases/usecase.dart';
 import 'package:sample/features/audio_notes/data/services/audio_recording_service.dart';
+import 'package:sample/features/audio_notes/domain/entities/audio_note.dart';
+import 'package:sample/features/audio_notes/domain/entities/audio_note_status.dart';
 import 'package:sample/features/audio_notes/domain/usecases/process_local_audio_note_usecase.dart';
 import 'package:sample/features/audio_notes/presentation/bloc/recording_bloc.dart';
 import 'package:sample/features/subscription/domain/entities/subscription_status.dart';
@@ -50,6 +54,9 @@ void main() {
 
   setUpAll(() {
     registerFallbackValue(const NoParams());
+    registerFallbackValue(
+      const ProcessLocalAudioNoteParams(localFilePath: '', durationSeconds: 1),
+    );
   });
 
   setUp(() {
@@ -341,35 +348,149 @@ void main() {
       verifyNever(() => recording.startRecording(any()));
       await bloc.close();
     });
+  });
 
-    test('upload failure maps to uploadFailed', () async {
-      registerFallbackValue(
-        const ProcessLocalAudioNoteParams(
-          localFilePath: path,
-          durationSeconds: 1,
-          templateId: 'x',
-        ),
-      );
-      when(() => processLocalAudioNote(any())).thenAnswer(
-        (_) async => const Left(ServerFailure('SocketException: host lookup')),
-      );
+  group('failed upload keeps the take for retry or delete', () {
+    late Directory dir;
+    late String takePath;
+
+    final note = AudioNote(
+      id: 'n1',
+      userId: 'u1',
+      title: 't',
+      audioPath: 'u1/n1/audio.m4a',
+      durationSeconds: 1,
+      status: AudioNoteStatus.uploaded,
+      createdAt: DateTime.utc(2026),
+      updatedAt: DateTime.utc(2026),
+    );
+    const networkDown = Left<Failure, AudioNote>(
+      ServerFailure('SocketException: host lookup'),
+    );
+
+    setUp(() {
+      dir = Directory.systemTemp.createTempSync('recording_bloc_test_');
+      takePath = '${dir.path}/take.m4a';
+      File(takePath).writeAsStringSync('audio');
+      when(
+        () => recording.createRecordingPath(),
+      ).thenAnswer((_) async => takePath);
+    });
+
+    tearDown(() => dir.deleteSync(recursive: true));
+
+    /// Records a take and fails its first upload.
+    Future<RecordingBloc> failedUpload() async {
       final bloc = buildBloc()..add(const RecordingEvent.startPressed());
       await bloc.stream.firstWhere(
         (s) => s.maybeWhen(recording: (_, _, _) => true, orElse: () => false),
       );
       bloc.add(const RecordingEvent.stopPressed());
       await bloc.stream.firstWhere(
-        (s) => s.maybeWhen(readyToSave: (_, _) => true, orElse: () => false),
+        (s) => s.maybeWhen(readyToSave: (_, _, _) => true, orElse: () => false),
       );
       bloc.add(const RecordingEvent.savePressed());
       await expectLater(
         bloc.stream,
         emitsInOrder([
           const RecordingState.uploading(),
-          const RecordingState.failure(RecordingError.uploadFailed),
+          RecordingState.readyToSave(
+            filePath: takePath,
+            durationSeconds: 1,
+            uploadFailed: true,
+          ),
         ]),
       );
+      expect(File(takePath).existsSync(), isTrue);
+      return bloc;
+    }
+
+    test('retry re-sends the same file and succeeds', () async {
+      var calls = 0;
+      when(
+        () => processLocalAudioNote(any()),
+      ).thenAnswer((_) async => calls++ == 0 ? networkDown : Right(note));
+      final bloc = await failedUpload();
+
+      bloc.add(const RecordingEvent.savePressed());
+      await expectLater(
+        bloc.stream,
+        emitsInOrder([
+          const RecordingState.uploading(),
+          RecordingState.success(note),
+        ]),
+      );
+      final sent = verify(
+        () => processLocalAudioNote(captureAny()),
+      ).captured.cast<ProcessLocalAudioNoteParams>();
+      expect(sent.map((p) => p.localFilePath), [takePath, takePath]);
+      expect(sent.map((p) => p.durationSeconds), [1, 1]);
       await bloc.close();
     });
+
+    test('retry that fails again stays retryable', () async {
+      when(
+        () => processLocalAudioNote(any()),
+      ).thenAnswer((_) async => networkDown);
+      final bloc = await failedUpload();
+
+      bloc.add(const RecordingEvent.savePressed());
+      await expectLater(
+        bloc.stream,
+        emitsInOrder([
+          const RecordingState.uploading(),
+          RecordingState.readyToSave(
+            filePath: takePath,
+            durationSeconds: 1,
+            uploadFailed: true,
+          ),
+        ]),
+      );
+      expect(File(takePath).existsSync(), isTrue);
+      await bloc.close();
+    });
+
+    test('delete removes the kept file and returns to idle', () async {
+      when(
+        () => processLocalAudioNote(any()),
+      ).thenAnswer((_) async => networkDown);
+      final bloc = await failedUpload();
+
+      bloc.add(const RecordingEvent.cancelPressed());
+      await bloc.stream.firstWhere(
+        (s) => s.maybeWhen(idle: (_, _) => true, orElse: () => false),
+      );
+      expect(File(takePath).existsSync(), isFalse);
+      await bloc.close();
+    });
+
+    test(
+      'file gone after failure means the note exists: processingFailed',
+      () async {
+        // The repository deletes the file once the note row exists.
+        when(() => processLocalAudioNote(any())).thenAnswer((_) async {
+          File(takePath).deleteSync();
+          return networkDown;
+        });
+        final bloc = buildBloc()..add(const RecordingEvent.startPressed());
+        await bloc.stream.firstWhere(
+          (s) => s.maybeWhen(recording: (_, _, _) => true, orElse: () => false),
+        );
+        bloc.add(const RecordingEvent.stopPressed());
+        await bloc.stream.firstWhere(
+          (s) =>
+              s.maybeWhen(readyToSave: (_, _, _) => true, orElse: () => false),
+        );
+        bloc.add(const RecordingEvent.savePressed());
+        await expectLater(
+          bloc.stream,
+          emitsInOrder([
+            const RecordingState.uploading(),
+            const RecordingState.failure(RecordingError.processingFailed),
+          ]),
+        );
+        await bloc.close();
+      },
+    );
   });
 }

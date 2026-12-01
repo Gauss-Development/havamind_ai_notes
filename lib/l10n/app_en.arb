@@ -88,7 +88,13 @@
   "recordErrorMicBlocked": "Microphone access is off. Turn it on in Settings → Hava Mind → Microphone.",
   "recordErrorMicBusy": "The microphone is busy with another recording. Finish it first.",
   "recordErrorFailed": "Something went wrong with the recording. Try again.",
-  "recordErrorUploadFailed": "Couldn't upload the recording. Check your connection.",
+  "recordErrorUploadFailed": "Couldn't upload the recording. It's saved on this device: check your connection and retry.",
+  "recordErrorProcessingFailed": "The recording is uploaded, but something went wrong. Check it in your meetings list.",
+  "recordRetryUpload": "Retry upload",
+  "recordDiscard": "Delete recording",
+  "recordLeaveTitle": "Recording not uploaded",
+  "recordLeaveBody": "Delete it and leave?",
+  "recordLeaveConfirm": "Delete and leave",
   "debriefAboutMinutes": "About {count} minutes is enough",
   "@debriefAboutMinutes": {
     "placeholders": {

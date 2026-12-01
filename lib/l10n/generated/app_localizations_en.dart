@@ -234,7 +234,26 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get recordErrorUploadFailed =>
-      'Couldn\'t upload the recording. Check your connection.';
+      'Couldn\'t upload the recording. It\'s saved on this device: check your connection and retry.';
+
+  @override
+  String get recordErrorProcessingFailed =>
+      'The recording is uploaded, but something went wrong. Check it in your meetings list.';
+
+  @override
+  String get recordRetryUpload => 'Retry upload';
+
+  @override
+  String get recordDiscard => 'Delete recording';
+
+  @override
+  String get recordLeaveTitle => 'Recording not uploaded';
+
+  @override
+  String get recordLeaveBody => 'Delete it and leave?';
+
+  @override
+  String get recordLeaveConfirm => 'Delete and leave';
 
   @override
   String debriefAboutMinutes(int count) {
