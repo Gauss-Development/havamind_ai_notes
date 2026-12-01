@@ -57,7 +57,7 @@ void main() {
               .first,
         );
         final tokens = buildTheme().extension<AppTokens>()!;
-        expect(material.color, tokens.surfaceContainerLow);
+        expect(material.color, tokens.surfaceContainerLowest);
         expect(
           material.borderRadius,
           BorderRadius.circular(AppTokens.radiusXl),

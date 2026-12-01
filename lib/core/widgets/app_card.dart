@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:sample/core/theme/app_spacing.dart';
 import 'package:sample/core/theme/obsidian_ui_tokens.dart';
 
-/// Base content surface: a tonal shift off the page (`surfaceContainerLow`)
+/// Base content surface: a tonal shift off the page (`surfaceContainerLowest`)
 /// with `radiusXl` corners. No border, no shadow (No-Line rule).
 /// With [onTap] the whole card ripples.
 class AppCard extends StatelessWidget {
@@ -23,7 +23,7 @@ class AppCard extends StatelessWidget {
     final content = Padding(padding: padding, child: child);
 
     return Material(
-      color: t.surfaceContainerLow,
+      color: t.surfaceContainerLowest,
       borderRadius: BorderRadius.circular(AppTokens.radiusXl),
       clipBehavior: Clip.antiAlias,
       child: onTap == null

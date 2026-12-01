@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:sample/core/theme/app_spacing.dart';
 import 'package:sample/core/theme/obsidian_ui_tokens.dart';
+import 'package:sample/core/widgets/app_banner.dart';
+import 'package:sample/core/widgets/app_hero_backdrop.dart';
 import 'package:sample/core/widgets/app_segmented_pill.dart';
 import 'package:sample/core/widgets/obsidian_gradient_button.dart';
 import 'package:sample/features/auth/domain/entities/email_password_params.dart';
@@ -111,285 +113,270 @@ class _LoginPageState extends State<LoginPage> with TickerProviderStateMixin {
 
     return Scaffold(
       backgroundColor: t.surface,
-      body: Stack(
-        children: [
-          // Soft radial brand backdrop behind the hero area.
-          Positioned(
-            top: 0,
-            left: 0,
-            right: 0,
-            height: 420,
-            child: IgnorePointer(
-              child: DecoratedBox(
-                decoration: BoxDecoration(gradient: t.heroBackdropGradient),
-              ),
-            ),
-          ),
-          SafeArea(
-            child: Center(
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: _maxContentWidth),
-                child: SingleChildScrollView(
-                  physics: const ClampingScrollPhysics(),
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: AppSpacing.xl,
-                    vertical: AppSpacing.lg,
-                  ),
-                  child: AutofillGroup(
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        _Reveal(
-                          animation: _entrance,
-                          interval: const Interval(
-                            0,
-                            0.45,
-                            curve: Curves.easeOutCubic,
-                          ),
-                          child: Column(
-                            children: [
-                              _BrandMark(pulse: _pulse, tokens: t),
-                              SizedBox(
-                                height: compact ? AppSpacing.md : AppSpacing.lg,
-                              ),
-                              Text(
-                                l10n.appTitle,
-                                textAlign: TextAlign.center,
-                                style: theme.textTheme.headlineMedium?.copyWith(
-                                  fontWeight: FontWeight.w800,
-                                ),
-                              ),
-                              const SizedBox(height: AppSpacing.xs),
-                              Text(
-                                l10n.signInSubtitle,
-                                textAlign: TextAlign.center,
-                                style: theme.textTheme.bodyMedium?.copyWith(
-                                  color: t.onSurfaceVariant,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                        AnimatedSize(
-                          duration: const Duration(milliseconds: 250),
+      body: AppHeroBackdrop(
+        child: SafeArea(
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: _maxContentWidth),
+              child: SingleChildScrollView(
+                physics: const ClampingScrollPhysics(),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: AppSpacing.xl,
+                  vertical: AppSpacing.lg,
+                ),
+                child: AutofillGroup(
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      _Reveal(
+                        animation: _entrance,
+                        interval: const Interval(
+                          0,
+                          0.45,
                           curve: Curves.easeOutCubic,
-                          alignment: Alignment.topCenter,
-                          child: showBanner
-                              ? Padding(
-                                  padding: const EdgeInsets.only(
-                                    top: AppSpacing.lg,
-                                  ),
-                                  child: _InfoBanner(
-                                    message: bannerMessage,
-                                    isInfo: bannerIsInfo,
-                                    tokens: t,
-                                  ),
-                                )
-                              : const SizedBox(width: double.infinity),
                         ),
-                        SizedBox(
-                          height: compact ? AppSpacing.lg : AppSpacing.xxl,
-                        ),
-                        _Reveal(
-                          animation: _entrance,
-                          interval: const Interval(
-                            0.2,
-                            0.65,
-                            curve: Curves.easeOutCubic,
-                          ),
-                          child: AppSegmentedPill<bool>(
-                            selected: _isSignUp,
-                            enabled: !loading,
-                            onChanged: (signUp) => _setMode(signUp: signUp),
-                            segments: [
-                              AppPillSegment(
-                                value: false,
-                                label: l10n.signInWithEmail,
-                              ),
-                              AppPillSegment(value: true, label: l10n.signUp),
-                            ],
-                          ),
-                        ),
-                        SizedBox(
-                          height: compact ? AppSpacing.lg : AppSpacing.xl,
-                        ),
-                        _Reveal(
-                          animation: _entrance,
-                          interval: const Interval(
-                            0.35,
-                            0.8,
-                            curve: Curves.easeOutCubic,
-                          ),
-                          child: Form(
-                            key: _formKey,
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.stretch,
-                              children: [
-                                TextFormField(
-                                  controller: _emailController,
-                                  enabled: !loading,
-                                  keyboardType: TextInputType.emailAddress,
-                                  autocorrect: false,
-                                  textInputAction: TextInputAction.next,
-                                  autofillHints: const [AutofillHints.email],
-                                  style: theme.textTheme.bodyLarge?.copyWith(
-                                    color: t.onSurface,
-                                  ),
-                                  decoration: InputDecoration(
-                                    labelText: l10n.email,
-                                    prefixIcon: const Icon(
-                                      Icons.mail_outline_rounded,
-                                    ),
-                                  ),
-                                  validator: (value) {
-                                    final email = value?.trim() ?? '';
-                                    if (email.isEmpty) {
-                                      return l10n.emailRequired;
-                                    }
-                                    if (!email.contains('@')) {
-                                      return l10n.invalidEmail;
-                                    }
-                                    return null;
-                                  },
-                                ),
-                                const SizedBox(height: AppSpacing.base),
-                                TextFormField(
-                                  controller: _passwordController,
-                                  enabled: !loading,
-                                  obscureText: _obscurePassword,
-                                  textInputAction: TextInputAction.done,
-                                  onFieldSubmitted: (_) =>
-                                      _submitEmailPassword(),
-                                  autofillHints: [
-                                    if (_isSignUp)
-                                      AutofillHints.newPassword
-                                    else
-                                      AutofillHints.password,
-                                  ],
-                                  style: theme.textTheme.bodyLarge?.copyWith(
-                                    color: t.onSurface,
-                                  ),
-                                  decoration: InputDecoration(
-                                    labelText: l10n.password,
-                                    prefixIcon: const Icon(
-                                      Icons.lock_outline_rounded,
-                                    ),
-                                    suffixIcon: IconButton(
-                                      tooltip: _obscurePassword
-                                          ? l10n.showPassword
-                                          : l10n.hidePassword,
-                                      onPressed: () => setState(
-                                        () => _obscurePassword =
-                                            !_obscurePassword,
-                                      ),
-                                      icon: Icon(
-                                        _obscurePassword
-                                            ? Icons.visibility_outlined
-                                            : Icons.visibility_off_outlined,
-                                      ),
-                                    ),
-                                  ),
-                                  validator: (value) {
-                                    final password = value ?? '';
-                                    if (password.isEmpty) {
-                                      return l10n.passwordRequired;
-                                    }
-                                    if (password.length < 6) {
-                                      return l10n.passwordTooShort;
-                                    }
-                                    return null;
-                                  },
-                                ),
-                              ],
+                        child: Column(
+                          children: [
+                            _BrandMark(pulse: _pulse, tokens: t),
+                            SizedBox(
+                              height: compact ? AppSpacing.md : AppSpacing.lg,
                             ),
-                          ),
+                            Text(
+                              l10n.appTitle,
+                              textAlign: TextAlign.center,
+                              style: theme.textTheme.headlineMedium?.copyWith(
+                                fontWeight: FontWeight.w800,
+                              ),
+                            ),
+                            const SizedBox(height: AppSpacing.xs),
+                            Text(
+                              l10n.signInSubtitle,
+                              textAlign: TextAlign.center,
+                              style: theme.textTheme.bodyMedium?.copyWith(
+                                color: t.onSurfaceVariant,
+                              ),
+                            ),
+                          ],
                         ),
-                        SizedBox(
-                          height: compact ? AppSpacing.lg : AppSpacing.xl,
+                      ),
+                      AnimatedSize(
+                        duration: const Duration(milliseconds: 250),
+                        curve: Curves.easeOutCubic,
+                        alignment: Alignment.topCenter,
+                        child: showBanner
+                            ? Padding(
+                                padding: const EdgeInsets.only(
+                                  top: AppSpacing.lg,
+                                ),
+                                child: AppBanner(
+                                  text: bannerMessage,
+                                  tone: bannerIsInfo
+                                      ? AppBannerTone.info
+                                      : AppBannerTone.error,
+                                  icon: bannerIsInfo
+                                      ? Icons.mark_email_read_outlined
+                                      : null,
+                                ),
+                              )
+                            : const SizedBox(width: double.infinity),
+                      ),
+                      SizedBox(
+                        height: compact ? AppSpacing.lg : AppSpacing.xxl,
+                      ),
+                      _Reveal(
+                        animation: _entrance,
+                        interval: const Interval(
+                          0.2,
+                          0.65,
+                          curve: Curves.easeOutCubic,
                         ),
-                        _Reveal(
-                          animation: _entrance,
-                          interval: const Interval(
-                            0.5,
-                            1,
-                            curve: Curves.easeOutCubic,
-                          ),
+                        child: AppSegmentedPill<bool>(
+                          selected: _isSignUp,
+                          enabled: !loading,
+                          onChanged: (signUp) => _setMode(signUp: signUp),
+                          segments: [
+                            AppPillSegment(
+                              value: false,
+                              label: l10n.signInWithEmail,
+                            ),
+                            AppPillSegment(value: true, label: l10n.signUp),
+                          ],
+                        ),
+                      ),
+                      SizedBox(height: compact ? AppSpacing.lg : AppSpacing.xl),
+                      _Reveal(
+                        animation: _entrance,
+                        interval: const Interval(
+                          0.35,
+                          0.8,
+                          curve: Curves.easeOutCubic,
+                        ),
+                        child: Form(
+                          key: _formKey,
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.stretch,
                             children: [
-                              // Cross-fade the CTA when the mode flips.
-                              AnimatedSwitcher(
-                                duration: const Duration(milliseconds: 250),
-                                switchInCurve: Curves.easeOutCubic,
-                                switchOutCurve: Curves.easeInCubic,
-                                child: AppGradientButton(
-                                  key: ValueKey(_isSignUp),
-                                  onPressed: loading
-                                      ? null
-                                      : _submitEmailPassword,
-                                  isLoading: loading,
-                                  expand: true,
-                                  icon: _isSignUp
-                                      ? Icons.person_add_rounded
-                                      : Icons.login_rounded,
-                                  label: _isSignUp
-                                      ? l10n.signUp
-                                      : l10n.signInWithEmail,
+                              TextFormField(
+                                controller: _emailController,
+                                enabled: !loading,
+                                keyboardType: TextInputType.emailAddress,
+                                autocorrect: false,
+                                textInputAction: TextInputAction.next,
+                                autofillHints: const [AutofillHints.email],
+                                style: theme.textTheme.bodyLarge?.copyWith(
+                                  color: t.onSurface,
                                 ),
-                              ),
-                              const SizedBox(height: AppSpacing.lg),
-                              // No-Divider rule: tonal text instead of lines.
-                              Text(
-                                l10n.orContinueWith,
-                                textAlign: TextAlign.center,
-                                style: theme.textTheme.bodySmall?.copyWith(
-                                  color: t.onSurfaceVariant,
-                                  letterSpacing: 0.4,
+                                decoration: InputDecoration(
+                                  labelText: l10n.email,
+                                  prefixIcon: const Icon(
+                                    Icons.mail_outline_rounded,
+                                  ),
                                 ),
+                                validator: (value) {
+                                  final email = value?.trim() ?? '';
+                                  if (email.isEmpty) {
+                                    return l10n.emailRequired;
+                                  }
+                                  if (!email.contains('@')) {
+                                    return l10n.invalidEmail;
+                                  }
+                                  return null;
+                                },
                               ),
-                              const SizedBox(height: AppSpacing.lg),
-                              Row(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  _SocialIconButton(
-                                    semanticLabel: l10n.signInWithGoogle,
-                                    logo: const _GoogleLogo(size: 24),
-                                    tokens: t,
-                                    onPressed: loading
-                                        ? null
-                                        : () => context.read<AuthBloc>().add(
-                                            const AuthEvent.signInWithGooglePressed(),
-                                          ),
-                                  ),
-                                  const SizedBox(width: AppSpacing.lg),
-                                  _SocialIconButton(
-                                    semanticLabel: l10n.signInWithApple,
-                                    logo: Icon(
-                                      Icons.apple_rounded,
-                                      size: 30,
-                                      color: t.onSurface,
-                                    ),
-                                    tokens: t,
-                                    onPressed: loading
-                                        ? null
-                                        : () => context.read<AuthBloc>().add(
-                                            const AuthEvent.signInWithApplePressed(),
-                                          ),
-                                  ),
+                              const SizedBox(height: AppSpacing.base),
+                              TextFormField(
+                                controller: _passwordController,
+                                enabled: !loading,
+                                obscureText: _obscurePassword,
+                                textInputAction: TextInputAction.done,
+                                onFieldSubmitted: (_) => _submitEmailPassword(),
+                                autofillHints: [
+                                  if (_isSignUp)
+                                    AutofillHints.newPassword
+                                  else
+                                    AutofillHints.password,
                                 ],
+                                style: theme.textTheme.bodyLarge?.copyWith(
+                                  color: t.onSurface,
+                                ),
+                                decoration: InputDecoration(
+                                  labelText: l10n.password,
+                                  prefixIcon: const Icon(
+                                    Icons.lock_outline_rounded,
+                                  ),
+                                  suffixIcon: IconButton(
+                                    tooltip: _obscurePassword
+                                        ? l10n.showPassword
+                                        : l10n.hidePassword,
+                                    onPressed: () => setState(
+                                      () =>
+                                          _obscurePassword = !_obscurePassword,
+                                    ),
+                                    icon: Icon(
+                                      _obscurePassword
+                                          ? Icons.visibility_outlined
+                                          : Icons.visibility_off_outlined,
+                                    ),
+                                  ),
+                                ),
+                                validator: (value) {
+                                  final password = value ?? '';
+                                  if (password.isEmpty) {
+                                    return l10n.passwordRequired;
+                                  }
+                                  if (password.length < 6) {
+                                    return l10n.passwordTooShort;
+                                  }
+                                  return null;
+                                },
                               ),
                             ],
                           ),
                         ),
-                      ],
-                    ),
+                      ),
+                      SizedBox(height: compact ? AppSpacing.lg : AppSpacing.xl),
+                      _Reveal(
+                        animation: _entrance,
+                        interval: const Interval(
+                          0.5,
+                          1,
+                          curve: Curves.easeOutCubic,
+                        ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            // Cross-fade the CTA when the mode flips.
+                            AnimatedSwitcher(
+                              duration: const Duration(milliseconds: 250),
+                              switchInCurve: Curves.easeOutCubic,
+                              switchOutCurve: Curves.easeInCubic,
+                              child: AppGradientButton(
+                                key: ValueKey(_isSignUp),
+                                onPressed: loading
+                                    ? null
+                                    : _submitEmailPassword,
+                                isLoading: loading,
+                                expand: true,
+                                icon: _isSignUp
+                                    ? Icons.person_add_rounded
+                                    : Icons.login_rounded,
+                                label: _isSignUp
+                                    ? l10n.signUp
+                                    : l10n.signInWithEmail,
+                              ),
+                            ),
+                            const SizedBox(height: AppSpacing.lg),
+                            // No-Divider rule: tonal text instead of lines.
+                            Text(
+                              l10n.orContinueWith,
+                              textAlign: TextAlign.center,
+                              style: theme.textTheme.bodySmall?.copyWith(
+                                color: t.onSurfaceVariant,
+                                letterSpacing: 0.4,
+                              ),
+                            ),
+                            const SizedBox(height: AppSpacing.lg),
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                _SocialIconButton(
+                                  semanticLabel: l10n.signInWithGoogle,
+                                  logo: const _GoogleLogo(size: 24),
+                                  tokens: t,
+                                  onPressed: loading
+                                      ? null
+                                      : () => context.read<AuthBloc>().add(
+                                          const AuthEvent.signInWithGooglePressed(),
+                                        ),
+                                ),
+                                const SizedBox(width: AppSpacing.lg),
+                                _SocialIconButton(
+                                  semanticLabel: l10n.signInWithApple,
+                                  logo: Icon(
+                                    Icons.apple_rounded,
+                                    size: 30,
+                                    color: t.onSurface,
+                                  ),
+                                  tokens: t,
+                                  onPressed: loading
+                                      ? null
+                                      : () => context.read<AuthBloc>().add(
+                                          const AuthEvent.signInWithApplePressed(),
+                                        ),
+                                ),
+                              ],
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
                   ),
                 ),
               ),
             ),
           ),
-        ],
+        ),
       ),
     );
   }
@@ -425,58 +412,6 @@ class _BrandMark extends StatelessWidget {
           ),
           child: Icon(Icons.mic_rounded, size: 38, color: tokens.primary),
         ),
-      ),
-    );
-  }
-}
-
-class _InfoBanner extends StatelessWidget {
-  const _InfoBanner({
-    required this.message,
-    required this.isInfo,
-    required this.tokens,
-  });
-
-  final String message;
-  final bool isInfo;
-  final AppTokens tokens;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.symmetric(
-        horizontal: AppSpacing.base,
-        vertical: AppSpacing.md,
-      ),
-      decoration: BoxDecoration(
-        color: isInfo
-            ? tokens.primaryContainer
-            : theme.colorScheme.errorContainer,
-        borderRadius: BorderRadius.circular(ObsidianUiTokens.radiusMd),
-      ),
-      child: Row(
-        children: [
-          Icon(
-            isInfo
-                ? Icons.mark_email_read_outlined
-                : Icons.error_outline_rounded,
-            size: 18,
-            color: isInfo ? tokens.primary : theme.colorScheme.onErrorContainer,
-          ),
-          const SizedBox(width: AppSpacing.sm),
-          Expanded(
-            child: Text(
-              message,
-              style: theme.textTheme.bodySmall?.copyWith(
-                color: isInfo
-                    ? tokens.primary
-                    : theme.colorScheme.onErrorContainer,
-              ),
-            ),
-          ),
-        ],
       ),
     );
   }

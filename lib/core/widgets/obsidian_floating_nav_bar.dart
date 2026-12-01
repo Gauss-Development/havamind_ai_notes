@@ -18,8 +18,9 @@ class AppNavItem {
 
 /// Floating bottom navigation bar.
 ///
-/// An [AppSegmentedPill] of icons that hovers above the system gesture bar /
-/// home indicator (via [appSystemBottomInset]) with a soft indigo shadow.
+/// An [AppSegmentedPill] of labelled icons that hovers above the system
+/// gesture bar / home indicator (via [appSystemBottomInset]) with a soft
+/// indigo shadow.
 class AppFloatingNavBar extends StatelessWidget {
   const AppFloatingNavBar({
     super.key,
@@ -54,6 +55,8 @@ class AppFloatingNavBar extends StatelessWidget {
             trackColor: t.surfaceContainerLowest,
             selected: currentIndex,
             onChanged: onTap,
+            iconSize: AppIconSize.md,
+            showIconLabels: true,
             segments: [
               for (var i = 0; i < items.length; i++)
                 AppPillSegment(

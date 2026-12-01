@@ -5,7 +5,11 @@ import 'package:flutter/material.dart';
 import 'package:sample/core/theme/app_spacing.dart';
 import 'package:sample/core/theme/obsidian_theme.dart';
 import 'package:sample/core/theme/obsidian_ui_tokens.dart';
+import 'package:sample/core/widgets/app_card.dart';
+import 'package:sample/core/widgets/app_list_row.dart';
 import 'package:sample/core/widgets/app_segmented_pill.dart';
+import 'package:sample/core/widgets/obsidian_floating_nav_bar.dart';
+import 'package:sample/l10n/generated/app_localizations.dart';
 
 List<Widget> foundationGallery(BuildContext context) {
   final t = context.appTokens;
@@ -130,8 +134,10 @@ List<Widget> foundationGallery(BuildContext context) {
     const _PillDemo(icons: true),
     const _Title('AppSegmentedPill · disabled'),
     const _PillDemo(enabled: false),
-    const _Title('AppSegmentedPill · nav bar track'),
-    const _PillDemo(icons: true, nav: true),
+    const _Title('AppFloatingNavBar · labels on every tab'),
+    const _NavDemo(),
+    const _Title('Profile rows · AppCard + AppListRow trailing'),
+    const _ProfileRowsDemo(),
   ];
 }
 
@@ -208,11 +214,10 @@ class _Swatch extends StatelessWidget {
 }
 
 class _PillDemo extends StatefulWidget {
-  const _PillDemo({this.icons = false, this.enabled = true, this.nav = false});
+  const _PillDemo({this.icons = false, this.enabled = true});
 
   final bool icons;
   final bool enabled;
-  final bool nav;
 
   @override
   State<_PillDemo> createState() => _PillDemoState();
@@ -223,7 +228,6 @@ class _PillDemoState extends State<_PillDemo> {
 
   @override
   Widget build(BuildContext context) {
-    final t = context.appTokens;
     const icons = [
       (Icons.description_outlined, Icons.description_rounded),
       (Icons.favorite_border_rounded, Icons.favorite_rounded),
@@ -233,14 +237,11 @@ class _PillDemoState extends State<_PillDemo> {
       selected: _value,
       enabled: widget.enabled,
       onChanged: (v) => setState(() => _value = v),
-      height: widget.nav
-          ? kAppNavBarHeight
-          : widget.icons
+      height: widget.icons
           ? AppTapTarget.minSize
           : AppTapTarget.minSize + 2 * AppSpacing.xs,
-      segmentWidth: widget.icons && !widget.nav ? AppTapTarget.minSize : null,
-      trackColor: widget.nav ? t.surfaceContainerLowest : null,
-      iconSize: widget.nav ? AppIconSize.lg : AppIconSize.md,
+      segmentWidth: widget.icons ? AppTapTarget.minSize : null,
+      iconSize: AppIconSize.md,
       segments: [
         for (var i = 0; i < 3; i++)
           AppPillSegment(
@@ -252,5 +253,115 @@ class _PillDemoState extends State<_PillDemo> {
       ],
     );
     return Align(alignment: Alignment.centerLeft, child: pill);
+  }
+}
+
+class _NavDemo extends StatefulWidget {
+  const _NavDemo();
+
+  @override
+  State<_NavDemo> createState() => _NavDemoState();
+}
+
+class _NavDemoState extends State<_NavDemo> {
+  int _index = 0;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    // The real bar, minus the device bottom inset it normally clears.
+    return MediaQuery.removePadding(
+      context: context,
+      removeBottom: true,
+      child: AppFloatingNavBar(
+        currentIndex: _index,
+        onTap: (i) => setState(() => _index = i),
+        items: [
+          AppNavItem(
+            icon: Icons.description_outlined,
+            activeIcon: Icons.description_rounded,
+            label: l10n.navMeetings,
+          ),
+          AppNavItem(
+            icon: Icons.favorite_border_rounded,
+            activeIcon: Icons.favorite_rounded,
+            label: l10n.favorites,
+          ),
+          AppNavItem(
+            icon: Icons.person_outline_rounded,
+            activeIcon: Icons.person_rounded,
+            label: l10n.profile,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _ProfileRowsDemo extends StatefulWidget {
+  const _ProfileRowsDemo();
+
+  @override
+  State<_ProfileRowsDemo> createState() => _ProfileRowsDemoState();
+}
+
+class _ProfileRowsDemoState extends State<_ProfileRowsDemo> {
+  ThemeMode _mode = ThemeMode.system;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.appTokens;
+    final l10n = AppLocalizations.of(context)!;
+    return AppCard(
+      padding: const EdgeInsets.all(AppSpacing.xs),
+      child: Column(
+        children: [
+          AppListRow(
+            icon: Icons.palette_rounded,
+            title: l10n.appearance,
+            subtitle: switch (_mode) {
+              ThemeMode.system => l10n.themeModeSystem,
+              ThemeMode.light => l10n.lightTheme,
+              ThemeMode.dark => l10n.darkTheme,
+            },
+            trailing: AppSegmentedPill<ThemeMode>(
+              height: AppTapTarget.minSize,
+              segmentWidth: AppTapTarget.minSize,
+              iconSize: AppIconSize.md,
+              selected: _mode,
+              onChanged: (m) => setState(() => _mode = m),
+              segments: [
+                AppPillSegment(
+                  value: ThemeMode.system,
+                  label: l10n.themeModeSystem,
+                  icon: Icons.brightness_auto_outlined,
+                ),
+                AppPillSegment(
+                  value: ThemeMode.light,
+                  label: l10n.light,
+                  icon: Icons.light_mode_outlined,
+                ),
+                AppPillSegment(
+                  value: ThemeMode.dark,
+                  label: l10n.dark,
+                  icon: Icons.dark_mode_outlined,
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: AppSpacing.xs),
+          AppListRow(
+            icon: Icons.description_outlined,
+            title: l10n.profilePrivacyPolicy,
+            trailing: Icon(
+              Icons.open_in_new_rounded,
+              size: AppIconSize.sm,
+              color: t.onSurfaceVariant,
+            ),
+            onTap: () {},
+          ),
+        ],
+      ),
+    );
   }
 }

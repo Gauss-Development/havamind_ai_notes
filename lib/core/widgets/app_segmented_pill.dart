@@ -41,6 +41,7 @@ class AppSegmentedPill<T> extends StatelessWidget {
     this.segmentWidth,
     this.trackColor,
     this.iconSize = AppIconSize.lg,
+    this.showIconLabels = false,
   }) : assert(height >= AppTapTarget.minSize),
        assert(segmentWidth == null || segmentWidth >= AppTapTarget.minSize);
 
@@ -56,6 +57,9 @@ class AppSegmentedPill<T> extends StatelessWidget {
   /// Defaults to `surfaceContainerHigh`, which reads on both page and card.
   final Color? trackColor;
   final double iconSize;
+
+  /// Icon segments also show their label, under the icon (nav bar).
+  final bool showIconLabels;
 
   @override
   Widget build(BuildContext context) {
@@ -102,6 +106,7 @@ class AppSegmentedPill<T> extends StatelessWidget {
                         selected: segment.value == selected,
                         enabled: enabled,
                         iconSize: iconSize,
+                        showIconLabel: showIconLabels,
                         onTap: () {
                           if (segment.value != selected) {
                             onChanged(segment.value);
@@ -117,9 +122,15 @@ class AppSegmentedPill<T> extends StatelessWidget {
       ),
     );
 
+    // Disabled reads as inactive at a glance, like M3 disabled controls.
+    final faded = AnimatedOpacity(
+      opacity: enabled ? 1 : 0.5,
+      duration: AppMotion.fast,
+      child: pill,
+    );
     final width = segmentWidth;
-    if (width == null) return pill;
-    return SizedBox(width: width * segments.length, child: pill);
+    if (width == null) return faded;
+    return SizedBox(width: width * segments.length, child: faded);
   }
 }
 
@@ -129,6 +140,7 @@ class _Segment<T> extends StatelessWidget {
     required this.selected,
     required this.enabled,
     required this.iconSize,
+    required this.showIconLabel,
     required this.onTap,
   });
 
@@ -136,15 +148,17 @@ class _Segment<T> extends StatelessWidget {
   final bool selected;
   final bool enabled;
   final double iconSize;
+  final bool showIconLabel;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
     final t = context.appTokens;
+    final textTheme = Theme.of(context).textTheme;
     final color = selected ? t.onPrimaryButton : t.onSurfaceVariant;
     final icon = segment.icon;
 
-    final Widget content;
+    Widget content;
     if (icon != null) {
       content = AnimatedScale(
         scale: selected ? 1.0 : 0.9,
@@ -160,13 +174,35 @@ class _Segment<T> extends StatelessWidget {
           ),
         ),
       );
+      if (showIconLabel) {
+        content = Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            content,
+            const SizedBox(height: 2),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xs),
+              child: AnimatedDefaultTextStyle(
+                duration: AppMotion.fast,
+                curve: AppMotion.standard,
+                style: textTheme.labelSmall!.copyWith(color: color),
+                child: Text(
+                  segment.label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+            ),
+          ],
+        );
+      }
     } else {
       content = Padding(
         padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
         child: AnimatedDefaultTextStyle(
           duration: AppMotion.fast,
           curve: AppMotion.standard,
-          style: Theme.of(context).textTheme.titleSmall!.copyWith(
+          style: textTheme.titleSmall!.copyWith(
             fontWeight: FontWeight.w700,
             color: color,
           ),

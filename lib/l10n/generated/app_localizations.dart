@@ -104,12 +104,6 @@ abstract class AppLocalizations {
   /// **'Hava Mind'**
   String get appTitle;
 
-  /// No description provided for @signIn.
-  ///
-  /// In en, this message translates to:
-  /// **'Sign in with Google'**
-  String get signIn;
-
   /// No description provided for @signInWithGoogle.
   ///
   /// In en, this message translates to:
@@ -137,7 +131,7 @@ abstract class AppLocalizations {
   /// No description provided for @signInSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Sign in to save your notes and analysis.'**
+  /// **'Record your meetings. Summaries, decisions and action items write themselves.'**
   String get signInSubtitle;
 
   /// No description provided for @email.
@@ -200,18 +194,6 @@ abstract class AppLocalizations {
   /// **'Hide password'**
   String get hidePassword;
 
-  /// No description provided for @alreadyHaveAccount.
-  ///
-  /// In en, this message translates to:
-  /// **'Already have an account? Sign in'**
-  String get alreadyHaveAccount;
-
-  /// No description provided for @dontHaveAccount.
-  ///
-  /// In en, this message translates to:
-  /// **'Don\'t have an account? Create one'**
-  String get dontHaveAccount;
-
   /// No description provided for @home.
   ///
   /// In en, this message translates to:
@@ -223,6 +205,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Notes'**
   String get notes;
+
+  /// No description provided for @navMeetings.
+  ///
+  /// In en, this message translates to:
+  /// **'Meetings'**
+  String get navMeetings;
 
   /// No description provided for @favorites.
   ///
@@ -236,41 +224,11 @@ abstract class AppLocalizations {
   /// **'Profile'**
   String get profile;
 
-  /// No description provided for @newNote.
-  ///
-  /// In en, this message translates to:
-  /// **'New Note'**
-  String get newNote;
-
   /// No description provided for @record.
   ///
   /// In en, this message translates to:
   /// **'Record'**
   String get record;
-
-  /// No description provided for @noNotesYet.
-  ///
-  /// In en, this message translates to:
-  /// **'No notes yet'**
-  String get noNotesYet;
-
-  /// No description provided for @noNotesHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Record a voice note and it will appear here.'**
-  String get noNotesHint;
-
-  /// No description provided for @recordFirstNote.
-  ///
-  /// In en, this message translates to:
-  /// **'Record your first note'**
-  String get recordFirstNote;
-
-  /// No description provided for @recentNotes.
-  ///
-  /// In en, this message translates to:
-  /// **'Recent Notes'**
-  String get recentNotes;
 
   /// No description provided for @notesCount.
   ///
@@ -338,12 +296,6 @@ abstract class AppLocalizations {
   /// **'Try a shorter phrase or check spelling.'**
   String get noMatchesHint;
 
-  /// No description provided for @voiceMemo.
-  ///
-  /// In en, this message translates to:
-  /// **'Voice Memo'**
-  String get voiceMemo;
-
   /// No description provided for @readyToCapture.
   ///
   /// In en, this message translates to:
@@ -403,12 +355,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Done'**
   String get finishRecording;
-
-  /// No description provided for @submitForAnalysis.
-  ///
-  /// In en, this message translates to:
-  /// **'Submit for analysis'**
-  String get submitForAnalysis;
 
   /// No description provided for @transcribingAndAnalyzing.
   ///
@@ -548,12 +494,6 @@ abstract class AppLocalizations {
   /// **'Delete and leave'**
   String get recordLeaveConfirm;
 
-  /// No description provided for @debriefAboutMinutes.
-  ///
-  /// In en, this message translates to:
-  /// **'About {count} minutes is enough'**
-  String debriefAboutMinutes(int count);
-
   /// No description provided for @note.
   ///
   /// In en, this message translates to:
@@ -577,24 +517,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Delete'**
   String get delete;
-
-  /// No description provided for @deleteLocalFile.
-  ///
-  /// In en, this message translates to:
-  /// **'Delete local file?'**
-  String get deleteLocalFile;
-
-  /// No description provided for @deleteLocalFileBody.
-  ///
-  /// In en, this message translates to:
-  /// **'The audio will be removed from this device. The analysis will remain.'**
-  String get deleteLocalFileBody;
-
-  /// No description provided for @deleteFile.
-  ///
-  /// In en, this message translates to:
-  /// **'Delete file'**
-  String get deleteFile;
 
   /// No description provided for @summary.
   ///
@@ -661,24 +583,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Technical Complexity'**
   String get technicalComplexity;
-
-  /// No description provided for @localAudioSaved.
-  ///
-  /// In en, this message translates to:
-  /// **'Local audio file saved on device'**
-  String get localAudioSaved;
-
-  /// No description provided for @audioNotAvailable.
-  ///
-  /// In en, this message translates to:
-  /// **'Audio file not available'**
-  String get audioNotAvailable;
-
-  /// No description provided for @playbackError.
-  ///
-  /// In en, this message translates to:
-  /// **'Playback error'**
-  String get playbackError;
 
   /// No description provided for @copyToClipboard.
   ///
@@ -830,18 +734,6 @@ abstract class AppLocalizations {
   /// **'System'**
   String get themeModeSystem;
 
-  /// No description provided for @notifications.
-  ///
-  /// In en, this message translates to:
-  /// **'Notifications'**
-  String get notifications;
-
-  /// No description provided for @smartAlertsOnly.
-  ///
-  /// In en, this message translates to:
-  /// **'Smart alerts only'**
-  String get smartAlertsOnly;
-
   /// No description provided for @disabled.
   ///
   /// In en, this message translates to:
@@ -853,12 +745,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Language'**
   String get language;
-
-  /// No description provided for @englishUs.
-  ///
-  /// In en, this message translates to:
-  /// **'English (US)'**
-  String get englishUs;
 
   /// No description provided for @logOut.
   ///
@@ -967,24 +853,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'EARLIER'**
   String get earlier;
-
-  /// No description provided for @goodMorning.
-  ///
-  /// In en, this message translates to:
-  /// **'Good morning'**
-  String get goodMorning;
-
-  /// No description provided for @goodAfternoon.
-  ///
-  /// In en, this message translates to:
-  /// **'Good afternoon'**
-  String get goodAfternoon;
-
-  /// No description provided for @goodEvening.
-  ///
-  /// In en, this message translates to:
-  /// **'Good evening'**
-  String get goodEvening;
 
   /// No description provided for @total.
   ///
@@ -1748,294 +1616,6 @@ abstract class AppLocalizations {
   /// **'Continue recording'**
   String get continueRecording;
 
-  /// No description provided for @founderPitchGuideTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Founder pitch guide'**
-  String get founderPitchGuideTitle;
-
-  /// No description provided for @founderPitchGuideSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Speak freely — hit these points and we will turn your memo into a structured plan.'**
-  String get founderPitchGuideSubtitle;
-
-  /// No description provided for @hideGuide.
-  ///
-  /// In en, this message translates to:
-  /// **'Hide guide'**
-  String get hideGuide;
-
-  /// No description provided for @recordingGuideShowAllTopics.
-  ///
-  /// In en, this message translates to:
-  /// **'Show all topics'**
-  String get recordingGuideShowAllTopics;
-
-  /// No description provided for @recordingGuideShowLess.
-  ///
-  /// In en, this message translates to:
-  /// **'Show less'**
-  String get recordingGuideShowLess;
-
-  /// No description provided for @tryCoveringTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Try covering: {title}'**
-  String tryCoveringTitle(String title);
-
-  /// No description provided for @founderPromptProblemTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Problem'**
-  String get founderPromptProblemTitle;
-
-  /// No description provided for @founderPromptProblemHint.
-  ///
-  /// In en, this message translates to:
-  /// **'What pain are you solving, and for whom?'**
-  String get founderPromptProblemHint;
-
-  /// No description provided for @founderPromptAudienceTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Audience'**
-  String get founderPromptAudienceTitle;
-
-  /// No description provided for @founderPromptAudienceHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Who is your ideal customer or early adopter?'**
-  String get founderPromptAudienceHint;
-
-  /// No description provided for @founderPromptSolutionTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Solution'**
-  String get founderPromptSolutionTitle;
-
-  /// No description provided for @founderPromptSolutionHint.
-  ///
-  /// In en, this message translates to:
-  /// **'How does your product solve it differently?'**
-  String get founderPromptSolutionHint;
-
-  /// No description provided for @founderPromptMonetizationTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Monetization'**
-  String get founderPromptMonetizationTitle;
-
-  /// No description provided for @founderPromptMonetizationHint.
-  ///
-  /// In en, this message translates to:
-  /// **'How will you make money — pricing or model?'**
-  String get founderPromptMonetizationHint;
-
-  /// No description provided for @founderPromptTractionTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Traction & next steps'**
-  String get founderPromptTractionTitle;
-
-  /// No description provided for @founderPromptTractionHint.
-  ///
-  /// In en, this message translates to:
-  /// **'What have you tried, and what is the immediate next move?'**
-  String get founderPromptTractionHint;
-
-  /// No description provided for @recordingTemplateFounderPitch.
-  ///
-  /// In en, this message translates to:
-  /// **'Founder pitch'**
-  String get recordingTemplateFounderPitch;
-
-  /// No description provided for @recordingTemplateCustomerDiscovery.
-  ///
-  /// In en, this message translates to:
-  /// **'Customer discovery'**
-  String get recordingTemplateCustomerDiscovery;
-
-  /// No description provided for @recordingTemplateInvestorUpdate.
-  ///
-  /// In en, this message translates to:
-  /// **'Investor update'**
-  String get recordingTemplateInvestorUpdate;
-
-  /// No description provided for @recordingOnboardingTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Before you record'**
-  String get recordingOnboardingTitle;
-
-  /// No description provided for @recordingOnboardingSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Pick a template and skim the prompts so your note lands with the right structure.'**
-  String get recordingOnboardingSubtitle;
-
-  /// No description provided for @recordingOnboardingTemplateLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Recording type'**
-  String get recordingOnboardingTemplateLabel;
-
-  /// No description provided for @recordingOnboardingContinue.
-  ///
-  /// In en, this message translates to:
-  /// **'Continue to recording'**
-  String get recordingOnboardingContinue;
-
-  /// No description provided for @recordingOnboardingSkip.
-  ///
-  /// In en, this message translates to:
-  /// **'Skip'**
-  String get recordingOnboardingSkip;
-
-  /// No description provided for @customerDiscoveryGuideTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Customer discovery guide'**
-  String get customerDiscoveryGuideTitle;
-
-  /// No description provided for @customerDiscoveryGuideSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Debrief the call you just finished — about two minutes is enough. We will update what changed and who to talk to next.'**
-  String get customerDiscoveryGuideSubtitle;
-
-  /// No description provided for @customerDiscoveryPromptWorkflowTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Interview flow'**
-  String get customerDiscoveryPromptWorkflowTitle;
-
-  /// No description provided for @customerDiscoveryPromptWorkflowHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Who did you talk to and what did you ask?'**
-  String get customerDiscoveryPromptWorkflowHint;
-
-  /// No description provided for @customerDiscoveryPromptPainTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Pain & urgency'**
-  String get customerDiscoveryPromptPainTitle;
-
-  /// No description provided for @customerDiscoveryPromptPainHint.
-  ///
-  /// In en, this message translates to:
-  /// **'What problem came up, and how painful is it today?'**
-  String get customerDiscoveryPromptPainHint;
-
-  /// No description provided for @customerDiscoveryPromptSubjectTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Who you spoke with'**
-  String get customerDiscoveryPromptSubjectTitle;
-
-  /// No description provided for @customerDiscoveryPromptSubjectHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Role, segment, or company type of the interviewee.'**
-  String get customerDiscoveryPromptSubjectHint;
-
-  /// No description provided for @customerDiscoveryPromptInsightTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Key insight'**
-  String get customerDiscoveryPromptInsightTitle;
-
-  /// No description provided for @customerDiscoveryPromptInsightHint.
-  ///
-  /// In en, this message translates to:
-  /// **'What surprised you or changed your thinking?'**
-  String get customerDiscoveryPromptInsightHint;
-
-  /// No description provided for @customerDiscoveryPromptNextTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Next interviews'**
-  String get customerDiscoveryPromptNextTitle;
-
-  /// No description provided for @customerDiscoveryPromptNextHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Who else should you talk to, and what will you validate next?'**
-  String get customerDiscoveryPromptNextHint;
-
-  /// No description provided for @investorUpdateGuideTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Investor update guide'**
-  String get investorUpdateGuideTitle;
-
-  /// No description provided for @investorUpdateGuideSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Share progress honestly — we will turn your memo into a crisp update with metrics and asks.'**
-  String get investorUpdateGuideSubtitle;
-
-  /// No description provided for @investorUpdatePromptHighlightsTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Highlights'**
-  String get investorUpdatePromptHighlightsTitle;
-
-  /// No description provided for @investorUpdatePromptHighlightsHint.
-  ///
-  /// In en, this message translates to:
-  /// **'What shipped, closed, or moved the needle this period?'**
-  String get investorUpdatePromptHighlightsHint;
-
-  /// No description provided for @investorUpdatePromptMetricsTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Metrics'**
-  String get investorUpdatePromptMetricsTitle;
-
-  /// No description provided for @investorUpdatePromptMetricsHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Revenue, users, growth, burn — numbers you can share.'**
-  String get investorUpdatePromptMetricsHint;
-
-  /// No description provided for @investorUpdatePromptProductTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Product'**
-  String get investorUpdatePromptProductTitle;
-
-  /// No description provided for @investorUpdatePromptProductHint.
-  ///
-  /// In en, this message translates to:
-  /// **'What changed in the product or roadmap?'**
-  String get investorUpdatePromptProductHint;
-
-  /// No description provided for @investorUpdatePromptChallengesTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Challenges'**
-  String get investorUpdatePromptChallengesTitle;
-
-  /// No description provided for @investorUpdatePromptChallengesHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Blockers, misses, or risks investors should know.'**
-  String get investorUpdatePromptChallengesHint;
-
-  /// No description provided for @investorUpdatePromptAskTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'The ask'**
-  String get investorUpdatePromptAskTitle;
-
-  /// No description provided for @investorUpdatePromptAskHint.
-  ///
-  /// In en, this message translates to:
-  /// **'What help, intro, or decision do you need from investors?'**
-  String get investorUpdatePromptAskHint;
-
   /// No description provided for @exportPlan.
   ///
   /// In en, this message translates to:
@@ -2119,12 +1699,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'What changed'**
   String get versionChangesTitle;
-
-  /// No description provided for @versionFieldUpdated.
-  ///
-  /// In en, this message translates to:
-  /// **'Updated'**
-  String get versionFieldUpdated;
 
   /// No description provided for @versionFieldNew.
   ///

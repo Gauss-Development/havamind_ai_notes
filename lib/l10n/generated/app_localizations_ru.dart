@@ -12,9 +12,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get appTitle => 'Hava Mind';
 
   @override
-  String get signIn => 'Войти через Google';
-
-  @override
   String get signInWithGoogle => 'Войти через Google';
 
   @override
@@ -27,7 +24,8 @@ class AppLocalizationsRu extends AppLocalizations {
   String get signUp => 'Создать аккаунт';
 
   @override
-  String get signInSubtitle => 'Войдите, чтобы сохранять заметки и анализ.';
+  String get signInSubtitle =>
+      'Записывайте встречи — итоги, решения и задачи соберутся сами.';
 
   @override
   String get email => 'Email';
@@ -61,16 +59,13 @@ class AppLocalizationsRu extends AppLocalizations {
   String get hidePassword => 'Скрыть пароль';
 
   @override
-  String get alreadyHaveAccount => 'Уже есть аккаунт? Войти';
-
-  @override
-  String get dontHaveAccount => 'Нет аккаунта? Создать';
-
-  @override
   String get home => 'Главная';
 
   @override
   String get notes => 'Записи';
+
+  @override
+  String get navMeetings => 'Встречи';
 
   @override
   String get favorites => 'Избранное';
@@ -79,22 +74,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get profile => 'Профиль';
 
   @override
-  String get newNote => 'Новая запись';
-
-  @override
   String get record => 'Записать';
-
-  @override
-  String get noNotesYet => 'Пока нет заметок';
-
-  @override
-  String get noNotesHint => 'Запишите голосовую заметку, и она появится здесь.';
-
-  @override
-  String get recordFirstNote => 'Записать первую заметку';
-
-  @override
-  String get recentNotes => 'Недавние записи';
 
   @override
   String notesCount(int count) {
@@ -136,9 +116,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get noMatchesHint => 'Попробуйте более короткую фразу.';
 
   @override
-  String get voiceMemo => 'Голосовая запись';
-
-  @override
   String get readyToCapture => 'ГОТОВО К ЗАПИСИ';
 
   @override
@@ -167,9 +144,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get finishRecording => 'Готово';
-
-  @override
-  String get submitForAnalysis => 'Отправить на анализ';
 
   @override
   String get transcribingAndAnalyzing => 'Транскрибация и анализ...';
@@ -257,11 +231,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get recordLeaveConfirm => 'Удалить и выйти';
 
   @override
-  String debriefAboutMinutes(int count) {
-    return 'Хватит примерно $count минут';
-  }
-
-  @override
   String get note => 'Заметка';
 
   @override
@@ -273,16 +242,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get delete => 'Удалить';
-
-  @override
-  String get deleteLocalFile => 'Удалить локальный файл?';
-
-  @override
-  String get deleteLocalFileBody =>
-      'Аудио будет удалено с устройства. Анализ сохранится.';
-
-  @override
-  String get deleteFile => 'Удалить файл';
 
   @override
   String get summary => 'Обзор';
@@ -316,15 +275,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get technicalComplexity => 'Техническая сложность';
-
-  @override
-  String get localAudioSaved => 'Локальный аудиофайл сохранён на устройстве';
-
-  @override
-  String get audioNotAvailable => 'Аудиофайл недоступен';
-
-  @override
-  String get playbackError => 'Ошибка воспроизведения';
 
   @override
   String get copyToClipboard => 'Скопировать в буфер';
@@ -404,19 +354,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get themeModeSystem => 'Как в системе';
 
   @override
-  String get notifications => 'Уведомления';
-
-  @override
-  String get smartAlertsOnly => 'Только важные уведомления';
-
-  @override
   String get disabled => 'Отключено';
 
   @override
   String get language => 'Язык';
-
-  @override
-  String get englishUs => 'English (US)';
 
   @override
   String get logOut => 'Выйти';
@@ -475,15 +416,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get earlier => 'РАНЕЕ';
-
-  @override
-  String get goodMorning => 'Доброе утро';
-
-  @override
-  String get goodAfternoon => 'Добрый день';
-
-  @override
-  String get goodEvening => 'Добрый вечер';
 
   @override
   String get total => 'Всего';
@@ -950,169 +882,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get continueRecording => 'Продолжить запись';
 
   @override
-  String get founderPitchGuideTitle => 'Гид для питча';
-
-  @override
-  String get founderPitchGuideSubtitle =>
-      'Говорите свободно — раскройте эти темы, и мы превратим заметку в структурированный план.';
-
-  @override
-  String get hideGuide => 'Скрыть подсказки';
-
-  @override
-  String get recordingGuideShowAllTopics => 'Показать все темы';
-
-  @override
-  String get recordingGuideShowLess => 'Свернуть';
-
-  @override
-  String tryCoveringTitle(String title) {
-    return 'Попробуйте раскрыть: $title';
-  }
-
-  @override
-  String get founderPromptProblemTitle => 'Проблема';
-
-  @override
-  String get founderPromptProblemHint => 'Какую боль вы решаете и для кого?';
-
-  @override
-  String get founderPromptAudienceTitle => 'Аудитория';
-
-  @override
-  String get founderPromptAudienceHint =>
-      'Кто ваш идеальный клиент или ранний пользователь?';
-
-  @override
-  String get founderPromptSolutionTitle => 'Решение';
-
-  @override
-  String get founderPromptSolutionHint => 'Как продукт решает проблему иначе?';
-
-  @override
-  String get founderPromptMonetizationTitle => 'Монетизация';
-
-  @override
-  String get founderPromptMonetizationHint =>
-      'Как будете зарабатывать — цена или модель?';
-
-  @override
-  String get founderPromptTractionTitle => 'Движение и следующие шаги';
-
-  @override
-  String get founderPromptTractionHint =>
-      'Что уже пробовали и какой ближайший шаг?';
-
-  @override
-  String get recordingTemplateFounderPitch => 'Питч';
-
-  @override
-  String get recordingTemplateCustomerDiscovery => 'Customer discovery';
-
-  @override
-  String get recordingTemplateInvestorUpdate => 'Апдейт инвесторам';
-
-  @override
-  String get recordingOnboardingTitle => 'Перед записью';
-
-  @override
-  String get recordingOnboardingSubtitle =>
-      'Выберите шаблон и пробегитесь по подсказкам — так заметка получится структурированной.';
-
-  @override
-  String get recordingOnboardingTemplateLabel => 'Тип записи';
-
-  @override
-  String get recordingOnboardingContinue => 'Перейти к записи';
-
-  @override
-  String get recordingOnboardingSkip => 'Пропустить';
-
-  @override
-  String get customerDiscoveryGuideTitle => 'Гид customer discovery';
-
-  @override
-  String get customerDiscoveryGuideSubtitle =>
-      'Дебриф только что закончившегося разговора — хватит примерно двух минут. Обновим, что изменилось и с кем говорить дальше.';
-
-  @override
-  String get customerDiscoveryPromptWorkflowTitle => 'Ход интервью';
-
-  @override
-  String get customerDiscoveryPromptWorkflowHint =>
-      'С кем говорили и что спрашивали?';
-
-  @override
-  String get customerDiscoveryPromptPainTitle => 'Боль и срочность';
-
-  @override
-  String get customerDiscoveryPromptPainHint =>
-      'Какая проблема всплыла и насколько она острая сейчас?';
-
-  @override
-  String get customerDiscoveryPromptSubjectTitle => 'С кем говорили';
-
-  @override
-  String get customerDiscoveryPromptSubjectHint =>
-      'Роль, сегмент или тип компании собеседника.';
-
-  @override
-  String get customerDiscoveryPromptInsightTitle => 'Ключевой инсайт';
-
-  @override
-  String get customerDiscoveryPromptInsightHint =>
-      'Что удивило или изменило ваше понимание?';
-
-  @override
-  String get customerDiscoveryPromptNextTitle => 'Следующие интервью';
-
-  @override
-  String get customerDiscoveryPromptNextHint =>
-      'С кем ещё поговорить и что проверить дальше?';
-
-  @override
-  String get investorUpdateGuideTitle => 'Гид для апдейта';
-
-  @override
-  String get investorUpdateGuideSubtitle =>
-      'Честно опишите прогресс — мы оформим апдейт с метриками и запросом.';
-
-  @override
-  String get investorUpdatePromptHighlightsTitle => 'Главное';
-
-  @override
-  String get investorUpdatePromptHighlightsHint =>
-      'Что вышло, закрылось или сдвинуло метрики за период?';
-
-  @override
-  String get investorUpdatePromptMetricsTitle => 'Метрики';
-
-  @override
-  String get investorUpdatePromptMetricsHint =>
-      'Выручка, пользователи, рост, burn — цифры, которыми можно делиться.';
-
-  @override
-  String get investorUpdatePromptProductTitle => 'Продукт';
-
-  @override
-  String get investorUpdatePromptProductHint =>
-      'Что изменилось в продукте или на roadmap?';
-
-  @override
-  String get investorUpdatePromptChallengesTitle => 'Сложности';
-
-  @override
-  String get investorUpdatePromptChallengesHint =>
-      'Блокеры, промахи или риски, о которых стоит знать инвесторам.';
-
-  @override
-  String get investorUpdatePromptAskTitle => 'Запрос';
-
-  @override
-  String get investorUpdatePromptAskHint =>
-      'Какая помощь, интро или решение нужны от инвесторов?';
-
-  @override
   String get exportPlan => 'Экспорт плана…';
 
   @override
@@ -1159,9 +928,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get versionChangesTitle => 'Что изменилось';
-
-  @override
-  String get versionFieldUpdated => 'Обновлено';
 
   @override
   String get versionFieldNew => 'Новое';
