@@ -9,7 +9,7 @@ class AppLocalizationsRu extends AppLocalizations {
   AppLocalizationsRu([String locale = 'ru']) : super(locale);
 
   @override
-  String get appTitle => 'Аудио Заметки';
+  String get appTitle => 'Hava Mind';
 
   @override
   String get signIn => 'Войти через Google';
@@ -152,6 +152,9 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get save => 'Сохранить';
+
+  @override
+  String get editSheetHint => 'Введите текст';
 
   @override
   String get cancelRecording => 'Отменить запись';
@@ -358,6 +361,9 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get dark => 'Тёмная';
+
+  @override
+  String get themeModeSystem => 'Как в системе';
 
   @override
   String get notifications => 'Уведомления';

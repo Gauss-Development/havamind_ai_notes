@@ -1,17 +1,20 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
+import 'package:sample/core/theme/app_palette.dart';
 import 'package:sample/core/theme/obsidian_ui_tokens.dart';
+
+/// Font family bundled in `assets/fonts` and declared in `pubspec.yaml`.
+const kAppFontFamily = 'Manrope';
 
 /// "Obsidian Bold" Manrope expressive type scale.
 ///
-/// Pushes Manrope's weight contrast (400 → 700 → 800/900) and tightens
+/// Pushes Manrope's weight contrast (400 → 700 → 800) and tightens
 /// tracking on display/headline so hero numerals and section titles read as
 /// confidently bold. Body keeps a calm 400 for legibility.
 TextTheme _buildTextTheme({
   required Color onSurface,
   required Color onSurfaceVariant,
 }) {
-  final m = GoogleFonts.manropeTextTheme();
+  final m = ThemeData.light().textTheme.apply(fontFamily: kAppFontFamily);
 
   return m.copyWith(
     // ── Display — hero numerals, marquee text ────────────────────────────
@@ -19,7 +22,8 @@ TextTheme _buildTextTheme({
       fontSize: 56,
       height: 1.05,
       letterSpacing: -1.6,
-      fontWeight: FontWeight.w900,
+      // Manrope tops out at 800.
+      fontWeight: FontWeight.w800,
       color: onSurface,
     ),
     displayMedium: m.displayMedium?.copyWith(
@@ -127,14 +131,16 @@ TextTheme _buildTextTheme({
   );
 }
 
-const _kCardRadius = ObsidianUiTokens.radiusMd;
+const _kCardRadius = ObsidianUiTokens.radiusXl;
 const _kInputRadius = ObsidianUiTokens.radiusXl;
 const _kGhost = 0.15;
 
 ThemeData _buildTheme({
+  required AppPalette palette,
   required ObsidianUiTokens tokens,
   required Brightness brightness,
 }) {
+  final p = palette;
   final isDark = brightness == Brightness.dark;
   final textTheme = _buildTextTheme(
     onSurface: tokens.onSurface,
@@ -143,56 +149,45 @@ ThemeData _buildTheme({
 
   final colorScheme = ColorScheme(
     brightness: brightness,
-    primary: tokens.primary,
-    onPrimary: tokens.onPrimaryButton,
-    primaryContainer: tokens.primaryContainer,
-    onPrimaryContainer: isDark
-        ? const Color(0xFFE0E7FF)
-        : const Color(0xFF1E1B4B),
-    secondary: tokens.secondary,
-    onSecondary: isDark ? const Color(0xFF002B27) : Colors.white,
-    secondaryContainer: isDark
-        ? const Color(0xFF134E4A)
-        : const Color(0xFFCCFBF1),
-    onSecondaryContainer: isDark
-        ? const Color(0xFFB2F5EA)
-        : const Color(0xFF134E4A),
-    // Tertiary = cyan accent (was previously warning).
-    tertiary: tokens.tertiary,
-    onTertiary: isDark ? const Color(0xFF00363D) : Colors.white,
-    tertiaryContainer: isDark
-        ? const Color(0xFF155E75)
-        : const Color(0xFFCFFAFE),
-    onTertiaryContainer: isDark
-        ? const Color(0xFFA5F3FC)
-        : const Color(0xFF155E75),
-    error: isDark ? const Color(0xFFFCA5A5) : const Color(0xFFDC2626),
-    onError: isDark ? const Color(0xFF690005) : Colors.white,
-    errorContainer: isDark ? const Color(0xFF93000A) : const Color(0xFFFFDAD6),
-    onErrorContainer: isDark
-        ? const Color(0xFFFFDAD6)
-        : const Color(0xFF410002),
-    surface: tokens.surface,
-    onSurface: tokens.onSurface,
-    surfaceContainerHighest: tokens.surfaceContainerHigh,
-    surfaceContainerHigh: tokens.surfaceContainerHigh,
-    surfaceContainer: tokens.surfaceContainer,
-    surfaceContainerLow: tokens.surfaceContainerLow,
-    surfaceContainerLowest: tokens.surfaceContainerLowest,
-    onSurfaceVariant: tokens.onSurfaceVariant,
+    primary: p.primary,
+    onPrimary: p.onPrimary,
+    primaryContainer: p.primaryContainer,
+    onPrimaryContainer: p.onPrimaryContainer,
+    secondary: p.secondary,
+    onSecondary: p.onSecondary,
+    secondaryContainer: p.secondaryContainer,
+    onSecondaryContainer: p.onSecondaryContainer,
+    tertiary: p.tertiary,
+    onTertiary: p.onTertiary,
+    tertiaryContainer: p.tertiaryContainer,
+    onTertiaryContainer: p.onTertiaryContainer,
+    error: p.danger,
+    onError: p.onDanger,
+    errorContainer: p.dangerContainer,
+    onErrorContainer: p.onDangerContainer,
+    surface: p.surface,
+    onSurface: p.onSurface,
+    surfaceContainerHighest: p.surfaceContainerHigh,
+    surfaceContainerHigh: p.surfaceContainerHigh,
+    surfaceContainer: p.surfaceContainer,
+    surfaceContainerLow: p.surfaceContainerLow,
+    surfaceContainerLowest: p.surfaceContainerLowest,
+    surfaceBright: p.surfaceBright,
+    onSurfaceVariant: p.onSurfaceVariant,
     outline: tokens.ghostBorder(_kGhost),
     outlineVariant: tokens.ghostBorder(_kGhost),
-    shadow: tokens.primary.withValues(alpha: isDark ? 0.20 : 0.08),
-    scrim: isDark ? Colors.black54 : Colors.black45,
-    inverseSurface: isDark ? tokens.surfaceBright : const Color(0xFF1E1B4B),
-    onInverseSurface: isDark ? tokens.onSurface : tokens.surfaceBright,
-    inversePrimary: tokens.primaryContainer,
+    shadow: p.primary.withValues(alpha: isDark ? 0.20 : 0.08),
+    scrim: p.scrim,
+    inverseSurface: p.inverseSurface,
+    onInverseSurface: p.onInverseSurface,
+    inversePrimary: p.primaryContainer,
     surfaceTint: Colors.transparent,
   );
 
   return ThemeData(
     useMaterial3: true,
     brightness: brightness,
+    fontFamily: kAppFontFamily,
     colorScheme: colorScheme,
     scaffoldBackgroundColor: tokens.surface,
     textTheme: textTheme,
@@ -284,9 +279,7 @@ ThemeData _buildTheme({
       ),
       labelStyle: textTheme.bodyLarge,
       floatingLabelStyle: WidgetStateTextStyle.resolveWith((states) {
-        final base =
-            textTheme.bodySmall ??
-            TextStyle(fontSize: 12, color: tokens.onSurfaceVariant);
+        final base = textTheme.bodySmall!;
         if (states.contains(WidgetState.focused)) {
           return base.copyWith(color: tokens.primary);
         }
@@ -352,9 +345,29 @@ ThemeData _buildTheme({
 }
 
 /// Dark theme.
-ThemeData buildObsidianTheme() =>
-    _buildTheme(tokens: ObsidianUiTokens.dark, brightness: Brightness.dark);
+ThemeData buildObsidianTheme() => _buildTheme(
+  palette: AppPalette.dark,
+  tokens: ObsidianUiTokens.dark,
+  brightness: Brightness.dark,
+);
 
 /// Light theme.
-ThemeData buildObsidianLightTheme() =>
-    _buildTheme(tokens: ObsidianUiTokens.light, brightness: Brightness.light);
+ThemeData buildObsidianLightTheme() => _buildTheme(
+  palette: AppPalette.light,
+  tokens: ObsidianUiTokens.light,
+  brightness: Brightness.light,
+);
+
+/// Text roles that have no slot in Material's [TextTheme].
+extension AppTextRoles on TextTheme {
+  /// Small caps label above a title. Callers uppercase the string and pick
+  /// the color (usually `primary`).
+  TextStyle get eyebrow =>
+      labelSmall!.copyWith(fontWeight: FontWeight.w800, letterSpacing: 1.4);
+
+  /// Ticking numbers (recording timer, durations): digits keep one width so
+  /// the text does not jitter while it counts.
+  TextStyle get timer => displayMedium!.copyWith(
+    fontFeatures: const [FontFeature.tabularFigures()],
+  );
+}

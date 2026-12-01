@@ -9,7 +9,7 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get appTitle => 'Audio Notes';
+  String get appTitle => 'Hava Mind';
 
   @override
   String get signIn => 'Sign in with Google';
@@ -152,6 +152,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get save => 'Save';
+
+  @override
+  String get editSheetHint => 'Enter text';
 
   @override
   String get cancelRecording => 'Cancel recording';
@@ -355,6 +358,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get dark => 'Dark';
+
+  @override
+  String get themeModeSystem => 'System';
 
   @override
   String get notifications => 'Notifications';

@@ -101,7 +101,7 @@ abstract class AppLocalizations {
   /// No description provided for @appTitle.
   ///
   /// In en, this message translates to:
-  /// **'Audio Notes'**
+  /// **'Hava Mind'**
   String get appTitle;
 
   /// No description provided for @signIn.
@@ -373,6 +373,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Save'**
   String get save;
+
+  /// No description provided for @editSheetHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter text'**
+  String get editSheetHint;
 
   /// No description provided for @cancelRecording.
   ///
@@ -751,6 +757,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Dark'**
   String get dark;
+
+  /// No description provided for @themeModeSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'System'**
+  String get themeModeSystem;
 
   /// No description provided for @notifications.
   ///

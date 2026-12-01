@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:sample/core/theme/app_spacing.dart';
 import 'package:sample/core/theme/obsidian_ui_tokens.dart';
+import 'package:sample/core/widgets/app_segmented_pill.dart';
 import 'package:sample/core/widgets/obsidian_gradient_button.dart';
 import 'package:sample/features/auth/domain/entities/email_password_params.dart';
 import 'package:sample/features/auth/presentation/bloc/auth_bloc.dart';
@@ -197,13 +198,17 @@ class _LoginPageState extends State<LoginPage> with TickerProviderStateMixin {
                             0.65,
                             curve: Curves.easeOutCubic,
                           ),
-                          child: _AuthModeToggle(
-                            isSignUp: _isSignUp,
+                          child: AppSegmentedPill<bool>(
+                            selected: _isSignUp,
                             enabled: !loading,
-                            signInLabel: l10n.signInWithEmail,
-                            signUpLabel: l10n.signUp,
-                            tokens: t,
                             onChanged: (signUp) => _setMode(signUp: signUp),
+                            segments: [
+                              AppPillSegment(
+                                value: false,
+                                label: l10n.signInWithEmail,
+                              ),
+                              AppPillSegment(value: true, label: l10n.signUp),
+                            ],
                           ),
                         ),
                         SizedBox(
@@ -419,122 +424,6 @@ class _BrandMark extends StatelessWidget {
             color: tokens.surface,
           ),
           child: Icon(Icons.mic_rounded, size: 38, color: tokens.primary),
-        ),
-      ),
-    );
-  }
-}
-
-/// Segmented sign-in / sign-up switch with a sliding gradient pill.
-class _AuthModeToggle extends StatelessWidget {
-  const _AuthModeToggle({
-    required this.isSignUp,
-    required this.enabled,
-    required this.signInLabel,
-    required this.signUpLabel,
-    required this.tokens,
-    required this.onChanged,
-  });
-
-  final bool isSignUp;
-  final bool enabled;
-  final String signInLabel;
-  final String signUpLabel;
-  final AppTokens tokens;
-  final ValueChanged<bool> onChanged;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      height: AppTapTarget.minSize + 4,
-      padding: const EdgeInsets.all(AppSpacing.xs),
-      decoration: BoxDecoration(
-        color: tokens.surfaceContainer,
-        borderRadius: BorderRadius.circular(ObsidianUiTokens.radiusFull),
-      ),
-      child: Stack(
-        children: [
-          AnimatedAlign(
-            duration: const Duration(milliseconds: 280),
-            curve: Curves.easeOutCubic,
-            alignment: isSignUp ? Alignment.centerRight : Alignment.centerLeft,
-            child: FractionallySizedBox(
-              widthFactor: 0.5,
-              heightFactor: 1,
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  gradient: tokens.primaryGradient,
-                  borderRadius: BorderRadius.circular(
-                    ObsidianUiTokens.radiusFull,
-                  ),
-                  boxShadow: tokens.elevationMd,
-                ),
-              ),
-            ),
-          ),
-          Row(
-            children: [
-              _ToggleSegment(
-                label: signInLabel,
-                selected: !isSignUp,
-                enabled: enabled,
-                tokens: tokens,
-                onTap: () => onChanged(false),
-              ),
-              _ToggleSegment(
-                label: signUpLabel,
-                selected: isSignUp,
-                enabled: enabled,
-                tokens: tokens,
-                onTap: () => onChanged(true),
-              ),
-            ],
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _ToggleSegment extends StatelessWidget {
-  const _ToggleSegment({
-    required this.label,
-    required this.selected,
-    required this.enabled,
-    required this.tokens,
-    required this.onTap,
-  });
-
-  final String label;
-  final bool selected;
-  final bool enabled;
-  final AppTokens tokens;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Expanded(
-      child: Semantics(
-        button: true,
-        selected: selected,
-        label: label,
-        child: InkWell(
-          onTap: enabled ? onTap : null,
-          borderRadius: BorderRadius.circular(ObsidianUiTokens.radiusFull),
-          child: Center(
-            child: AnimatedDefaultTextStyle(
-              duration: const Duration(milliseconds: 220),
-              curve: Curves.easeOut,
-              style: theme.textTheme.titleSmall!.copyWith(
-                fontWeight: selected ? FontWeight.w700 : FontWeight.w600,
-                color: selected
-                    ? tokens.onPrimaryButton
-                    : tokens.onSurfaceVariant,
-              ),
-              child: Text(label, maxLines: 1, overflow: TextOverflow.ellipsis),
-            ),
-          ),
         ),
       ),
     );

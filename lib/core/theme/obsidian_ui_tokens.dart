@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:sample/core/theme/obsidian_colors.dart';
+import 'package:sample/core/theme/app_palette.dart';
 
 /// Design tokens that follow the active [ThemeData] (light/dark).
 ///
-/// "Obsidian Bold" — amplified indigo + violet/cyan gradient accents,
-/// brighter teal secondary, expressive elevation system.
+/// Colors come from [AppPalette] via [ObsidianUiTokens.fromPalette]; widgets
+/// read them through `context.appTokens`.
 @immutable
 class ObsidianUiTokens extends ThemeExtension<ObsidianUiTokens> {
   const ObsidianUiTokens({
@@ -21,6 +21,15 @@ class ObsidianUiTokens extends ThemeExtension<ObsidianUiTokens> {
     required this.secondary,
     required this.tertiary,
     required this.warning,
+    required this.onWarning,
+    required this.success,
+    required this.onSuccess,
+    required this.danger,
+    required this.onDanger,
+    required this.info,
+    required this.onInfo,
+    required this.favorite,
+    required this.onFavorite,
     required this.outlineVariant,
     required this.onPrimaryButton,
     required this.primaryGradient,
@@ -61,6 +70,25 @@ class ObsidianUiTokens extends ThemeExtension<ObsidianUiTokens> {
   /// Cyan accent — highlights, data viz, "fresh" surfaces.
   final Color tertiary;
   final Color warning;
+  final Color onWarning;
+
+  // ── Semantic ───────────────────────────────────────────────────────────
+  /// Done, saved, positive deltas.
+  final Color success;
+  final Color onSuccess;
+
+  /// Destructive actions and errors. Same as `colorScheme.error`.
+  final Color danger;
+  final Color onDanger;
+
+  /// Neutral notices and hints.
+  final Color info;
+  final Color onInfo;
+
+  /// Favorite heart and other "liked" marks.
+  final Color favorite;
+  final Color onFavorite;
+
   final Color outlineVariant;
 
   /// Text/icon on primary-colored buttons.
@@ -73,7 +101,7 @@ class ObsidianUiTokens extends ThemeExtension<ObsidianUiTokens> {
   /// 135° cyan → indigo. Accent CTAs and special chips.
   final LinearGradient accentGradient;
 
-  /// Soft radial blob for hero backdrops (founder card, empty states).
+  /// Soft radial blob for hero backdrops (login, empty states).
   final RadialGradient heroBackdropGradient;
 
   Color ghostBorder([double opacity = 0.15]) =>
@@ -114,72 +142,55 @@ class ObsidianUiTokens extends ThemeExtension<ObsidianUiTokens> {
 
   // ── Presets ─────────────────────────────────────────────────────────────
 
-  static const ObsidianUiTokens dark = ObsidianUiTokens(
-    surface: ObsidianColors.surface,
-    surfaceContainerLowest: ObsidianColors.surfaceContainerLowest,
-    surfaceContainerLow: ObsidianColors.surfaceContainerLow,
-    surfaceContainer: ObsidianColors.surfaceContainer,
-    surfaceContainerHigh: ObsidianColors.surfaceContainerHigh,
-    surfaceBright: ObsidianColors.surfaceBright,
-    onSurface: ObsidianColors.onSurface,
-    onSurfaceVariant: ObsidianColors.onSurfaceVariant,
-    primary: ObsidianColors.primary,
-    primaryContainer: ObsidianColors.primaryContainer,
-    secondary: ObsidianColors.secondary,
-    tertiary: ObsidianColors.tertiary,
-    warning: ObsidianColors.warning,
-    outlineVariant: ObsidianColors.outlineVariant,
-    onPrimaryButton: Color(0xFF0B0E1A),
+  factory ObsidianUiTokens.fromPalette(AppPalette p) => ObsidianUiTokens(
+    surface: p.surface,
+    surfaceContainerLowest: p.surfaceContainerLowest,
+    surfaceContainerLow: p.surfaceContainerLow,
+    surfaceContainer: p.surfaceContainer,
+    surfaceContainerHigh: p.surfaceContainerHigh,
+    surfaceBright: p.surfaceBright,
+    onSurface: p.onSurface,
+    onSurfaceVariant: p.onSurfaceVariant,
+    primary: p.primary,
+    primaryContainer: p.primaryContainer,
+    secondary: p.secondary,
+    tertiary: p.tertiary,
+    warning: p.warning,
+    onWarning: p.onWarning,
+    success: p.success,
+    onSuccess: p.onSuccess,
+    danger: p.danger,
+    onDanger: p.onDanger,
+    info: p.info,
+    onInfo: p.onInfo,
+    favorite: p.favorite,
+    onFavorite: p.onFavorite,
+    outlineVariant: p.outlineVariant,
+    onPrimaryButton: p.onPrimary,
     primaryGradient: LinearGradient(
       begin: Alignment.topLeft,
       end: Alignment.bottomRight,
-      colors: [ObsidianColors.primary, ObsidianColors.primaryGradientEnd],
+      colors: [p.primaryGradientStart, p.primaryGradientEnd],
     ),
     accentGradient: LinearGradient(
       begin: Alignment.topLeft,
       end: Alignment.bottomRight,
-      colors: [ObsidianColors.tertiary, ObsidianColors.primary],
+      colors: [p.tertiary, p.primary],
     ),
     heroBackdropGradient: RadialGradient(
-      center: Alignment(-0.4, -0.6),
+      center: const Alignment(-0.4, -0.6),
       radius: 1.2,
-      colors: [Color(0x66818CF8), Color(0x33C084FC), Color(0x0022D3EE)],
-      stops: [0.0, 0.55, 1.0],
+      colors: p.heroBlob,
+      stops: const [0.0, 0.55, 1.0],
     ),
   );
 
-  static const ObsidianUiTokens light = ObsidianUiTokens(
-    surface: Color(0xFFFAFAFB),
-    surfaceContainerLowest: Color(0xFFFFFFFF),
-    surfaceContainerLow: Color(0xFFF5F5F7),
-    surfaceContainer: Color(0xFFEFEFF3),
-    surfaceContainerHigh: Color(0xFFE8E8EE),
-    surfaceBright: Color(0xFFE0E0E8),
-    onSurface: Color(0xFF0F172A),
-    onSurfaceVariant: Color(0xFF64748B),
-    primary: Color(0xFF4338CA),
-    primaryContainer: Color(0xFFE0E7FF),
-    secondary: Color(0xFF0D9488),
-    tertiary: Color(0xFF0891B2),
-    warning: Color(0xFFD97706),
-    outlineVariant: Color(0xFFE2E8F0),
-    onPrimaryButton: Color(0xFFFFFFFF),
-    primaryGradient: LinearGradient(
-      begin: Alignment.topLeft,
-      end: Alignment.bottomRight,
-      colors: [Color(0xFF4F46E5), Color(0xFF7C3AED)],
-    ),
-    accentGradient: LinearGradient(
-      begin: Alignment.topLeft,
-      end: Alignment.bottomRight,
-      colors: [Color(0xFF0891B2), Color(0xFF4338CA)],
-    ),
-    heroBackdropGradient: RadialGradient(
-      center: Alignment(-0.4, -0.6),
-      radius: 1.2,
-      colors: [Color(0x33818CF8), Color(0x1FC084FC), Color(0x0022D3EE)],
-      stops: [0.0, 0.55, 1.0],
-    ),
+  static final ObsidianUiTokens dark = ObsidianUiTokens.fromPalette(
+    AppPalette.dark,
+  );
+
+  static final ObsidianUiTokens light = ObsidianUiTokens.fromPalette(
+    AppPalette.light,
   );
 
   @override
@@ -197,6 +208,15 @@ class ObsidianUiTokens extends ThemeExtension<ObsidianUiTokens> {
     Color? secondary,
     Color? tertiary,
     Color? warning,
+    Color? onWarning,
+    Color? success,
+    Color? onSuccess,
+    Color? danger,
+    Color? onDanger,
+    Color? info,
+    Color? onInfo,
+    Color? favorite,
+    Color? onFavorite,
     Color? outlineVariant,
     Color? onPrimaryButton,
     LinearGradient? primaryGradient,
@@ -218,6 +238,15 @@ class ObsidianUiTokens extends ThemeExtension<ObsidianUiTokens> {
       secondary: secondary ?? this.secondary,
       tertiary: tertiary ?? this.tertiary,
       warning: warning ?? this.warning,
+      onWarning: onWarning ?? this.onWarning,
+      success: success ?? this.success,
+      onSuccess: onSuccess ?? this.onSuccess,
+      danger: danger ?? this.danger,
+      onDanger: onDanger ?? this.onDanger,
+      info: info ?? this.info,
+      onInfo: onInfo ?? this.onInfo,
+      favorite: favorite ?? this.favorite,
+      onFavorite: onFavorite ?? this.onFavorite,
       outlineVariant: outlineVariant ?? this.outlineVariant,
       onPrimaryButton: onPrimaryButton ?? this.onPrimaryButton,
       primaryGradient: primaryGradient ?? this.primaryGradient,
@@ -267,6 +296,15 @@ class ObsidianUiTokens extends ThemeExtension<ObsidianUiTokens> {
       secondary: Color.lerp(secondary, other.secondary, t)!,
       tertiary: Color.lerp(tertiary, other.tertiary, t)!,
       warning: Color.lerp(warning, other.warning, t)!,
+      onWarning: Color.lerp(onWarning, other.onWarning, t)!,
+      success: Color.lerp(success, other.success, t)!,
+      onSuccess: Color.lerp(onSuccess, other.onSuccess, t)!,
+      danger: Color.lerp(danger, other.danger, t)!,
+      onDanger: Color.lerp(onDanger, other.onDanger, t)!,
+      info: Color.lerp(info, other.info, t)!,
+      onInfo: Color.lerp(onInfo, other.onInfo, t)!,
+      favorite: Color.lerp(favorite, other.favorite, t)!,
+      onFavorite: Color.lerp(onFavorite, other.onFavorite, t)!,
       outlineVariant: Color.lerp(outlineVariant, other.outlineVariant, t)!,
       onPrimaryButton: Color.lerp(onPrimaryButton, other.onPrimaryButton, t)!,
       primaryGradient: LinearGradient.lerp(
@@ -327,6 +365,47 @@ extension AppTokensContext on BuildContext {
 abstract final class AppTapTarget {
   /// Minimum width and height for any tappable surface.
   static const double minSize = 48;
+}
+
+/// Animation durations and curves. Pick by role, not by feel per widget.
+abstract final class AppMotion {
+  /// Hover/press feedback, icon swaps, small fades.
+  static const Duration fast = Duration(milliseconds: 150);
+
+  /// Selection indicators, expanding sections, most transitions.
+  static const Duration normal = Duration(milliseconds: 250);
+
+  /// Large surfaces: sheets, hero reveals.
+  static const Duration slow = Duration(milliseconds: 350);
+
+  /// Element moves between two on-screen states.
+  static const Curve standard = Curves.easeInOutCubic;
+
+  /// Element appears or arrives.
+  static const Curve enter = Curves.easeOutCubic;
+
+  /// Element leaves.
+  static const Curve exit = Curves.easeInCubic;
+
+  /// Playful overshoot for small selected marks (nav icon pop).
+  static const Curve emphasized = Curves.easeOutBack;
+}
+
+/// Icon sizes.
+abstract final class AppIconSize {
+  static const double sm = 16;
+  static const double md = 20;
+  static const double lg = 24;
+  static const double xl = 32;
+}
+
+/// Avatar diameters.
+abstract final class AppAvatarSize {
+  static const double sm = 32;
+  static const double md = 40;
+
+  /// Profile header.
+  static const double lg = 96;
 }
 
 /// Floating bottom-nav metrics. Re-exported under the `App*` prefix.

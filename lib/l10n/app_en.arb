@@ -1,6 +1,6 @@
 {
   "@@locale": "en",
-  "appTitle": "Audio Notes",
+  "appTitle": "Hava Mind",
   "signIn": "Sign in with Google",
   "signInWithGoogle": "Sign in with Google",
   "signInWithApple": "Sign in with Apple",
@@ -61,6 +61,7 @@
   "paused": "PAUSED",
   "cancel": "Cancel",
   "save": "Save",
+  "editSheetHint": "Enter text",
   "cancelRecording": "Cancel recording",
   "pauseRecording": "Pause",
   "resumeRecording": "Resume",
@@ -134,6 +135,7 @@
   "darkTheme": "Dark theme",
   "light": "Light",
   "dark": "Dark",
+  "themeModeSystem": "System",
   "notifications": "Notifications",
   "smartAlertsOnly": "Smart alerts only",
   "disabled": "Disabled",
