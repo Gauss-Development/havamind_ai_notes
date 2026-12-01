@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:sample/features/audio_notes/domain/entities/audio_note.dart';
@@ -65,17 +67,20 @@ class AudioNotesListBloc
     _ListRefreshed event,
     Emitter<AudioNotesListState> emit,
   ) async {
+    // Reload everything already paged in, so returning from a note deep in
+    // the list keeps the user's place instead of cutting back to page one.
+    final current = state;
+    final limit = current is _Loaded
+        ? max(_pageSize, current.notes.length)
+        : _pageSize;
     final tagFilter = _activeTagIds.isNotEmpty ? _activeTagIds : null;
     final result = await _listAudioNotes(
-      ListAudioNotesParams(limit: _pageSize, tagIds: tagFilter),
+      ListAudioNotesParams(limit: limit, tagIds: tagFilter),
     );
     result.fold(
       (f) => emit(AudioNotesListState.failure(f.message)),
       (notes) => emit(
-        AudioNotesListState.loaded(
-          notes,
-          hasReachedEnd: notes.length < _pageSize,
-        ),
+        AudioNotesListState.loaded(notes, hasReachedEnd: notes.length < limit),
       ),
     );
   }

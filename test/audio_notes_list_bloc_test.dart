@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math';
 
 import 'package:dartz/dartz.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -88,10 +89,15 @@ void main() {
     ];
     Either<Failure, List<AudioNote>> ok(List<AudioNote> notes) => Right(notes);
 
-    /// Answers every listNotes call through [answer] by offset; counts calls.
+    /// Answers every listNotes call through [answer]; records offsets/limits.
     final calls = <int>[];
-    void stub(Future<Either<Failure, List<AudioNote>>> Function(int) answer) {
+    final limits = <int>[];
+    void stub(
+      Future<Either<Failure, List<AudioNote>>> Function(int offset, int limit)
+      answer,
+    ) {
       calls.clear();
+      limits.clear();
       when(
         () => repo.listNotes(
           limit: any(named: 'limit'),
@@ -100,8 +106,10 @@ void main() {
         ),
       ).thenAnswer((inv) {
         final offset = inv.namedArguments[#offset] as int;
+        final limit = inv.namedArguments[#limit] as int;
         calls.add(offset);
-        return answer(offset);
+        limits.add(limit);
+        return answer(offset, limit);
       });
     }
 
@@ -122,7 +130,7 @@ void main() {
     }
 
     test('appends the next page and stops when it comes back short', () async {
-      stub((offset) async => ok(page(offset, offset == 0 ? 20 : 5)));
+      stub((offset, _) async => ok(page(offset, offset == 0 ? 20 : 5)));
       await startWithFullPage();
 
       bloc.add(const AudioNotesListEvent.loadMore());
@@ -141,7 +149,8 @@ void main() {
     test('two loadMore in a row send one request', () async {
       final second = Completer<Either<Failure, List<AudioNote>>>();
       stub(
-        (offset) => offset == 0 ? Future.value(ok(page(0, 20))) : second.future,
+        (offset, _) =>
+            offset == 0 ? Future.value(ok(page(0, 20))) : second.future,
       );
       await startWithFullPage();
 
@@ -157,7 +166,8 @@ void main() {
     test('a page that lands after refresh is dropped', () async {
       final second = Completer<Either<Failure, List<AudioNote>>>();
       stub(
-        (offset) => offset == 0 ? Future.value(ok(page(0, 20))) : second.future,
+        (offset, _) =>
+            offset == 0 ? Future.value(ok(page(0, 20))) : second.future,
       );
       await startWithFullPage();
 
@@ -176,7 +186,7 @@ void main() {
 
     test('rows repeated across pages are kept once', () async {
       // A note recorded meanwhile shifts the offset by one.
-      stub((offset) async => ok(offset == 0 ? page(0, 20) : page(19, 5)));
+      stub((offset, _) async => ok(offset == 0 ? page(0, 20) : page(19, 5)));
       await startWithFullPage();
 
       bloc.add(const AudioNotesListEvent.loadMore());
@@ -186,7 +196,7 @@ void main() {
 
     test('failure clears the spinner and keeps the notes', () async {
       stub(
-        (offset) async =>
+        (offset, _) async =>
             offset == 0 ? ok(page(0, 20)) : const Left(UnexpectedFailure('x')),
       );
       await startWithFullPage();
@@ -199,5 +209,29 @@ void main() {
         AudioNotesListState.loaded(page(0, 20), hasReachedEnd: false),
       );
     });
+
+    test(
+      'refresh after paging reloads every loaded note, not page one',
+      () async {
+        // 45 notes on the server.
+        stub(
+          (offset, limit) async => ok(page(offset, min(limit, 45 - offset))),
+        );
+        await startWithFullPage();
+        bloc.add(const AudioNotesListEvent.loadMore());
+        await loaded((notes) => notes.length == 40);
+
+        bloc.add(const AudioNotesListEvent.refreshed());
+        await Future<void>.delayed(Duration.zero);
+        await Future<void>.delayed(Duration.zero);
+
+        expect(limits, [20, 20, 40]);
+        expect(calls, [0, 20, 0]);
+        expect(
+          bloc.state,
+          AudioNotesListState.loaded(page(0, 40), hasReachedEnd: false),
+        );
+      },
+    );
   });
 }
