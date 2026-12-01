@@ -469,6 +469,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get addTag => 'Add tag';
 
   @override
+  String get notesFavoriteAdd => 'Add to favorites';
+
+  @override
+  String get notesFavoriteRemove => 'Remove from favorites';
+
+  @override
   String get paywallTitle => 'A living thesis, not another note';
 
   @override

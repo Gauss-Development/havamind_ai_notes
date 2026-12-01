@@ -968,6 +968,18 @@ abstract class AppLocalizations {
   /// **'Add tag'**
   String get addTag;
 
+  /// No description provided for @notesFavoriteAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to favorites'**
+  String get notesFavoriteAdd;
+
+  /// No description provided for @notesFavoriteRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from favorites'**
+  String get notesFavoriteRemove;
+
   /// No description provided for @paywallTitle.
   ///
   /// In en, this message translates to:

@@ -1,14 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:sample/core/theme/app_spacing.dart';
 import 'package:sample/core/theme/obsidian_ui_tokens.dart';
+import 'package:sample/core/widgets/app_card.dart';
 import 'package:sample/features/audio_notes/domain/entities/audio_note_status.dart';
 import 'package:sample/features/audio_notes/presentation/utils/audio_note_status_ui.dart';
 
 /// Note row used in lists (Recents, Favorites, Search results).
 ///
-/// Surface: `surfaceContainerLowest` with `radiusLg` rounding and a 1px
-/// brand-tinted ghost border. Status is communicated through both color
-/// (semantic — see [audioNoteStatusColor]) and shape (spinner / check /
-/// alert), satisfying "never rely on color alone".
+/// Surface: [AppCard] (tonal, `radiusXl`, no border). Status is communicated
+/// through both color (semantic — see [audioNoteStatusColor]) and shape
+/// (spinner / check / alert), satisfying "never rely on color alone".
 class AppNoteListTile extends StatelessWidget {
   const AppNoteListTile({
     super.key,
@@ -31,69 +32,57 @@ class AppNoteListTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = context.appTokens;
     final theme = Theme.of(context);
-    final shape = BorderRadius.circular(AppTokens.radiusLg);
 
-    return Material(
-      color: Colors.transparent,
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: shape,
-        splashFactory: InkRipple.splashFactory,
-        splashColor: t.primary.withValues(alpha: 0.10),
-        highlightColor: t.primary.withValues(alpha: 0.05),
-        child: Ink(
-          decoration: BoxDecoration(
-            color: t.surfaceContainerLowest,
-            borderRadius: shape,
-            border: Border.all(color: t.ghostBorder(0.14)),
-          ),
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(minHeight: AppTapTarget.minSize),
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(16, 14, 12, 14),
-              child: Row(
+    return AppCard(
+      onTap: onTap,
+      padding: const EdgeInsets.fromLTRB(
+        AppSpacing.base,
+        AppSpacing.md,
+        AppSpacing.md,
+        AppSpacing.md,
+      ),
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: AppTapTarget.minSize),
+        child: Row(
+          children: [
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          title,
-                          style: theme.textTheme.titleMedium?.copyWith(
-                            fontWeight: FontWeight.w700,
-                            height: 1.25,
-                          ),
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                        const SizedBox(height: 6),
-                        Text(
-                          subtitle,
-                          style: theme.textTheme.bodySmall?.copyWith(
-                            color: t.onSurfaceVariant,
-                            height: 1.35,
-                          ),
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                      ],
+                  Text(
+                    title,
+                    style: theme.textTheme.titleMedium?.copyWith(
+                      fontWeight: FontWeight.w700,
+                      height: 1.25,
                     ),
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
                   ),
-                  const SizedBox(width: 8),
-                  _StatusIndicator(status: status),
-                  if (trailing != null) ...[
-                    const SizedBox(width: 4),
-                    trailing!,
-                  ],
-                  const SizedBox(width: 4),
-                  Icon(
-                    Icons.chevron_right_rounded,
-                    color: t.onSurfaceVariant.withValues(alpha: 0.45),
+                  const SizedBox(height: AppSpacing.xs),
+                  Text(
+                    subtitle,
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: t.onSurfaceVariant,
+                      height: 1.35,
+                    ),
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
                   ),
                 ],
               ),
             ),
-          ),
+            const SizedBox(width: AppSpacing.sm),
+            _StatusIndicator(status: status),
+            if (trailing != null) ...[
+              const SizedBox(width: AppSpacing.xs),
+              trailing!,
+            ],
+            const SizedBox(width: AppSpacing.xs),
+            Icon(
+              Icons.chevron_right_rounded,
+              color: t.onSurfaceVariant.withValues(alpha: 0.45),
+            ),
+          ],
         ),
       ),
     );

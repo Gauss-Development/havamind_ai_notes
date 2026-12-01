@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:intl/intl.dart';
 import 'package:sample/core/di/injection.dart';
 import 'package:sample/core/theme/app_spacing.dart';
 import 'package:sample/core/theme/obsidian_ui_tokens.dart';
@@ -16,6 +15,7 @@ import 'package:sample/features/audio_notes/presentation/utils/audio_note_status
 import 'package:sample/features/audio_notes/presentation/pages/plan_version_history_page.dart';
 import 'package:sample/features/audio_notes/presentation/pages/refinement_recording_page.dart';
 import 'package:sample/features/audio_notes/presentation/utils/meeting_share_formatter.dart';
+import 'package:sample/features/audio_notes/presentation/utils/note_meta_format.dart';
 import 'package:sample/features/audio_notes/presentation/utils/note_share_formatter.dart';
 import 'package:sample/features/audio_notes/presentation/utils/plan_export_formatter.dart';
 import 'package:sample/features/audio_notes/presentation/widgets/plan_export_sheet.dart';
@@ -236,7 +236,7 @@ class _ProcessingView extends StatelessWidget {
             Text(
               note.status == AudioNoteStatus.uploaded
                   ? l10n.startingProcessing
-                  : audioNoteStatusLabel(note.status),
+                  : audioNoteStatusLabel(l10n, note.status),
               style: theme.textTheme.titleLarge,
             ),
             const SizedBox(height: AppSpacing.md),
@@ -384,17 +384,11 @@ class _SummaryTab extends StatefulWidget {
 }
 
 class _SummaryTabState extends State<_SummaryTab> {
-  // Hoisted out of `build` so the pattern-parsing cost is paid once per
-  // class load rather than on every BLoC emit (including bursty realtime
-  // updates during transcription/analysis).
-  static final _dateFmt = DateFormat('MMM d, yyyy • h:mm a');
-
   @override
   Widget build(BuildContext context) {
     final t = context.obsidian;
     final theme = Theme.of(context);
     final l10n = AppLocalizations.of(context)!;
-    final dateFmt = _dateFmt;
 
     return ListView(
       padding: const EdgeInsets.fromLTRB(
@@ -407,7 +401,7 @@ class _SummaryTabState extends State<_SummaryTab> {
         Row(
           children: [
             Text(
-              dateFmt.format(widget.note.createdAt.toLocal()),
+              formatNoteDate(widget.note.createdAt, l10n),
               style: theme.textTheme.bodySmall,
             ),
             if (widget.note.durationSeconds > 0) ...[
