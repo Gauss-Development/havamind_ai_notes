@@ -362,6 +362,39 @@ class AppLocalizationsEn extends AppLocalizations {
   String get logOut => 'Log Out';
 
   @override
+  String get profileSubscriptionSection => 'SUBSCRIPTION';
+
+  @override
+  String get profileLegalSection => 'LEGAL';
+
+  @override
+  String get profilePrivacyPolicy => 'Privacy Policy';
+
+  @override
+  String get profileTermsOfService => 'Terms of Service';
+
+  @override
+  String get profileInvalidLink => 'Invalid link';
+
+  @override
+  String get profileCouldNotOpenLink => 'Could not open link';
+
+  @override
+  String get profileDeleteAccount => 'Delete Account';
+
+  @override
+  String get profileDeleteAccountTitle => 'Delete account?';
+
+  @override
+  String get profileDeleteAccountBody =>
+      'This permanently deletes your account and all your notes, transcripts and analyses. This cannot be undone.';
+
+  @override
+  String profileDeleteAccountFailed(String message) {
+    return 'Could not delete account: $message';
+  }
+
+  @override
   String get noFavoritesYet => 'No favorites yet';
 
   @override
@@ -1038,9 +1071,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get thesisResultTitle => 'The speech';
 
   @override
-  String get thesisResultEyebrow => 'AFTER DEBRIEF';
-
-  @override
   String get thesisResultProcessing => 'Still processing this debrief…';
 
   @override
@@ -1062,45 +1092,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'Retry processing. The note is still here.';
 
   @override
-  String get thesisDiffTitle => 'What changed';
-
-  @override
-  String get thesisDiffEmpty => 'No field changed this time — the stakes held.';
-
-  @override
-  String get thesisDiffNew => 'New';
-
-  @override
-  String get thesisDiffWas => 'Was';
-
-  @override
-  String get thesisUnbackedTitle => 'Stakes still without evidence';
-
-  @override
-  String get thesisUnbackedHint =>
-      'Who said this, and what backs it — not “fill in the section”.';
-
-  @override
-  String thesisUnbackedVoiceQuestion(String field) {
-    return 'Who said this about $field, and what backs it? A quote or a concrete signal — not just your wording.';
-  }
-
-  @override
-  String get thesisNextConversationTitle => 'Next conversation';
-
-  @override
-  String get thesisNextWho => 'Who';
-
-  @override
-  String get thesisNextHypothesis => 'Hypothesis';
-
-  @override
-  String get thesisNextDoNotAsk => 'What not to ask';
-
-  @override
-  String get thesisNextEmpty => 'No next conversation yet.';
-
-  @override
   String get thesisSeeTranscript => 'Open the note transcript';
 
   @override
@@ -1112,4 +1103,86 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get thesisVoicePromptEyebrow => 'ANSWER THIS';
+
+  @override
+  String get flowRecordingTitle => 'Meeting recording';
+
+  @override
+  String get flowGetSummary => 'Get summary';
+
+  @override
+  String get flowEmptyTitle => 'Your meetings will live here';
+
+  @override
+  String get flowEmptySubtitle =>
+      'Record a meeting and a minute later get a short summary with key takeaways, ready to share.';
+
+  @override
+  String get flowEmptyTranscriptTitle => 'Auto-transcribed';
+
+  @override
+  String get flowEmptyTranscriptSubtitle =>
+      'Speech turns into searchable text.';
+
+  @override
+  String get flowEmptySummaryTitle => 'Meeting summary';
+
+  @override
+  String get flowEmptySummarySubtitle =>
+      'Key takeaways and what was discussed.';
+
+  @override
+  String get flowEmptyFavoritesTitle => 'Favorites';
+
+  @override
+  String get flowEmptyFavoritesSubtitle =>
+      'Pin meetings you want to find fast.';
+
+  @override
+  String get meetingNewTag => 'New tag';
+
+  @override
+  String get meetingTagNameHint => 'Tag name';
+
+  @override
+  String get meetingCreateTag => 'Create';
+
+  @override
+  String get meetingTitleHint => 'Title';
+
+  @override
+  String meetingEditField(String field) {
+    return 'Edit: $field';
+  }
+
+  @override
+  String get meetingTypeWorkMeeting => 'Work meeting';
+
+  @override
+  String get meetingTypePitch => 'Pitch';
+
+  @override
+  String get meetingTypeClientMeeting => 'Client meeting';
+
+  @override
+  String get meetingTypeOther => 'Other';
+
+  @override
+  String get meetingChangeType => 'Meeting type';
+
+  @override
+  String get meetingChangeTypeHint =>
+      'The summary will be rebuilt from the transcript.';
+
+  @override
+  String get meetingSummary => 'Summary';
+
+  @override
+  String get meetingTakeaways => 'Takeaways';
+
+  @override
+  String get meetingTopics => 'What was discussed';
+
+  @override
+  String get meetingTranscript => 'Transcript';
 }

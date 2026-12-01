@@ -363,6 +363,39 @@ class AppLocalizationsRu extends AppLocalizations {
   String get logOut => 'Выйти';
 
   @override
+  String get profileSubscriptionSection => 'ПОДПИСКА';
+
+  @override
+  String get profileLegalSection => 'ПРАВОВАЯ ИНФОРМАЦИЯ';
+
+  @override
+  String get profilePrivacyPolicy => 'Политика конфиденциальности';
+
+  @override
+  String get profileTermsOfService => 'Условия использования';
+
+  @override
+  String get profileInvalidLink => 'Некорректная ссылка';
+
+  @override
+  String get profileCouldNotOpenLink => 'Не удалось открыть ссылку';
+
+  @override
+  String get profileDeleteAccount => 'Удалить аккаунт';
+
+  @override
+  String get profileDeleteAccountTitle => 'Удалить аккаунт?';
+
+  @override
+  String get profileDeleteAccountBody =>
+      'Аккаунт и все ваши заметки, транскрипты и анализы будут удалены навсегда. Это действие нельзя отменить.';
+
+  @override
+  String profileDeleteAccountFailed(String message) {
+    return 'Не удалось удалить аккаунт: $message';
+  }
+
+  @override
   String get noFavoritesYet => 'Нет избранных';
 
   @override
@@ -1045,9 +1078,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get thesisResultTitle => 'Речь';
 
   @override
-  String get thesisResultEyebrow => 'ПОСЛЕ ДЕБРИФА';
-
-  @override
   String get thesisResultProcessing => 'Дебриф ещё обрабатывается…';
 
   @override
@@ -1068,45 +1098,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get thesisResultFailedHint => 'Повторите обработку. Заметка на месте.';
 
   @override
-  String get thesisDiffTitle => 'Что изменилось';
-
-  @override
-  String get thesisDiffEmpty => 'Поля не изменились — ставки устояли.';
-
-  @override
-  String get thesisDiffNew => 'Новое';
-
-  @override
-  String get thesisDiffWas => 'Было';
-
-  @override
-  String get thesisUnbackedTitle => 'Ставки всё ещё без улик';
-
-  @override
-  String get thesisUnbackedHint =>
-      'Кто это сказал и чем подтвердил — не «допишите секцию».';
-
-  @override
-  String thesisUnbackedVoiceQuestion(String field) {
-    return 'Кто сказал это про $field и чем подтвердил? Цитата или конкретный сигнал — не только ваши слова.';
-  }
-
-  @override
-  String get thesisNextConversationTitle => 'Следующий разговор';
-
-  @override
-  String get thesisNextWho => 'С кем';
-
-  @override
-  String get thesisNextHypothesis => 'Гипотеза';
-
-  @override
-  String get thesisNextDoNotAsk => 'Чего не спрашивать';
-
-  @override
-  String get thesisNextEmpty => 'Следующего разговора пока нет.';
-
-  @override
   String get thesisSeeTranscript => 'Открыть транскрипт заметки';
 
   @override
@@ -1117,4 +1108,84 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get thesisVoicePromptEyebrow => 'ОТВЕТЬТЕ';
+
+  @override
+  String get flowRecordingTitle => 'Запись встречи';
+
+  @override
+  String get flowGetSummary => 'Получить итоги';
+
+  @override
+  String get flowEmptyTitle => 'Здесь будут ваши встречи';
+
+  @override
+  String get flowEmptySubtitle =>
+      'Запишите встречу — через минуту получите короткий итог с главными выводами, который удобно переслать.';
+
+  @override
+  String get flowEmptyTranscriptTitle => 'Автоматическая расшифровка';
+
+  @override
+  String get flowEmptyTranscriptSubtitle =>
+      'Речь превращается в текст, по которому можно искать.';
+
+  @override
+  String get flowEmptySummaryTitle => 'Итоги встречи';
+
+  @override
+  String get flowEmptySummarySubtitle => 'Главные выводы и о чём говорили.';
+
+  @override
+  String get flowEmptyFavoritesTitle => 'Избранное';
+
+  @override
+  String get flowEmptyFavoritesSubtitle =>
+      'Закрепляйте встречи, к которым вернётесь.';
+
+  @override
+  String get meetingNewTag => 'Новый тег';
+
+  @override
+  String get meetingTagNameHint => 'Название тега';
+
+  @override
+  String get meetingCreateTag => 'Создать';
+
+  @override
+  String get meetingTitleHint => 'Название';
+
+  @override
+  String meetingEditField(String field) {
+    return 'Изменить: $field';
+  }
+
+  @override
+  String get meetingTypeWorkMeeting => 'Рабочая встреча';
+
+  @override
+  String get meetingTypePitch => 'Питч';
+
+  @override
+  String get meetingTypeClientMeeting => 'Встреча с клиентом';
+
+  @override
+  String get meetingTypeOther => 'Другое';
+
+  @override
+  String get meetingChangeType => 'Тип встречи';
+
+  @override
+  String get meetingChangeTypeHint => 'Сводка пересоберётся по расшифровке.';
+
+  @override
+  String get meetingSummary => 'Кратко';
+
+  @override
+  String get meetingTakeaways => 'Выводы';
+
+  @override
+  String get meetingTopics => 'О чём говорили';
+
+  @override
+  String get meetingTranscript => 'Расшифровка';
 }

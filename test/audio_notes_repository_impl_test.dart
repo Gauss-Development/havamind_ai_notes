@@ -9,6 +9,7 @@ import 'package:sample/features/audio_notes/data/datasources/audio_storage_data_
 import 'package:sample/features/audio_notes/data/repositories/audio_notes_repository_impl.dart';
 import 'package:sample/features/audio_notes/domain/entities/audio_note.dart';
 import 'package:sample/features/audio_notes/domain/entities/audio_note_status.dart';
+import 'package:sample/features/audio_notes/domain/entities/meeting_summary.dart';
 import 'package:sample/features/audio_notes/domain/entities/note_search_hit.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -239,6 +240,44 @@ void main() {
       verify(() => remote.fetchById('note-1')).called(1);
       verify(() => storage.removeObject(n.audioPath!)).called(1);
       verify(() => remote.deleteRow('note-1')).called(1);
+    });
+  });
+
+  group('changeMeetingType', () {
+    test('invokes processing with the type id', () async {
+      when(
+        () => remote.invokeProcessing('n1', meetingType: 'client_meeting'),
+      ).thenAnswer((_) async {});
+
+      final result = await repo.changeMeetingType(
+        noteId: 'n1',
+        type: MeetingType.clientMeeting,
+      );
+
+      expect(result, const Right<Failure, Unit>(unit));
+      verify(
+        () => remote.invokeProcessing('n1', meetingType: 'client_meeting'),
+      ).called(1);
+    });
+
+    test('server error → ServerFailure, status untouched', () async {
+      when(
+        () => remote.invokeProcessing('n1', meetingType: 'pitch'),
+      ).thenThrow(Exception('NO_TRANSCRIPT'));
+
+      final result = await repo.changeMeetingType(
+        noteId: 'n1',
+        type: MeetingType.pitch,
+      );
+
+      expect(result, const Left<Failure, Unit>(ServerFailure('NO_TRANSCRIPT')));
+      verifyNever(
+        () => remote.updateStatus(
+          any(),
+          any(),
+          lastProcessingError: any(named: 'lastProcessingError'),
+        ),
+      );
     });
   });
 }

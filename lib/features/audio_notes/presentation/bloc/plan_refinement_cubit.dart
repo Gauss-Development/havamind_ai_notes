@@ -99,7 +99,7 @@ class PlanRefinementCubit extends Cubit<PlanRefinementState> {
   final AudioNotesRepository _repository;
   final GetCurrentUsageUseCase _getCurrentUsage;
   Timer? _timer;
-  int _effectiveMaxSeconds = kMaxRecordingDurationSeconds;
+  int _effectiveMaxSeconds = kMaxRefinementRecordingSeconds;
 
   void configure({
     required String noteId,
@@ -124,8 +124,8 @@ class PlanRefinementCubit extends Cubit<PlanRefinementState> {
     }
 
     _effectiveMaxSeconds = math.min(
-      kMaxRecordingDurationSeconds,
-      usageInfo?.remainingSeconds ?? kMaxRecordingDurationSeconds,
+      kMaxRefinementRecordingSeconds,
+      usageInfo?.remainingSeconds ?? kMaxRefinementRecordingSeconds,
     );
 
     var micStatus = await Permission.microphone.status;

@@ -41,7 +41,14 @@ class AudioRecordingService {
       );
     }
     await _recorder.start(
-      const RecordConfig(encoder: AudioEncoder.aacLc),
+      // Speech-grade mono: ~14 MB/h keeps a 90-min meeting under the 25 MB
+      // transcription limit (default 128 kbps stereo hits it at ~27 min).
+      const RecordConfig(
+        encoder: AudioEncoder.aacLc,
+        bitRate: 32000,
+        sampleRate: 16000,
+        numChannels: 1,
+      ),
       path: path,
     );
   }

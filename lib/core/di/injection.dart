@@ -27,6 +27,7 @@ import 'package:sample/features/audio_notes/domain/usecases/get_note_analysis_us
 import 'package:sample/features/audio_notes/domain/usecases/get_note_transcript_usecase.dart';
 import 'package:sample/features/audio_notes/domain/usecases/list_audio_notes_usecase.dart';
 import 'package:sample/features/audio_notes/domain/usecases/process_local_audio_note_usecase.dart';
+import 'package:sample/features/audio_notes/domain/usecases/change_meeting_type_usecase.dart';
 import 'package:sample/features/audio_notes/domain/usecases/request_processing_usecase.dart';
 import 'package:sample/features/audio_notes/domain/usecases/save_audio_recording_usecase.dart';
 import 'package:sample/features/audio_notes/domain/usecases/search_notes_by_title_usecase.dart';
@@ -136,6 +137,7 @@ Future<void> configureDependencies() async {
   getIt.registerFactory(() => ProcessLocalAudioNoteUseCase(getIt()));
   getIt.registerFactory(() => DeleteAudioNoteUseCase(getIt()));
   getIt.registerFactory(() => RequestProcessingUseCase(getIt()));
+  getIt.registerFactory(() => ChangeMeetingTypeUseCase(getIt()));
   getIt.registerFactory(() => GetNoteTranscriptUseCase(getIt()));
   getIt.registerFactory(() => GetNoteAnalysisUseCase(getIt()));
   getIt.registerFactory(() => UpdateAnalysisFieldUseCase(getIt()));
@@ -170,6 +172,7 @@ Future<void> configureDependencies() async {
       updateNoteTitle: getIt(),
       requestProcessing: getIt(),
       watchNote: getIt(),
+      changeMeetingType: getIt(),
       noteId: noteId,
     ),
   );

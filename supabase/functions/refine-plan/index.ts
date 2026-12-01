@@ -7,7 +7,7 @@ const corsHeaders: Record<string, string> = {
     "authorization, x-client-info, apikey, content-type",
 };
 
-const WHISPER_MODEL = "gpt-4o-mini-transcribe";
+const WHISPER_MODEL = "whisper-1"; // no 1500 s / ~2k-token cap
 const CHAT_MODEL = "gpt-4o-mini";
 const MAX_REFINEMENT_ROUNDS = 5;
 const CONTEXT_TOKEN_BUDGET = 8000;

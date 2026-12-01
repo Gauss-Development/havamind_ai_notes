@@ -776,6 +776,66 @@ abstract class AppLocalizations {
   /// **'Log Out'**
   String get logOut;
 
+  /// No description provided for @profileSubscriptionSection.
+  ///
+  /// In en, this message translates to:
+  /// **'SUBSCRIPTION'**
+  String get profileSubscriptionSection;
+
+  /// No description provided for @profileLegalSection.
+  ///
+  /// In en, this message translates to:
+  /// **'LEGAL'**
+  String get profileLegalSection;
+
+  /// No description provided for @profilePrivacyPolicy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy Policy'**
+  String get profilePrivacyPolicy;
+
+  /// No description provided for @profileTermsOfService.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms of Service'**
+  String get profileTermsOfService;
+
+  /// No description provided for @profileInvalidLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid link'**
+  String get profileInvalidLink;
+
+  /// No description provided for @profileCouldNotOpenLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open link'**
+  String get profileCouldNotOpenLink;
+
+  /// No description provided for @profileDeleteAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Account'**
+  String get profileDeleteAccount;
+
+  /// No description provided for @profileDeleteAccountTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete account?'**
+  String get profileDeleteAccountTitle;
+
+  /// No description provided for @profileDeleteAccountBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This permanently deletes your account and all your notes, transcripts and analyses. This cannot be undone.'**
+  String get profileDeleteAccountBody;
+
+  /// No description provided for @profileDeleteAccountFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not delete account: {message}'**
+  String profileDeleteAccountFailed(String message);
+
   /// No description provided for @noFavoritesYet.
   ///
   /// In en, this message translates to:
@@ -1952,12 +2012,6 @@ abstract class AppLocalizations {
   /// **'The speech'**
   String get thesisResultTitle;
 
-  /// No description provided for @thesisResultEyebrow.
-  ///
-  /// In en, this message translates to:
-  /// **'AFTER DEBRIEF'**
-  String get thesisResultEyebrow;
-
   /// No description provided for @thesisResultProcessing.
   ///
   /// In en, this message translates to:
@@ -1994,78 +2048,6 @@ abstract class AppLocalizations {
   /// **'Retry processing. The note is still here.'**
   String get thesisResultFailedHint;
 
-  /// No description provided for @thesisDiffTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'What changed'**
-  String get thesisDiffTitle;
-
-  /// No description provided for @thesisDiffEmpty.
-  ///
-  /// In en, this message translates to:
-  /// **'No field changed this time — the stakes held.'**
-  String get thesisDiffEmpty;
-
-  /// No description provided for @thesisDiffNew.
-  ///
-  /// In en, this message translates to:
-  /// **'New'**
-  String get thesisDiffNew;
-
-  /// No description provided for @thesisDiffWas.
-  ///
-  /// In en, this message translates to:
-  /// **'Was'**
-  String get thesisDiffWas;
-
-  /// No description provided for @thesisUnbackedTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Stakes still without evidence'**
-  String get thesisUnbackedTitle;
-
-  /// No description provided for @thesisUnbackedHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Who said this, and what backs it — not “fill in the section”.'**
-  String get thesisUnbackedHint;
-
-  /// No description provided for @thesisUnbackedVoiceQuestion.
-  ///
-  /// In en, this message translates to:
-  /// **'Who said this about {field}, and what backs it? A quote or a concrete signal — not just your wording.'**
-  String thesisUnbackedVoiceQuestion(String field);
-
-  /// No description provided for @thesisNextConversationTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Next conversation'**
-  String get thesisNextConversationTitle;
-
-  /// No description provided for @thesisNextWho.
-  ///
-  /// In en, this message translates to:
-  /// **'Who'**
-  String get thesisNextWho;
-
-  /// No description provided for @thesisNextHypothesis.
-  ///
-  /// In en, this message translates to:
-  /// **'Hypothesis'**
-  String get thesisNextHypothesis;
-
-  /// No description provided for @thesisNextDoNotAsk.
-  ///
-  /// In en, this message translates to:
-  /// **'What not to ask'**
-  String get thesisNextDoNotAsk;
-
-  /// No description provided for @thesisNextEmpty.
-  ///
-  /// In en, this message translates to:
-  /// **'No next conversation yet.'**
-  String get thesisNextEmpty;
-
   /// No description provided for @thesisSeeTranscript.
   ///
   /// In en, this message translates to:
@@ -2089,6 +2071,156 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'ANSWER THIS'**
   String get thesisVoicePromptEyebrow;
+
+  /// No description provided for @flowRecordingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Meeting recording'**
+  String get flowRecordingTitle;
+
+  /// No description provided for @flowGetSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Get summary'**
+  String get flowGetSummary;
+
+  /// No description provided for @flowEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your meetings will live here'**
+  String get flowEmptyTitle;
+
+  /// No description provided for @flowEmptySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Record a meeting and a minute later get a short summary with key takeaways, ready to share.'**
+  String get flowEmptySubtitle;
+
+  /// No description provided for @flowEmptyTranscriptTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-transcribed'**
+  String get flowEmptyTranscriptTitle;
+
+  /// No description provided for @flowEmptyTranscriptSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Speech turns into searchable text.'**
+  String get flowEmptyTranscriptSubtitle;
+
+  /// No description provided for @flowEmptySummaryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Meeting summary'**
+  String get flowEmptySummaryTitle;
+
+  /// No description provided for @flowEmptySummarySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Key takeaways and what was discussed.'**
+  String get flowEmptySummarySubtitle;
+
+  /// No description provided for @flowEmptyFavoritesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Favorites'**
+  String get flowEmptyFavoritesTitle;
+
+  /// No description provided for @flowEmptyFavoritesSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pin meetings you want to find fast.'**
+  String get flowEmptyFavoritesSubtitle;
+
+  /// No description provided for @meetingNewTag.
+  ///
+  /// In en, this message translates to:
+  /// **'New tag'**
+  String get meetingNewTag;
+
+  /// No description provided for @meetingTagNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tag name'**
+  String get meetingTagNameHint;
+
+  /// No description provided for @meetingCreateTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Create'**
+  String get meetingCreateTag;
+
+  /// No description provided for @meetingTitleHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get meetingTitleHint;
+
+  /// No description provided for @meetingEditField.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit: {field}'**
+  String meetingEditField(String field);
+
+  /// No description provided for @meetingTypeWorkMeeting.
+  ///
+  /// In en, this message translates to:
+  /// **'Work meeting'**
+  String get meetingTypeWorkMeeting;
+
+  /// No description provided for @meetingTypePitch.
+  ///
+  /// In en, this message translates to:
+  /// **'Pitch'**
+  String get meetingTypePitch;
+
+  /// No description provided for @meetingTypeClientMeeting.
+  ///
+  /// In en, this message translates to:
+  /// **'Client meeting'**
+  String get meetingTypeClientMeeting;
+
+  /// No description provided for @meetingTypeOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get meetingTypeOther;
+
+  /// No description provided for @meetingChangeType.
+  ///
+  /// In en, this message translates to:
+  /// **'Meeting type'**
+  String get meetingChangeType;
+
+  /// No description provided for @meetingChangeTypeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The summary will be rebuilt from the transcript.'**
+  String get meetingChangeTypeHint;
+
+  /// No description provided for @meetingSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Summary'**
+  String get meetingSummary;
+
+  /// No description provided for @meetingTakeaways.
+  ///
+  /// In en, this message translates to:
+  /// **'Takeaways'**
+  String get meetingTakeaways;
+
+  /// No description provided for @meetingTopics.
+  ///
+  /// In en, this message translates to:
+  /// **'What was discussed'**
+  String get meetingTopics;
+
+  /// No description provided for @meetingTranscript.
+  ///
+  /// In en, this message translates to:
+  /// **'Transcript'**
+  String get meetingTranscript;
 }
 
 class _AppLocalizationsDelegate

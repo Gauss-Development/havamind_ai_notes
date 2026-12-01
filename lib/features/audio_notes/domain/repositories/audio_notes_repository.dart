@@ -1,6 +1,7 @@
 import 'package:dartz/dartz.dart';
 import 'package:sample/core/error/failure.dart';
 import 'package:sample/features/audio_notes/domain/entities/audio_note.dart';
+import 'package:sample/features/audio_notes/domain/entities/meeting_summary.dart';
 import 'package:sample/features/audio_notes/domain/entities/note_search_hit.dart';
 import 'package:sample/features/audio_notes/domain/entities/audio_note_transcript.dart';
 import 'package:sample/features/audio_notes/domain/entities/plan_version.dart';
@@ -42,6 +43,13 @@ abstract class AudioNotesRepository {
   Future<Either<Failure, Unit>> deleteNote(String id);
 
   Future<Either<Failure, Unit>> requestProcessing(String noteId);
+
+  /// Re-analyses the stored transcript as [type]; status goes
+  /// `processing_analysis` → `completed` and is picked up by [watchNote].
+  Future<Either<Failure, Unit>> changeMeetingType({
+    required String noteId,
+    required MeetingType type,
+  });
 
   Future<Either<Failure, AudioNoteTranscript?>> getTranscript(String noteId);
 

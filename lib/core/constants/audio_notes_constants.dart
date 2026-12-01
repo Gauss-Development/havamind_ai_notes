@@ -12,23 +12,22 @@ const String kRefinePlanEdgeFunction = 'refine-plan';
 /// Maximum number of refinement rounds per plan (MVP, feature flag).
 const int kMaxRefinementRounds = 5;
 
-/// Maximum recording length in seconds (MVP). Technical ceiling — do not
-/// treat this as the debrief hint; see [kDebriefSuggestedDurationSeconds].
-const int kMaxRecordingDurationSeconds = 600;
+/// Maximum recording length in seconds: a whole meeting. At the recorder's
+/// 32 kbps mono AAC, 90 min ≈ 22 MB — under the 25 MB transcription limit.
+const int kMaxRecordingDurationSeconds = 5400;
+
+/// Voice refinement of a legacy plan stays short: refine-plan transcribes and
+/// answers synchronously, so a long take would hit the gateway timeout.
+const int kMaxRefinementRecordingSeconds = 600;
 
 /// UI hint for a customer-discovery / debrief take. Not a hard stop;
 /// [kMaxRecordingDurationSeconds] remains the recorder ceiling.
 const int kDebriefSuggestedDurationSeconds = 120; // ~2 min
 
-/// Monthly usage limits per subscription tier (in seconds).
-///
-/// Free is 15 minutes so one short week-one loop survives testers:
-/// 1 cold pitch + 2 debriefs (~2 min) + a voice gap + retry.
-/// Preferred over a 4×2-minute count cap: both limit sources stay one
-/// integer, no new limiter, and gpt-4o-mini cost for a 10-founder sprint
-/// is negligible versus the extra product complexity.
+/// Monthly usage limits per subscription tier (in seconds), sized for
+/// meeting notes: free ≈ one or two meetings, basic 10 h, pro 30 h.
 /// MUST stay in sync with `TIER_MONTHLY_LIMIT_SECONDS` in
 /// `supabase/functions/process-audio-note/index.ts`.
-const int kFreeMonthlyLimitSeconds = 900; // 15 min
-const int kBasicMonthlyLimitSeconds = 1200; // 20 min
-const int kProMonthlyLimitSeconds = 3600; // 60 min
+const int kFreeMonthlyLimitSeconds = 3600; // 60 min
+const int kBasicMonthlyLimitSeconds = 36000; // 10 h
+const int kProMonthlyLimitSeconds = 108000; // 30 h

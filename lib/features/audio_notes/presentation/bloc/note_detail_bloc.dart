@@ -6,7 +6,9 @@ import 'package:sample/core/error/failure.dart';
 import 'package:sample/features/audio_notes/domain/entities/audio_note.dart';
 import 'package:sample/features/audio_notes/domain/entities/audio_note_status.dart';
 import 'package:sample/features/audio_notes/domain/entities/audio_note_transcript.dart';
+import 'package:sample/features/audio_notes/domain/entities/meeting_summary.dart';
 import 'package:sample/features/audio_notes/domain/entities/startup_analysis.dart';
+import 'package:sample/features/audio_notes/domain/usecases/change_meeting_type_usecase.dart';
 import 'package:sample/features/audio_notes/domain/usecases/delete_audio_note_usecase.dart';
 import 'package:sample/features/audio_notes/domain/usecases/get_audio_note_usecase.dart';
 import 'package:sample/features/audio_notes/domain/usecases/get_note_analysis_usecase.dart';
@@ -29,6 +31,8 @@ class NoteDetailEvent with _$NoteDetailEvent {
   }) = _AnalysisFieldUpdated;
   const factory NoteDetailEvent.titleUpdated(String title) = _TitleUpdated;
   const factory NoteDetailEvent.noteUpdated(AudioNote note) = _NoteUpdated;
+  const factory NoteDetailEvent.meetingTypeChangeRequested(MeetingType type) =
+      _MeetingTypeChangeRequested;
 }
 
 @freezed
@@ -54,6 +58,7 @@ class NoteDetailBloc extends Bloc<NoteDetailEvent, NoteDetailState> {
     required UpdateNoteTitleUseCase updateNoteTitle,
     required RequestProcessingUseCase requestProcessing,
     required WatchAudioNoteUseCase watchNote,
+    required ChangeMeetingTypeUseCase changeMeetingType,
     required String noteId,
   }) : _getAudioNote = getAudioNote,
        _deleteAudioNote = deleteAudioNote,
@@ -63,6 +68,7 @@ class NoteDetailBloc extends Bloc<NoteDetailEvent, NoteDetailState> {
        _updateNoteTitle = updateNoteTitle,
        _requestProcessing = requestProcessing,
        _watchNote = watchNote,
+       _changeMeetingType = changeMeetingType,
        _noteId = noteId,
        super(const NoteDetailState.initial()) {
     on<_LoadRequested>(_onLoad);
@@ -71,6 +77,7 @@ class NoteDetailBloc extends Bloc<NoteDetailEvent, NoteDetailState> {
     on<_AnalysisFieldUpdated>(_onAnalysisFieldUpdated);
     on<_TitleUpdated>(_onTitleUpdated);
     on<_NoteUpdated>(_onNoteUpdated);
+    on<_MeetingTypeChangeRequested>(_onMeetingTypeChangeRequested);
     add(NoteDetailEvent.loadRequested(noteId));
   }
 
@@ -82,6 +89,7 @@ class NoteDetailBloc extends Bloc<NoteDetailEvent, NoteDetailState> {
   final UpdateNoteTitleUseCase _updateNoteTitle;
   final RequestProcessingUseCase _requestProcessing;
   final WatchAudioNoteUseCase _watchNote;
+  final ChangeMeetingTypeUseCase _changeMeetingType;
   final String _noteId;
   StreamSubscription<AudioNote?>? _watchSub;
 
@@ -234,6 +242,7 @@ class NoteDetailBloc extends Bloc<NoteDetailEvent, NoteDetailState> {
               updatedAt: note.updatedAt,
               lastProcessingError: null,
               templateId: note.templateId,
+              meetingType: note.meetingType,
             ),
             transcript,
             analysis,
@@ -264,11 +273,57 @@ class NoteDetailBloc extends Bloc<NoteDetailEvent, NoteDetailState> {
             updatedAt: note.updatedAt,
             lastProcessingError: f.message,
             templateId: note.templateId,
+            meetingType: note.meetingType,
           ),
           originalTranscript,
           originalAnalysis,
         ),
       );
+    }, (_) {});
+  }
+
+  Future<void> _onMeetingTypeChangeRequested(
+    _MeetingTypeChangeRequested event,
+    Emitter<NoteDetailState> emit,
+  ) async {
+    final current = state.maybeWhen(
+      loaded: (note, transcript, analysis) => (note, transcript, analysis),
+      orElse: () => null,
+    );
+    if (current == null) return;
+    final (note, transcript, analysis) = current;
+    if (note.status != AudioNoteStatus.completed) return;
+
+    // Optimistic: show the processing view. The server's
+    // `processing_analysis` → `completed` round-trip arrives via the watch,
+    // and `_onNoteUpdated` refetches the analysis on entering `completed`.
+    emit(
+      _buildLoaded(
+        AudioNote(
+          id: note.id,
+          userId: note.userId,
+          title: note.title,
+          audioPath: note.audioPath,
+          durationSeconds: note.durationSeconds,
+          status: AudioNoteStatus.processingAnalysis,
+          createdAt: note.createdAt,
+          updatedAt: note.updatedAt,
+          lastProcessingError: null,
+          templateId: note.templateId,
+          meetingType: note.meetingType,
+        ),
+        transcript,
+        analysis,
+      ),
+    );
+
+    final result = await _changeMeetingType(
+      ChangeMeetingTypeParams(noteId: note.id, type: event.type),
+    );
+    result.fold((f) {
+      // Server keeps the old summary: snackbar via `failure`, then restore.
+      emit(NoteDetailState.failure(f.message));
+      emit(_buildLoaded(note, transcript, analysis));
     }, (_) {});
   }
 
@@ -293,6 +348,7 @@ class NoteDetailBloc extends Bloc<NoteDetailEvent, NoteDetailState> {
             updatedAt: note.updatedAt,
             lastProcessingError: note.lastProcessingError,
             templateId: note.templateId,
+            meetingType: note.meetingType,
           );
           emit(_buildLoaded(updatedNote, transcript, analysis));
         });
@@ -395,6 +451,7 @@ class NoteDetailBloc extends Bloc<NoteDetailEvent, NoteDetailState> {
       marketPotentialScore: source.marketPotentialScore,
       technicalComplexityScore: source.technicalComplexityScore,
       createdAt: source.createdAt,
+      meetingSummary: source.meetingSummary,
     );
   }
 
