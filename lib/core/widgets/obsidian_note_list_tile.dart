@@ -2,14 +2,17 @@ import 'package:flutter/material.dart';
 import 'package:sample/core/theme/app_spacing.dart';
 import 'package:sample/core/theme/obsidian_ui_tokens.dart';
 import 'package:sample/core/widgets/app_card.dart';
+import 'package:sample/core/widgets/app_status_pill.dart';
 import 'package:sample/features/audio_notes/domain/entities/audio_note_status.dart';
 import 'package:sample/features/audio_notes/presentation/utils/audio_note_status_ui.dart';
+import 'package:sample/l10n/generated/app_localizations.dart';
 
-/// Note row used in lists (Recents, Favorites, Search results).
+/// Note row used in lists (Meetings, Favorites, search results).
 ///
-/// Surface: [AppCard] (tonal, `radiusXl`, no border). Status is communicated
-/// through both color (semantic — see [audioNoteStatusColor]) and shape
-/// (spinner / check / alert), satisfying "never rely on color alone".
+/// Surface: [AppCard] (tonal, `radiusXl`, no border). Optional meeting
+/// [typeLabel] pill and one-line [summary] above the [subtitle] meta.
+/// Status shows only until the note is ready: a spinner while processing,
+/// an alert icon on failure — shape plus color, never color alone.
 class AppNoteListTile extends StatelessWidget {
   const AppNoteListTile({
     super.key,
@@ -19,6 +22,8 @@ class AppNoteListTile extends StatelessWidget {
     required this.status,
     required this.index,
     this.trailing,
+    this.typeLabel,
+    this.summary,
   });
 
   final String title;
@@ -27,11 +32,17 @@ class AppNoteListTile extends StatelessWidget {
   final AudioNoteStatus status;
   final int index;
   final Widget? trailing;
+  final String? typeLabel;
+  final String? summary;
 
   @override
   Widget build(BuildContext context) {
     final t = context.appTokens;
     final theme = Theme.of(context);
+    final muted = theme.textTheme.bodySmall?.copyWith(
+      color: t.onSurfaceVariant,
+      height: 1.35,
+    );
 
     return AppCard(
       onTap: onTap,
@@ -49,6 +60,13 @@ class AppNoteListTile extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+                  if (typeLabel != null) ...[
+                    AppStatusPill(
+                      label: typeLabel!,
+                      tone: AppStatusPillTone.brand,
+                    ),
+                    const SizedBox(height: AppSpacing.sm),
+                  ],
                   Text(
                     title,
                     style: theme.textTheme.titleMedium?.copyWith(
@@ -58,13 +76,22 @@ class AppNoteListTile extends StatelessWidget {
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                   ),
+                  if (summary != null && summary!.isNotEmpty) ...[
+                    const SizedBox(height: AppSpacing.xs),
+                    Text(
+                      summary!,
+                      style: theme.textTheme.bodyMedium?.copyWith(
+                        color: t.onSurfaceVariant,
+                        height: 1.35,
+                      ),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ],
                   const SizedBox(height: AppSpacing.xs),
                   Text(
                     subtitle,
-                    style: theme.textTheme.bodySmall?.copyWith(
-                      color: t.onSurfaceVariant,
-                      height: 1.35,
-                    ),
+                    style: muted,
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                   ),
@@ -89,6 +116,7 @@ class AppNoteListTile extends StatelessWidget {
   }
 }
 
+/// Nothing for ready notes and drafts; spinner / alert otherwise.
 class _StatusIndicator extends StatelessWidget {
   const _StatusIndicator({required this.status});
 
@@ -97,21 +125,26 @@ class _StatusIndicator extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final color = audioNoteStatusColor(context, status);
+    final label = audioNoteStatusLabel(AppLocalizations.of(context)!, status);
 
     if (status.isPendingPipeline) {
-      return SizedBox(
-        width: 16,
-        height: 16,
-        child: CircularProgressIndicator(strokeWidth: 2, color: color),
+      return Semantics(
+        label: label,
+        child: SizedBox(
+          width: 16,
+          height: 16,
+          child: CircularProgressIndicator(strokeWidth: 2, color: color),
+        ),
       );
     }
 
-    if (status == AudioNoteStatus.completed) {
-      return Icon(Icons.check_circle_outline_rounded, size: 18, color: color);
-    }
-
     if (status == AudioNoteStatus.failed) {
-      return Icon(Icons.error_outline_rounded, size: 18, color: color);
+      return Icon(
+        Icons.error_outline_rounded,
+        size: 18,
+        color: color,
+        semanticLabel: label,
+      );
     }
 
     return const SizedBox.shrink();

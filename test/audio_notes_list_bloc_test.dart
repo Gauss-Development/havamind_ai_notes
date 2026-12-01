@@ -7,6 +7,7 @@ import 'package:mocktail/mocktail.dart';
 import 'package:sample/core/error/failure.dart';
 import 'package:sample/features/audio_notes/domain/entities/audio_note.dart';
 import 'package:sample/features/audio_notes/domain/entities/audio_note_status.dart';
+import 'package:sample/features/audio_notes/domain/entities/meeting_summary.dart';
 import 'package:sample/features/audio_notes/domain/repositories/audio_notes_repository.dart';
 import 'package:sample/features/audio_notes/domain/usecases/list_audio_notes_usecase.dart';
 import 'package:sample/features/audio_notes/presentation/bloc/audio_notes_list_bloc.dart';
@@ -233,5 +234,82 @@ void main() {
         );
       },
     );
+  });
+
+  group('filterChanged', () {
+    final seen = <Map<Symbol, dynamic>>[];
+
+    setUp(() {
+      seen.clear();
+      when(
+        () => repo.listNotes(
+          limit: any(named: 'limit'),
+          offset: any(named: 'offset'),
+          tagIds: any(named: 'tagIds'),
+          meetingType: any(named: 'meetingType'),
+          favoritesOnly: any(named: 'favoritesOnly'),
+        ),
+      ).thenAnswer((inv) async {
+        seen.add(inv.namedArguments);
+        final offset = inv.namedArguments[#offset] as int;
+        // Full first page so loadMore has somewhere to go.
+        return Right([
+          for (var i = offset; i < offset + 20; i++)
+            AudioNote(
+              id: 'n$i',
+              userId: 'u1',
+              title: 't',
+              audioPath: null,
+              durationSeconds: 1,
+              status: AudioNoteStatus.completed,
+              createdAt: DateTime.utc(2025),
+              updatedAt: DateTime.utc(2025),
+            ),
+        ]);
+      });
+    });
+
+    Future<void> settle() async {
+      for (var i = 0; i < 3; i++) {
+        await Future<void>.delayed(Duration.zero);
+      }
+    }
+
+    test('sends the filter, and refresh and loadMore keep it', () async {
+      const filter = NotesFilter(
+        favoritesOnly: true,
+        meetingType: MeetingType.pitch,
+        tagIds: {'t1'},
+      );
+      bloc.add(const AudioNotesListEvent.filterChanged(filter));
+      await settle();
+      bloc.add(const AudioNotesListEvent.loadMore());
+      await settle();
+      bloc.add(const AudioNotesListEvent.refreshed());
+      await settle();
+
+      expect(seen, hasLength(3));
+      for (final args in seen) {
+        expect(args[#favoritesOnly], isTrue);
+        expect(args[#meetingType], MeetingType.pitch);
+        expect(args[#tagIds], ['t1']);
+      }
+      expect([for (final a in seen) a[#offset]], [0, 20, 0]);
+    });
+
+    test('back to All drops every filter', () async {
+      bloc.add(
+        const AudioNotesListEvent.filterChanged(
+          NotesFilter(meetingType: MeetingType.other),
+        ),
+      );
+      await settle();
+      bloc.add(const AudioNotesListEvent.filterChanged(NotesFilter()));
+      await settle();
+
+      expect(seen.last[#meetingType], isNull);
+      expect(seen.last[#favoritesOnly], isFalse);
+      expect(seen.last[#tagIds], isNull);
+    });
   });
 }

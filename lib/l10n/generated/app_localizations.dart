@@ -281,7 +281,7 @@ abstract class AppLocalizations {
   /// No description provided for @searchNotes.
   ///
   /// In en, this message translates to:
-  /// **'Search your notes...'**
+  /// **'Search meetings...'**
   String get searchNotes;
 
   /// No description provided for @searchNotesSemantics.
@@ -311,7 +311,7 @@ abstract class AppLocalizations {
   /// No description provided for @searchNNotesPlaceholder.
   ///
   /// In en, this message translates to:
-  /// **'Search {count} notes...'**
+  /// **'Search meetings ({count})...'**
   String searchNNotesPlaceholder(int count);
 
   /// No description provided for @results.
@@ -1057,6 +1057,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Remove from favorites'**
   String get notesFavoriteRemove;
+
+  /// No description provided for @notesScreenTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Meetings'**
+  String get notesScreenTitle;
+
+  /// No description provided for @notesFilterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get notesFilterAll;
+
+  /// No description provided for @notesFilterEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No meetings match these filters'**
+  String get notesFilterEmptyTitle;
+
+  /// No description provided for @notesFilterEmptyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Try another type or tag, or show everything.'**
+  String get notesFilterEmptyHint;
+
+  /// No description provided for @notesFilterReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Show all'**
+  String get notesFilterReset;
 
   /// No description provided for @paywallTitle.
   ///

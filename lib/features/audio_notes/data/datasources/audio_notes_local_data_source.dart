@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sample/features/audio_notes/domain/entities/audio_note.dart';
 import 'package:sample/features/audio_notes/domain/entities/audio_note_status.dart';
+import 'package:sample/features/audio_notes/domain/entities/meeting_summary.dart';
 import 'package:sample/features/audio_notes/domain/entities/recording_template.dart';
 
 const _kCachedNotesKey = 'cached_audio_notes';
@@ -48,6 +49,8 @@ class AudioNotesLocalDataSource {
     'updatedAt': note.updatedAt.toIso8601String(),
     'templateId': note.templateId,
     'lastProcessingError': note.lastProcessingError,
+    'meetingType': note.meetingType?.id,
+    'summaryPreview': note.summaryPreview,
   };
 
   AudioNote _noteFromJson(Map<String, dynamic> json) => AudioNote(
@@ -64,5 +67,7 @@ class AudioNotesLocalDataSource {
     updatedAt: DateTime.parse(json['updatedAt'] as String),
     templateId: RecordingTemplateIds.normalize(json['templateId'] as String?),
     lastProcessingError: json['lastProcessingError'] as String?,
+    meetingType: MeetingType.fromId(json['meetingType']),
+    summaryPreview: json['summaryPreview'] as String?,
   );
 }

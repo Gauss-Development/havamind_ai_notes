@@ -102,7 +102,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get searchNotes => 'Search your notes...';
+  String get searchNotes => 'Search meetings...';
 
   @override
   String get searchNotesSemantics => 'Search notes by title or transcript';
@@ -118,7 +118,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String searchNNotesPlaceholder(int count) {
-    return 'Search $count notes...';
+    return 'Search meetings ($count)...';
   }
 
   @override
@@ -518,6 +518,22 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notesFavoriteRemove => 'Remove from favorites';
+
+  @override
+  String get notesScreenTitle => 'Meetings';
+
+  @override
+  String get notesFilterAll => 'All';
+
+  @override
+  String get notesFilterEmptyTitle => 'No meetings match these filters';
+
+  @override
+  String get notesFilterEmptyHint =>
+      'Try another type or tag, or show everything.';
+
+  @override
+  String get notesFilterReset => 'Show all';
 
   @override
   String get paywallTitle => 'Every meeting, summed up';

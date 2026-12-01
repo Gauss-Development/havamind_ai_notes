@@ -4,6 +4,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:sample/features/audio_notes/domain/entities/audio_note.dart';
 import 'package:sample/features/audio_notes/domain/usecases/list_audio_notes_usecase.dart';
+import 'package:sample/features/audio_notes/presentation/bloc/notes_filter.dart';
+
+export 'package:sample/features/audio_notes/presentation/bloc/notes_filter.dart';
 
 part 'audio_notes_list_bloc.freezed.dart';
 
@@ -12,8 +15,8 @@ class AudioNotesListEvent with _$AudioNotesListEvent {
   const factory AudioNotesListEvent.started() = _ListStarted;
   const factory AudioNotesListEvent.refreshed() = _ListRefreshed;
   const factory AudioNotesListEvent.loadMore() = _ListLoadMore;
-  const factory AudioNotesListEvent.tagFilterChanged(List<String> tagIds) =
-      _TagFilterChanged;
+  const factory AudioNotesListEvent.filterChanged(NotesFilter filter) =
+      _FilterChanged;
 }
 
 @freezed
@@ -36,22 +39,19 @@ class AudioNotesListBloc
     on<_ListStarted>(_onStarted);
     on<_ListRefreshed>(_onRefreshed);
     on<_ListLoadMore>(_onLoadMore);
-    on<_TagFilterChanged>(_onTagFilterChanged);
+    on<_FilterChanged>(_onFilterChanged);
   }
 
   static const _pageSize = 20;
   final ListAudioNotesUseCase _listAudioNotes;
-  List<String> _activeTagIds = [];
+  NotesFilter _filter = const NotesFilter();
 
   Future<void> _onStarted(
     _ListStarted event,
     Emitter<AudioNotesListState> emit,
   ) async {
     emit(const AudioNotesListState.loading());
-    final tagFilter = _activeTagIds.isNotEmpty ? _activeTagIds : null;
-    final result = await _listAudioNotes(
-      ListAudioNotesParams(limit: _pageSize, tagIds: tagFilter),
-    );
+    final result = await _listAudioNotes(_filter.params(limit: _pageSize));
     result.fold(
       (f) => emit(AudioNotesListState.failure(f.message)),
       (notes) => emit(
@@ -73,10 +73,7 @@ class AudioNotesListBloc
     final limit = current is _Loaded
         ? max(_pageSize, current.notes.length)
         : _pageSize;
-    final tagFilter = _activeTagIds.isNotEmpty ? _activeTagIds : null;
-    final result = await _listAudioNotes(
-      ListAudioNotesParams(limit: limit, tagIds: tagFilter),
-    );
+    final result = await _listAudioNotes(_filter.params(limit: limit));
     result.fold(
       (f) => emit(AudioNotesListState.failure(f.message)),
       (notes) => emit(
@@ -96,13 +93,8 @@ class AudioNotesListBloc
 
     final loading = current.copyWith(isLoadingMore: true);
     emit(loading);
-    final tagFilter = _activeTagIds.isNotEmpty ? _activeTagIds : null;
     final result = await _listAudioNotes(
-      ListAudioNotesParams(
-        limit: _pageSize,
-        offset: current.notes.length,
-        tagIds: tagFilter,
-      ),
+      _filter.params(limit: _pageSize, offset: current.notes.length),
     );
     // A refresh or filter change landed meanwhile: this page is stale.
     if (!identical(state, loading)) return;
@@ -119,16 +111,13 @@ class AudioNotesListBloc
     });
   }
 
-  Future<void> _onTagFilterChanged(
-    _TagFilterChanged event,
+  Future<void> _onFilterChanged(
+    _FilterChanged event,
     Emitter<AudioNotesListState> emit,
   ) async {
-    _activeTagIds = event.tagIds;
+    _filter = event.filter;
     emit(const AudioNotesListState.loading());
-    final tagFilter = _activeTagIds.isNotEmpty ? _activeTagIds : null;
-    final result = await _listAudioNotes(
-      ListAudioNotesParams(limit: _pageSize, tagIds: tagFilter),
-    );
+    final result = await _listAudioNotes(_filter.params(limit: _pageSize));
     result.fold(
       (f) => emit(AudioNotesListState.failure(f.message)),
       (notes) => emit(
