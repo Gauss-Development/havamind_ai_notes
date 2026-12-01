@@ -486,6 +486,12 @@ class AppLocalizationsRu extends AppLocalizations {
   String get notesFilterReset => 'Показать все';
 
   @override
+  String get notesSummaryUnavailable => 'Сводка для этой встречи недоступна.';
+
+  @override
+  String get notesBack => 'Назад';
+
+  @override
   String get paywallTitle => 'Каждая встреча в короткой сводке';
 
   @override

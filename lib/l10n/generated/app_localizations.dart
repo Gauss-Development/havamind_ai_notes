@@ -968,6 +968,18 @@ abstract class AppLocalizations {
   /// **'Show all'**
   String get notesFilterReset;
 
+  /// No description provided for @notesSummaryUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Summary unavailable for this meeting.'**
+  String get notesSummaryUnavailable;
+
+  /// No description provided for @notesBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get notesBack;
+
   /// No description provided for @paywallTitle.
   ///
   /// In en, this message translates to:

@@ -16,6 +16,8 @@ import 'package:sample/l10n/generated/app_localizations.dart';
 
 /// Detail body of a meeting note (`startup_analyses.meeting_summary` set).
 /// `blocks` are rendered generically — no per-type code besides the label.
+/// With [summary] null (analysis missing) it is a fallback: no type chip,
+/// a "summary unavailable" card and the transcript, open.
 class MeetingNoteView extends StatelessWidget {
   const MeetingNoteView({
     super.key,
@@ -25,7 +27,7 @@ class MeetingNoteView extends StatelessWidget {
   });
 
   final AudioNote note;
-  final MeetingSummary summary;
+  final MeetingSummary? summary;
   final AudioNoteTranscript? transcript;
 
   @override
@@ -33,7 +35,7 @@ class MeetingNoteView extends StatelessWidget {
     final t = context.appTokens;
     final theme = Theme.of(context);
     final l10n = AppLocalizations.of(context)!;
-    final type = effectiveMeetingType(note, summary);
+    final summary = this.summary;
     final transcriptText = transcript?.transcriptText.trim() ?? '';
     final meta = formatNoteMeta(note, l10n);
     final bodyStyle = theme.textTheme.bodyLarge?.copyWith(
@@ -51,22 +53,10 @@ class MeetingNoteView extends StatelessWidget {
       children: [
         Row(
           children: [
-            ActionChip(
-              avatar: Icon(
-                Icons.swap_horiz_rounded,
-                size: 16,
-                color: t.primary,
-              ),
-              label: Text(meetingTypeLabel(l10n, type)),
-              labelStyle: theme.textTheme.labelMedium?.copyWith(
-                color: t.primary,
-              ),
-              backgroundColor: t.surfaceContainer,
-              side: BorderSide.none,
-              shape: const StadiumBorder(),
-              onPressed: () => _pickType(context, type),
-            ),
-            const SizedBox(width: AppSpacing.sm),
+            if (summary != null) ...[
+              _typeChip(context, effectiveMeetingType(note, summary)),
+              const SizedBox(width: AppSpacing.sm),
+            ],
             Expanded(
               child: Text(
                 meta,
@@ -78,39 +68,46 @@ class MeetingNoteView extends StatelessWidget {
           ],
         ),
         const SizedBox(height: AppSpacing.sm),
-        GestureDetector(
-          onTap: () => showRenameNoteSheet(context, note),
-          child: Text(note.title, style: theme.textTheme.headlineLarge),
-        ),
+        _EditableTitle(note: note),
         const SizedBox(height: AppSpacing.base),
         NoteTagsSection(noteId: note.id),
-        if (summary.summary.isNotEmpty)
+        if (summary == null)
           _section(l10n.meetingSummary, [
-            Text(summary.summary, style: bodyStyle),
-          ]),
-        if (summary.takeaways.isNotEmpty)
-          _section(l10n.meetingTakeaways, [
-            for (final s in summary.takeaways) AppBullet(s),
-          ]),
-        if (summary.topics.isNotEmpty)
-          _section(l10n.meetingTopics, [
-            for (var i = 0; i < summary.topics.length; i++) ...[
-              if (i > 0) const SizedBox(height: AppSpacing.md),
-              Text(
-                '${i + 1}. ${summary.topics[i].title}',
-                style: theme.textTheme.titleSmall,
-              ),
-              for (final p in summary.topics[i].items) AppBullet(p),
-            ],
-          ]),
-        for (final block in summary.blocks)
-          if (block.items.isNotEmpty)
-            _section(block.title, [for (final s in block.items) AppBullet(s)]),
+            Text(l10n.notesSummaryUnavailable, style: bodyStyle),
+          ])
+        else ...[
+          if (summary.summary.isNotEmpty)
+            _section(l10n.meetingSummary, [
+              Text(summary.summary, style: bodyStyle),
+            ]),
+          if (summary.takeaways.isNotEmpty)
+            _section(l10n.meetingTakeaways, [
+              for (final s in summary.takeaways) AppBullet(s),
+            ]),
+          if (summary.topics.isNotEmpty)
+            _section(l10n.meetingTopics, [
+              for (var i = 0; i < summary.topics.length; i++) ...[
+                if (i > 0) const SizedBox(height: AppSpacing.md),
+                Text(
+                  '${i + 1}. ${summary.topics[i].title}',
+                  style: theme.textTheme.titleSmall,
+                ),
+                for (final p in summary.topics[i].items) AppBullet(p),
+              ],
+            ]),
+          for (final block in summary.blocks)
+            if (block.items.isNotEmpty)
+              _section(block.title, [
+                for (final s in block.items) AppBullet(s),
+              ]),
+        ],
         if (transcriptText.isNotEmpty) ...[
           const SizedBox(height: AppSpacing.lg),
           AppCard(
             padding: EdgeInsets.zero,
             child: ExpansionTile(
+              // Without a summary the transcript is all there is.
+              initiallyExpanded: summary == null,
               title: Text(
                 l10n.meetingTranscript,
                 style: theme.textTheme.titleMedium,
@@ -131,6 +128,21 @@ class MeetingNoteView extends StatelessWidget {
     );
   }
 
+  Widget _typeChip(BuildContext context, MeetingType type) {
+    final t = context.appTokens;
+    return ActionChip(
+      avatar: Icon(Icons.swap_horiz_rounded, size: 16, color: t.primary),
+      label: Text(meetingTypeLabel(AppLocalizations.of(context)!, type)),
+      labelStyle: Theme.of(
+        context,
+      ).textTheme.labelMedium?.copyWith(color: t.primary),
+      backgroundColor: t.surfaceContainer,
+      side: BorderSide.none,
+      shape: const StadiumBorder(),
+      onPressed: () => _pickType(context, type),
+    );
+  }
+
   /// Spaced [AppSectionCard] for one summary section.
   static Widget _section(String eyebrow, List<Widget> children) => Padding(
     padding: const EdgeInsets.only(top: AppSpacing.lg),
@@ -143,27 +155,31 @@ class MeetingNoteView extends StatelessWidget {
       context: context,
       useSafeArea: true,
       showDragHandle: true,
-      builder: (ctx) => Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          ListTile(
-            title: Text(
-              l10n.meetingChangeType,
-              style: Theme.of(ctx).textTheme.titleLarge,
-            ),
-            subtitle: Text(l10n.meetingChangeTypeHint),
-          ),
-          for (final type in MeetingType.values)
+      // Scrolls when the sheet's height cap (9/16 of the screen) is short:
+      // small phones, large text.
+      builder: (ctx) => SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
             ListTile(
-              title: Text(meetingTypeLabel(l10n, type)),
-              trailing: type == current
-                  ? const Icon(Icons.check_rounded)
-                  : null,
-              onTap: () => Navigator.pop(ctx, type),
+              title: Text(
+                l10n.meetingChangeType,
+                style: Theme.of(ctx).textTheme.titleLarge,
+              ),
+              subtitle: Text(l10n.meetingChangeTypeHint),
             ),
-          const SizedBox(height: AppSpacing.base),
-        ],
+            for (final type in MeetingType.values)
+              ListTile(
+                title: Text(meetingTypeLabel(l10n, type)),
+                trailing: type == current
+                    ? const Icon(Icons.check_rounded)
+                    : null,
+                onTap: () => Navigator.pop(ctx, type),
+              ),
+            const SizedBox(height: AppSpacing.base),
+          ],
+        ),
       ),
     );
     if (picked != null && picked != current && context.mounted) {
@@ -171,5 +187,46 @@ class MeetingNoteView extends StatelessWidget {
         NoteDetailEvent.meetingTypeChangeRequested(picked),
       );
     }
+  }
+}
+
+/// Note title with a pencil; tapping either opens the rename sheet.
+class _EditableTitle extends StatelessWidget {
+  const _EditableTitle({required this.note});
+
+  final AudioNote note;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.appTokens;
+    final l10n = AppLocalizations.of(context)!;
+
+    return InkWell(
+      onTap: () => showRenameNoteSheet(context, note),
+      borderRadius: BorderRadius.circular(AppTokens.radiusMd),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Expanded(
+            child: Text(
+              note.title,
+              style: Theme.of(context).textTheme.headlineLarge,
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.only(
+              left: AppSpacing.sm,
+              top: AppSpacing.sm,
+            ),
+            child: Icon(
+              Icons.edit_outlined,
+              size: 18,
+              semanticLabel: l10n.renameNote,
+              color: t.onSurfaceVariant.withValues(alpha: 0.5),
+            ),
+          ),
+        ],
+      ),
+    );
   }
 }

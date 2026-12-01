@@ -483,6 +483,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get notesFilterReset => 'Show all';
 
   @override
+  String get notesSummaryUnavailable => 'Summary unavailable for this meeting.';
+
+  @override
+  String get notesBack => 'Back';
+
+  @override
   String get paywallTitle => 'Every meeting, summed up';
 
   @override
