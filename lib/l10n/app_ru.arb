@@ -165,6 +165,8 @@
   "notesFilterEmptyTitle": "Нет встреч по этим фильтрам",
   "notesFilterEmptyHint": "Выберите другой тип или тег или покажите все.",
   "notesFilterReset": "Показать все",
+  "notesSummaryUnavailable": "Сводка для этой встречи недоступна.",
+  "notesBack": "Назад",
   "paywallTitle": "Каждая встреча в короткой сводке",
   "paywallSubtitle": "Запишите встречу, и сразу после неё получите сводку, главные выводы и следующие шаги, готовые к отправке.",
   "paywallLimitReachedTitle": "Минуты на этот месяц закончились",

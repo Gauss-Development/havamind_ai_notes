@@ -9,14 +9,16 @@ enum _Kind { loading, empty, error }
 /// Whole-area placeholder for a list or screen: loading, empty or error
 /// with retry. Centered and scrollable, so tall empty states never overflow.
 class AppStateView extends StatelessWidget {
+  /// Bare spinner, or spinner + [title]/[message] for long waits.
   const AppStateView.loading({
     super.key,
+    this.title,
+    this.message,
     this.padding = const EdgeInsets.all(AppSpacing.xl),
   }) : _kind = _Kind.loading,
        icon = null,
-       title = null,
-       message = null,
        onRetry = null,
+       retryLabel = null,
        child = null;
 
   /// [child] goes under the message (e.g. hint cards).
@@ -28,31 +30,37 @@ class AppStateView extends StatelessWidget {
     this.child,
     this.padding = const EdgeInsets.all(AppSpacing.xl),
   }) : _kind = _Kind.empty,
-       onRetry = null;
+       onRetry = null,
+       retryLabel = null;
 
+  /// [retryLabel] defaults to "Retry"; [child] goes under the button
+  /// (e.g. a secondary "Back" action).
   const AppStateView.error({
     super.key,
     required String this.message,
     required VoidCallback this.onRetry,
+    this.title,
+    this.retryLabel,
+    this.child,
     this.padding = const EdgeInsets.all(AppSpacing.xl),
   }) : _kind = _Kind.error,
-       icon = Icons.error_outline_rounded,
-       title = null,
-       child = null;
+       icon = Icons.error_outline_rounded;
 
   final _Kind _kind;
   final IconData? icon;
   final String? title;
   final String? message;
   final VoidCallback? onRetry;
+  final String? retryLabel;
   final Widget? child;
   final EdgeInsetsGeometry padding;
 
   @override
   Widget build(BuildContext context) {
     final t = context.appTokens;
+    final isLoading = _kind == _Kind.loading;
 
-    if (_kind == _Kind.loading) {
+    if (isLoading && title == null && message == null) {
       return Center(child: CircularProgressIndicator(color: t.primary));
     }
 
@@ -76,14 +84,29 @@ class AppStateView extends StatelessWidget {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Container(
-                width: AppSpacing.xxxxl,
-                height: AppSpacing.xxxxl,
-                decoration: BoxDecoration(
-                  color: iconColor.withValues(alpha: 0.12),
-                  borderRadius: BorderRadius.circular(AppTokens.radiusXl),
-                ),
-                child: Icon(icon, size: AppSpacing.xxl, color: iconColor),
+              SizedBox.square(
+                dimension: AppSpacing.xxxxl,
+                child: isLoading
+                    ? Padding(
+                        padding: const EdgeInsets.all(AppSpacing.sm),
+                        child: CircularProgressIndicator(
+                          strokeWidth: 3,
+                          color: t.primary,
+                        ),
+                      )
+                    : DecoratedBox(
+                        decoration: BoxDecoration(
+                          color: iconColor.withValues(alpha: 0.12),
+                          borderRadius: BorderRadius.circular(
+                            AppTokens.radiusXl,
+                          ),
+                        ),
+                        child: Icon(
+                          icon,
+                          size: AppSpacing.xxl,
+                          color: iconColor,
+                        ),
+                      ),
               ),
               const SizedBox(height: AppSpacing.lg),
               if (title != null)
@@ -108,11 +131,13 @@ class AppStateView extends StatelessWidget {
                 AppGradientButton(
                   onPressed: onRetry,
                   icon: Icons.refresh_rounded,
-                  label: AppLocalizations.of(context)!.retry,
+                  label: retryLabel ?? AppLocalizations.of(context)!.retry,
                 ),
               ],
               if (child != null) ...[
-                const SizedBox(height: AppSpacing.xxl),
+                SizedBox(
+                  height: _kind == _Kind.error ? AppSpacing.sm : AppSpacing.xxl,
+                ),
                 child!,
               ],
             ],

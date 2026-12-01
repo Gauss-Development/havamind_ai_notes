@@ -195,6 +195,8 @@
   "notesFilterEmptyTitle": "No meetings match these filters",
   "notesFilterEmptyHint": "Try another type or tag, or show everything.",
   "notesFilterReset": "Show all",
+  "notesSummaryUnavailable": "Summary unavailable for this meeting.",
+  "notesBack": "Back",
   "paywallTitle": "Every meeting, summed up",
   "paywallSubtitle": "Record the meeting. Right after it ends you get the summary, key takeaways and next steps, ready to share.",
   "paywallLimitReachedTitle": "You've used this month's minutes",

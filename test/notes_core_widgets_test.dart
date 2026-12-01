@@ -119,6 +119,37 @@ void main() {
         expect(retries, 1);
       });
 
+      testWidgets('AppStateView: titled loading, detailed error', (
+        tester,
+      ) async {
+        await pump(
+          tester,
+          buildTheme,
+          const AppStateView.loading(title: 'Analyzing', message: 'Wait'),
+        );
+        expect(find.byType(CircularProgressIndicator), findsOneWidget);
+        expect(find.text('Analyzing'), findsOneWidget);
+        expect(find.text('Wait'), findsOneWidget);
+
+        var retries = 0;
+        await pump(
+          tester,
+          buildTheme,
+          AppStateView.error(
+            title: 'Processing failed',
+            message: 'Timeout',
+            retryLabel: 'Retry processing',
+            onRetry: () => retries++,
+            child: const Text('Back'),
+          ),
+        );
+        expect(find.text('Processing failed'), findsOneWidget);
+        expect(find.text('Retry'), findsNothing);
+        expect(find.text('Back'), findsOneWidget);
+        await tester.tap(find.text('Retry processing'));
+        expect(retries, 1);
+      });
+
       testWidgets('AppStateView: tall empty state scrolls, no overflow', (
         tester,
       ) async {

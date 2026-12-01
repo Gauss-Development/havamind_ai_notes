@@ -1,20 +1,30 @@
 // Gallery section owned by dan. Add one labelled entry per core widget.
 //
 // FavoriteButton is not shown: it needs a live FavoritesBloc.
+// MeetingNoteView demos are view-only: rename and type change confirm
+// through NoteDetailBloc, which needs the whole DI graph.
+import 'package:dartz/dartz.dart' show Either, Left, Right, Unit, unit;
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:sample/core/error/failure.dart';
 import 'package:sample/core/theme/app_spacing.dart';
 import 'package:sample/core/widgets/app_bullet.dart';
 import 'package:sample/core/widgets/app_card.dart';
 import 'package:sample/core/widgets/app_section_card.dart';
 import 'package:sample/core/widgets/app_state_view.dart';
 import 'package:sample/core/widgets/obsidian_note_list_tile.dart';
+import 'package:sample/features/audio_notes/domain/entities/audio_note.dart';
 import 'package:sample/features/audio_notes/domain/entities/audio_note_status.dart';
+import 'package:sample/features/audio_notes/domain/entities/audio_note_transcript.dart';
 import 'package:sample/features/audio_notes/domain/entities/meeting_summary.dart';
 import 'package:sample/features/audio_notes/presentation/bloc/notes_filter.dart';
 import 'package:sample/features/audio_notes/presentation/utils/meeting_share_formatter.dart';
+import 'package:sample/features/audio_notes/presentation/widgets/note_detail/meeting_note_view.dart';
 import 'package:sample/features/audio_notes/presentation/widgets/notes_filter_bar.dart';
 import 'package:sample/features/search/presentation/widgets/notes_search_field.dart';
 import 'package:sample/features/tags/domain/entities/note_tag.dart';
+import 'package:sample/features/tags/domain/repositories/tags_repository.dart';
+import 'package:sample/features/tags/presentation/bloc/tags_cubit.dart';
 import 'package:sample/features/tags/presentation/widgets/tag_chips.dart';
 import 'package:sample/l10n/generated/app_localizations.dart';
 
@@ -74,6 +84,17 @@ List<Widget> notesGallery(BuildContext context) {
     ),
     _entry(
       context,
+      'AppStateView.loading + text',
+      SizedBox(
+        height: 280,
+        child: AppStateView.loading(
+          title: l10n.statusAnalyzing,
+          message: l10n.processingWait,
+        ),
+      ),
+    ),
+    _entry(
+      context,
       'AppStateView.empty',
       SizedBox(
         height: 320,
@@ -92,6 +113,20 @@ List<Widget> notesGallery(BuildContext context) {
         child: AppStateView.error(
           message: 'Network is offline',
           onRetry: () {},
+        ),
+      ),
+    ),
+    _entry(
+      context,
+      'AppStateView.error + title, label, back',
+      SizedBox(
+        height: 400,
+        child: AppStateView.error(
+          title: l10n.processingFailed,
+          message: l10n.retryHint,
+          retryLabel: l10n.retryProcessing,
+          onRetry: () {},
+          child: TextButton(onPressed: () {}, child: Text(l10n.notesBack)),
         ),
       ),
     ),
@@ -162,6 +197,16 @@ List<Widget> notesGallery(BuildContext context) {
         onAdd: () {},
       ),
     ),
+    _entry(
+      context,
+      'MeetingNoteView: full summary',
+      _DetailDemo(height: 1100, summary: _demoSummary),
+    ),
+    _entry(
+      context,
+      'MeetingNoteView: no summary (fallback)',
+      const _DetailDemo(height: 560, summary: null),
+    ),
   ];
 }
 
@@ -196,4 +241,91 @@ class _FilterBarDemoState extends State<_FilterBarDemo> {
     tags: widget.tags,
     onChanged: (f) => setState(() => _filter = f),
   );
+}
+
+const _demoSummary = MeetingSummary(
+  meetingType: MeetingType.workMeeting,
+  summary: 'The team agreed to ship the new onboarding on Friday.',
+  takeaways: ['Ship on Friday', 'QA owns the checklist'],
+  topics: [
+    MeetingSection(title: 'Release', items: ['Freeze on Wednesday']),
+    MeetingSection(title: 'Hiring', items: ['Two designer interviews']),
+  ],
+  blocks: [
+    MeetingSection(title: 'Decisions', items: ['No new scope this sprint']),
+    MeetingSection(title: 'Action items', items: ['Anna: release notes']),
+  ],
+);
+
+/// A meeting detail body with an in-memory tags cubit, view-only.
+class _DetailDemo extends StatelessWidget {
+  const _DetailDemo({required this.height, required this.summary});
+
+  final double height;
+  final MeetingSummary? summary;
+
+  @override
+  Widget build(BuildContext context) {
+    final note = AudioNote(
+      id: 'demo',
+      userId: 'u',
+      title: 'Weekly sync with the design team',
+      audioPath: null,
+      durationSeconds: 754,
+      status: AudioNoteStatus.completed,
+      createdAt: DateTime(2026, 11, 29, 14, 5),
+      updatedAt: DateTime(2026, 11, 29, 14, 5),
+      meetingType: summary?.meetingType,
+    );
+    final transcript = AudioNoteTranscript(
+      id: 't',
+      audioNoteId: 'demo',
+      userId: 'u',
+      transcriptText:
+          'Anna: Let us lock the release for Friday. '
+          'Ben: QA can own the checklist if we freeze on Wednesday.',
+      createdAt: DateTime(2026, 11, 29),
+    );
+
+    return SizedBox(
+      height: height,
+      child: BlocProvider(
+        create: (_) => TagsCubit(repository: _GalleryTagsRepository())..load(),
+        child: AbsorbPointer(
+          child: MeetingNoteView(
+            note: note,
+            summary: summary,
+            transcript: transcript,
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _GalleryTagsRepository implements TagsRepository {
+  final _tags = [
+    NoteTag(id: '1', userId: 'u', name: 'design', createdAt: DateTime(2026)),
+  ];
+
+  @override
+  Future<Either<Failure, List<NoteTag>>> listTags() async => Right(_tags);
+
+  @override
+  Future<Either<Failure, NoteTag>> createTag(String name) async =>
+      const Left(UnexpectedFailure('gallery is read-only'));
+
+  @override
+  Future<Either<Failure, Unit>> deleteTag(String tagId) async =>
+      const Right(unit);
+
+  @override
+  Future<Either<Failure, List<String>>> getTagIdsForNote(String noteId) async =>
+      const Right(['1']);
+
+  @override
+  Future<Either<Failure, Unit>> setTagsForNote(
+    String noteId,
+    List<String> tagIds,
+  ) async => const Right(unit);
 }

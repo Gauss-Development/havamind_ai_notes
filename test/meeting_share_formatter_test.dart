@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:sample/features/audio_notes/domain/entities/audio_note.dart';
+import 'package:sample/features/audio_notes/domain/entities/audio_note_transcript.dart';
 import 'package:sample/features/audio_notes/domain/entities/audio_note_status.dart';
 import 'package:sample/features/audio_notes/domain/entities/meeting_summary.dart';
 import 'package:sample/features/audio_notes/presentation/utils/meeting_share_formatter.dart';
@@ -76,6 +77,34 @@ Decisions
     expect(
       text,
       'Weekly sync\nOther · Nov 29, 2026 10:00\n\nSummary\nQuick chat.',
+    );
+  });
+
+  test('no summary: header and transcript, type only if the note has one', () {
+    final transcript = AudioNoteTranscript(
+      id: 't1',
+      audioNoteId: 'n1',
+      userId: 'u1',
+      transcriptText: '  Anna: ship it on Friday.  ',
+      createdAt: DateTime(2026, 11, 29),
+    );
+    expect(
+      MeetingShareFormatter.format(
+        note: note(),
+        summary: null,
+        transcript: transcript,
+        l10n: l10n,
+      ),
+      'Weekly sync\nNov 29, 2026 10:00 · 12:34\n\n'
+      'Transcript\nAnna: ship it on Friday.',
+    );
+    expect(
+      MeetingShareFormatter.format(
+        note: note(type: MeetingType.pitch),
+        summary: null,
+        l10n: l10n,
+      ),
+      'Weekly sync\nPitch · Nov 29, 2026 10:00 · 12:34',
     );
   });
 }
