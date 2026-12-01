@@ -1,12 +1,34 @@
-import 'package:flutter/widgets.dart';
+import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:sample/core/theme/obsidian_ui_tokens.dart';
 import 'package:sample/core/widgets/app_banner.dart';
+import 'package:sample/core/widgets/app_progress_ring.dart';
 import 'package:sample/core/widgets/app_status_pill.dart';
 import 'package:sample/features/subscription/domain/entities/subscription_status.dart';
+import 'package:sample/features/subscription/domain/entities/usage_info.dart';
 import 'package:sample/l10n/generated/app_localizations.dart';
+
+/// Plan name as a pill: Free neutral, Basic success, Pro brand.
+AppStatusPill subscriptionTierPill(
+  SubscriptionTier tier,
+  AppLocalizations l10n,
+) => switch (tier) {
+  SubscriptionTier.free => AppStatusPill(label: l10n.paywallTierFree),
+  SubscriptionTier.basic => AppStatusPill(
+    label: l10n.paywallTierBasic,
+    tone: AppStatusPillTone.success,
+  ),
+  SubscriptionTier.pro => AppStatusPill(
+    label: l10n.paywallTierPro,
+    tone: AppStatusPillTone.brand,
+  ),
+};
 
 /// Localized labels shared by the subscription card and detail sheet.
 extension SubscriptionStatusLabels on SubscriptionStatus {
+  /// Billing issue, trial or cancellation: worth a pill next to the plan.
+  bool get hasStatusNotice => hasBillingIssue || isTrial || isCancelled;
+
   AppStatusPill statusPill(AppLocalizations l10n) {
     if (hasBillingIssue) {
       return AppStatusPill(
@@ -88,3 +110,59 @@ String formatSubscriptionDate(BuildContext context, DateTime date) =>
     DateFormat.yMMMd(
       Localizations.localeOf(context).toString(),
     ).format(date.toLocal());
+
+/// The one quota color rule, shared by the profile card and the sheet.
+extension UsageInfoQuota on UsageInfo {
+  Color quotaColor(BuildContext context) {
+    final t = context.appTokens;
+    if (usageRatio >= 1.0) return t.danger;
+    if (usageRatio >= 0.85) return t.warning;
+    if (usageRatio >= 0.55) return t.secondary;
+    return t.primary;
+  }
+}
+
+/// Quota ring: minutes left in the middle, colored by [UsageInfoQuota].
+class SubscriptionQuotaRing extends StatelessWidget {
+  const SubscriptionQuotaRing({
+    super.key,
+    required this.usage,
+    this.size = 76,
+    this.showCaption = true,
+  });
+
+  final UsageInfo usage;
+  final double size;
+
+  /// "min left" under the number; drop it on small rings.
+  final bool showCaption;
+
+  @override
+  Widget build(BuildContext context) {
+    final text = Theme.of(context).textTheme;
+    final color = usage.quotaColor(context);
+    return AppProgressRing(
+      value: usage.usageRatio,
+      color: color,
+      size: size,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(
+            '${usage.remainingMinutes}',
+            style: (showCaption ? text.titleLarge : text.titleMedium)?.copyWith(
+              fontWeight: FontWeight.w800,
+              height: 1,
+              color: color,
+            ),
+          ),
+          if (showCaption)
+            Text(
+              AppLocalizations.of(context)!.subscriptionRingMinLeft,
+              style: text.labelSmall,
+            ),
+        ],
+      ),
+    );
+  }
+}

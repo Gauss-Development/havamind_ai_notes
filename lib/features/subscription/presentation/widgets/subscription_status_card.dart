@@ -2,16 +2,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:sample/core/theme/app_spacing.dart';
 import 'package:sample/core/theme/obsidian_ui_tokens.dart';
-import 'package:sample/core/widgets/app_list_row.dart';
+import 'package:sample/core/widgets/app_card.dart';
 import 'package:sample/features/subscription/domain/entities/subscription_status.dart';
-import 'package:sample/features/subscription/domain/entities/usage_info.dart';
 import 'package:sample/features/subscription/presentation/cubit/subscription_cubit.dart';
 import 'package:sample/features/subscription/presentation/cubit/subscription_state.dart';
 import 'package:sample/features/subscription/presentation/widgets/subscription_detail_sheet.dart';
 import 'package:sample/features/subscription/presentation/widgets/subscription_labels.dart';
-import 'package:sample/features/subscription/presentation/widgets/usage_circular_indicator.dart';
 import 'package:sample/l10n/generated/app_localizations.dart';
 
+/// Profile entry point for the subscription: wires [SubscriptionSummaryCard]
+/// to [SubscriptionCubit] and runs what the detail sheet asks for.
 class SubscriptionStatusCard extends StatelessWidget {
   const SubscriptionStatusCard({
     super.key,
@@ -44,350 +44,178 @@ class SubscriptionStatusCard extends StatelessWidget {
         }
       },
       builder: (context, state) {
-        if (state is SubscriptionLoading) {
-          return const _CardShell(
-            child: Center(
-              child: Padding(
-                padding: EdgeInsets.all(AppSpacing.lg),
-                child: CircularProgressIndicator(strokeWidth: 2),
-              ),
-            ),
-          );
-        }
-
-        if (state is SubscriptionLoaded) {
-          return state.isPaidPlan
-              ? _ProActiveCard(
-                  status: state.status,
-                  usageInfo: state.usageInfo,
-                  accountDisplayName: accountDisplayName,
-                  accountEmail: accountEmail,
-                  memberSince: memberSince,
-                )
-              : _FreeCard(usageInfo: state.usageInfo);
-        }
-
-        if (state is SubscriptionError) {
-          return const _ErrorCard();
-        }
-
-        return const SizedBox.shrink();
+        final cubit = context.read<SubscriptionCubit>();
+        return SubscriptionSummaryCard(
+          state: state,
+          onTap: state is SubscriptionLoaded
+              ? () => _openDetails(context, state)
+              : null,
+          onUpgrade: () => cubit.showPaywall(context),
+          onRetry: cubit.loadStatus,
+        );
       },
     );
   }
-}
 
-// ── Card shell ────────────────────────────────────────────────────────────────
-
-/// Tonal surface, no border or shadow (No-Line Rule, shadows only on
-/// floating elements).
-class _CardShell extends StatelessWidget {
-  const _CardShell({required this.child});
-
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      decoration: BoxDecoration(
-        color: context.appTokens.surfaceContainerLow,
-        borderRadius: BorderRadius.circular(AppTokens.radiusXl),
-      ),
-      clipBehavior: Clip.antiAlias,
-      child: child,
-    );
-  }
-}
-
-// ── Pro active card ───────────────────────────────────────────────────────────
-
-class _ProActiveCard extends StatelessWidget {
-  const _ProActiveCard({
-    required this.status,
-    this.usageInfo,
-    this.accountDisplayName,
-    this.accountEmail,
-    this.memberSince,
-  });
-
-  final SubscriptionStatus status;
-  final UsageInfo? usageInfo;
-  final String? accountDisplayName;
-  final String? accountEmail;
-  final DateTime? memberSince;
-
-  @override
-  Widget build(BuildContext context) {
-    final t = context.appTokens;
-    final theme = Theme.of(context);
-    final l10n = AppLocalizations.of(context)!;
-    final tierGradient = status.tier == SubscriptionTier.basic
-        ? LinearGradient(
-            colors: [t.secondary, t.secondary.withValues(alpha: 0.75)],
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-          )
-        : LinearGradient(
-            colors: [t.primary, t.primary.withValues(alpha: 0.7)],
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-          );
-    final tierIcon = status.tier == SubscriptionTier.basic
-        ? Icons.record_voice_over_rounded
-        : Icons.workspace_premium_rounded;
-    final billing = status.billingLabel(l10n);
-    final banner = status.banner(context);
-    final expires = status.expirationDate;
-
-    return _CardShell(
-      child: Column(
-        children: [
-          // ── Main info ──
-          Padding(
-            padding: const EdgeInsets.all(AppSpacing.lg),
-            child: Row(
-              children: [
-                Container(
-                  width: 44,
-                  height: 44,
-                  decoration: BoxDecoration(
-                    gradient: tierGradient,
-                    shape: BoxShape.circle,
-                  ),
-                  child: Icon(tierIcon, color: t.onPrimaryButton, size: 24),
-                ),
-                const SizedBox(width: AppSpacing.md),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        status.marketingProductName,
-                        style: theme.textTheme.titleSmall?.copyWith(
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                      if (billing != null) ...[
-                        const SizedBox(height: 2),
-                        Text(
-                          billing,
-                          style: theme.textTheme.bodySmall?.copyWith(
-                            color: t.onSurfaceVariant,
-                          ),
-                        ),
-                      ],
-                    ],
-                  ),
-                ),
-                status.statusPill(l10n),
-              ],
-            ),
-          ),
-
-          // ── Usage indicator ──
-          if (usageInfo != null) UsageCircularIndicator(usageInfo: usageInfo!),
-
-          // ── Billing issue / cancelled / trial banner ──
-          if (banner != null)
-            Padding(
-              padding: const EdgeInsets.fromLTRB(
-                AppSpacing.lg,
-                0,
-                AppSpacing.lg,
-                AppSpacing.md,
-              ),
-              child: banner,
-            ),
-
-          // ── Renewal info ──
-          if (banner == null && !status.isLifetime && expires != null)
-            Padding(
-              padding: const EdgeInsets.fromLTRB(
-                AppSpacing.lg,
-                0,
-                AppSpacing.lg,
-                AppSpacing.md,
-              ),
-              child: Row(
-                children: [
-                  Icon(
-                    Icons.autorenew_rounded,
-                    size: 16,
-                    color: t.onSurfaceVariant,
-                  ),
-                  const SizedBox(width: AppSpacing.xs),
-                  Text(
-                    l10n.subscriptionRenewsOn(
-                      formatSubscriptionDate(context, expires),
-                    ),
-                    style: theme.textTheme.bodySmall?.copyWith(
-                      color: t.onSurfaceVariant,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-
-          // ── Actions ──
-          Padding(
-            padding: const EdgeInsets.fromLTRB(
-              AppSpacing.sm,
-              0,
-              AppSpacing.sm,
-              AppSpacing.sm,
-            ),
-            child: Column(
-              children: [
-                AppListRow(
-                  icon: Icons.info_outline_rounded,
-                  title: l10n.subscriptionDetails,
-                  onTap: () => _openDetails(context),
-                ),
-                AppListRow(
-                  icon: Icons.settings_rounded,
-                  title: status.isCancelled
-                      ? l10n.subscriptionResubscribe
-                      : l10n.subscriptionManage,
-                  onTap: () {
-                    context.read<SubscriptionCubit>().showCustomerCenter(
-                      context,
-                    );
-                  },
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Future<void> _openDetails(BuildContext context) async {
+  Future<void> _openDetails(
+    BuildContext context,
+    SubscriptionLoaded state,
+  ) async {
     final cubit = context.read<SubscriptionCubit>();
     final action = await showSubscriptionDetailSheet(
       context: context,
-      status: status,
-      usageInfo: usageInfo,
+      status: state.status,
+      usageInfo: state.usageInfo,
       accountDisplayName: accountDisplayName,
       accountEmail: accountEmail,
       memberSince: memberSince,
     );
-    if (!context.mounted) return;
-    if (action == null) return;
+    if (!context.mounted || action == null) return;
     switch (action) {
       case SubscriptionSheetAction.changePlan:
         cubit.showPaywall(context);
       case SubscriptionSheetAction.customerCenter:
         cubit.showCustomerCenter(context);
+      case SubscriptionSheetAction.restore:
+        cubit.restore();
     }
   }
 }
 
-// ── Free user card ────────────────────────────────────────────────────────────
+/// Compact subscription summary: quota ring, plan pill, minutes left and a
+/// chevron. Tapping opens the detail sheet; free users also get a direct
+/// upgrade link. Pure view, no cubit, so the gallery and tests can drive it.
+class SubscriptionSummaryCard extends StatelessWidget {
+  const SubscriptionSummaryCard({
+    super.key,
+    required this.state,
+    this.onTap,
+    this.onUpgrade,
+    this.onRetry,
+  });
 
-class _FreeCard extends StatelessWidget {
-  const _FreeCard({this.usageInfo});
+  final SubscriptionState state;
+  final VoidCallback? onTap;
+  final VoidCallback? onUpgrade;
+  final VoidCallback? onRetry;
 
-  final UsageInfo? usageInfo;
+  @override
+  Widget build(BuildContext context) {
+    final s = state;
+    return switch (s) {
+      SubscriptionLoading() => const AppCard(
+        child: Center(
+          child: Padding(
+            padding: EdgeInsets.all(AppSpacing.sm),
+            child: CircularProgressIndicator(strokeWidth: 2),
+          ),
+        ),
+      ),
+      SubscriptionError() => _ErrorBody(onRetry: onRetry),
+      SubscriptionLoaded() => _LoadedBody(
+        state: s,
+        onTap: onTap,
+        onUpgrade: onUpgrade,
+      ),
+      _ => const SizedBox.shrink(),
+    };
+  }
+}
+
+class _LoadedBody extends StatelessWidget {
+  const _LoadedBody({required this.state, this.onTap, this.onUpgrade});
+
+  final SubscriptionLoaded state;
+  final VoidCallback? onTap;
+  final VoidCallback? onUpgrade;
 
   @override
   Widget build(BuildContext context) {
     final t = context.appTokens;
     final theme = Theme.of(context);
     final l10n = AppLocalizations.of(context)!;
+    final status = state.status;
+    final usage = state.usageInfo;
+    final paid = state.isPaidPlan;
 
-    return _CardShell(
+    final line = usage != null
+        ? l10n.subscriptionMinutesLeft(usage.remainingMinutes)
+        : paid
+        ? status.billingLabel(l10n)
+        : l10n.subscriptionFreeSubtitle;
+
+    return AppCard(
+      onTap: onTap,
       child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Padding(
-            padding: const EdgeInsets.all(AppSpacing.lg),
-            child: Row(
-              children: [
-                Container(
-                  width: 44,
-                  height: 44,
-                  decoration: BoxDecoration(
-                    color: t.surfaceContainerHigh,
-                    shape: BoxShape.circle,
-                  ),
-                  child: Icon(
-                    Icons.workspace_premium_outlined,
-                    color: t.onSurfaceVariant,
-                    size: 24,
-                  ),
+          Row(
+            children: [
+              if (usage != null) ...[
+                SubscriptionQuotaRing(
+                  usage: usage,
+                  size: 56,
+                  showCaption: false,
                 ),
                 const SizedBox(width: AppSpacing.md),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        SubscriptionStatus.inactive.marketingProductName,
-                        style: theme.textTheme.titleSmall?.copyWith(
-                          fontWeight: FontWeight.w700,
+              ],
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Wrap(
+                      spacing: AppSpacing.sm,
+                      runSpacing: AppSpacing.xs,
+                      children: [
+                        subscriptionTierPill(
+                          paid ? status.tier : SubscriptionTier.free,
+                          l10n,
                         ),
-                      ),
-                      const SizedBox(height: 2),
+                        if (paid && status.hasStatusNotice)
+                          status.statusPill(l10n),
+                      ],
+                    ),
+                    if (line != null) ...[
+                      const SizedBox(height: AppSpacing.xs),
                       Text(
-                        l10n.subscriptionFreeSubtitle,
-                        style: theme.textTheme.bodySmall?.copyWith(
-                          color: t.onSurfaceVariant,
+                        line,
+                        style: theme.textTheme.bodyMedium?.copyWith(
+                          color: usage?.isExhausted ?? false
+                              ? t.danger
+                              : t.onSurfaceVariant,
+                          fontWeight: FontWeight.w600,
                         ),
                       ),
                     ],
-                  ),
+                  ],
                 ),
-              ],
-            ),
+              ),
+              Icon(Icons.chevron_right_rounded, color: t.onSurfaceVariant),
+            ],
           ),
-          if (usageInfo != null) UsageCircularIndicator(usageInfo: usageInfo!),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(
-              AppSpacing.lg,
-              0,
-              AppSpacing.lg,
-              AppSpacing.lg,
+          if (!paid && onUpgrade != null)
+            TextButton.icon(
+              onPressed: onUpgrade,
+              style: TextButton.styleFrom(
+                foregroundColor: t.primary,
+                padding: EdgeInsets.zero,
+              ),
+              icon: const Icon(
+                Icons.workspace_premium_rounded,
+                size: AppIconSize.md,
+              ),
+              label: Text(l10n.subscriptionUpgrade),
             ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                FilledButton(
-                  onPressed: () {
-                    context.read<SubscriptionCubit>().showPaywall(context);
-                  },
-                  style: FilledButton.styleFrom(
-                    padding: const EdgeInsets.symmetric(vertical: 14),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(AppTokens.radiusMd),
-                    ),
-                  ),
-                  child: Text(l10n.subscriptionUpgrade),
-                ),
-                const SizedBox(height: AppSpacing.sm),
-                TextButton(
-                  onPressed: () {
-                    context.read<SubscriptionCubit>().restore();
-                  },
-                  child: Text(
-                    l10n.paywallRestore,
-                    style: theme.textTheme.bodySmall?.copyWith(
-                      color: t.onSurfaceVariant,
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
         ],
       ),
     );
   }
 }
 
-// ── Error card ────────────────────────────────────────────────────────────────
+class _ErrorBody extends StatelessWidget {
+  const _ErrorBody({this.onRetry});
 
-class _ErrorCard extends StatelessWidget {
-  const _ErrorCard();
+  final VoidCallback? onRetry;
 
   @override
   Widget build(BuildContext context) {
@@ -395,29 +223,26 @@ class _ErrorCard extends StatelessWidget {
     final theme = Theme.of(context);
     final l10n = AppLocalizations.of(context)!;
 
-    return _CardShell(
-      child: Padding(
-        padding: const EdgeInsets.all(AppSpacing.lg),
-        child: Row(
-          children: [
-            Icon(Icons.error_outline_rounded, color: theme.colorScheme.error),
-            const SizedBox(width: AppSpacing.md),
-            Expanded(
-              child: Text(
-                l10n.subscriptionLoadError,
-                style: theme.textTheme.bodySmall?.copyWith(
-                  color: t.onSurfaceVariant,
-                ),
+    return AppCard(
+      child: Row(
+        children: [
+          Icon(Icons.error_outline_rounded, color: t.danger),
+          const SizedBox(width: AppSpacing.md),
+          Expanded(
+            child: Text(
+              l10n.subscriptionLoadError,
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: t.onSurfaceVariant,
               ),
             ),
+          ),
+          if (onRetry != null)
             TextButton(
-              onPressed: () {
-                context.read<SubscriptionCubit>().loadStatus();
-              },
+              onPressed: onRetry,
+              style: TextButton.styleFrom(foregroundColor: t.primary),
               child: Text(l10n.retry),
             ),
-          ],
-        ),
+        ],
       ),
     );
   }

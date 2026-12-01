@@ -673,18 +673,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get subscriptionBannerTrialActive => 'Идёт пробный период.';
 
   @override
-  String subscriptionRenewsOn(String date) {
-    return 'Продление $date';
-  }
-
-  @override
-  String get subscriptionDetails => 'Детали подписки';
-
-  @override
   String get subscriptionManage => 'Управление подпиской';
-
-  @override
-  String get subscriptionResubscribe => 'Возобновить или получить помощь';
 
   @override
   String get subscriptionFreeSubtitle =>
@@ -721,9 +710,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get subscriptionRingMinLeft => 'мин осталось';
 
   @override
-  String get subscriptionUsageLabel => 'Использовано';
-
-  @override
   String subscriptionQuotaPeriod(String range) {
     return 'Учитывается расшифрованное аудио за текущий период ($range).';
   }
@@ -733,24 +719,7 @@ class AppLocalizationsRu extends AppLocalizations {
       'Квота на этот период исчерпана. Перейдите на тариф выше, чтобы записывать больше.';
 
   @override
-  String subscriptionUsageRemaining(String tier, int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$tier · осталось $count минуты в этом периоде',
-      many: '$tier · осталось $count минут в этом периоде',
-      few: '$tier · осталось $count минуты в этом периоде',
-      one: '$tier · осталась $count минута в этом периоде',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String get subscriptionChangePlan => 'Сменить тариф';
-
-  @override
-  String get subscriptionChangePlanSubtitle =>
-      'Сравнить тарифы и периоды оплаты';
 
   @override
   String get subscriptionManageSubtitle =>
