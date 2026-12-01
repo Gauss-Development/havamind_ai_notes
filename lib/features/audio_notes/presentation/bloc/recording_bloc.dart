@@ -63,7 +63,9 @@ class RecordingBloc extends Bloc<RecordingEvent, RecordingState> {
     required ProcessLocalAudioNoteUseCase processLocalAudioNote,
     required GetCurrentUsageUseCase getCurrentUsage,
     String? initialTemplateId,
+    Stopwatch? stopwatch,
   }) : _recording = recordingService,
+       _stopwatch = stopwatch ?? Stopwatch(),
        _processLocalAudioNote = processLocalAudioNote,
        _getCurrentUsage = getCurrentUsage,
        _templateId = RecordingTemplateIds.normalize(
@@ -91,6 +93,10 @@ class RecordingBloc extends Bloc<RecordingEvent, RecordingState> {
   final ProcessLocalAudioNoteUseCase _processLocalAudioNote;
   final GetCurrentUsageUseCase _getCurrentUsage;
   Timer? _timer;
+
+  /// Real recorded time (excludes pauses). Ticks only repaint: in background
+  /// they can be throttled, and a tick count would under-run the cap.
+  final Stopwatch _stopwatch;
   int _effectiveMaxSeconds = kMaxRecordingDurationSeconds;
   String _templateId;
 
@@ -178,6 +184,9 @@ class RecordingBloc extends Bloc<RecordingEvent, RecordingState> {
       return;
     }
 
+    _stopwatch
+      ..reset()
+      ..start();
     emit(RecordingState.recording(elapsedSeconds: 0, filePath: path));
     _startTimer();
   }
@@ -195,7 +204,7 @@ class RecordingBloc extends Bloc<RecordingEvent, RecordingState> {
       recording: (elapsedSeconds, filePath, isPaused) async {
         // Paused wall time must not move the timer or consume quota.
         if (isPaused) return;
-        final next = elapsedSeconds + 1;
+        final next = _stopwatch.elapsed.inSeconds;
         if (next >= _effectiveMaxSeconds) {
           _timer?.cancel();
           await _finalizeStop(emit, filePath, _effectiveMaxSeconds);
@@ -219,6 +228,7 @@ class RecordingBloc extends Bloc<RecordingEvent, RecordingState> {
         _timer?.cancel();
         try {
           await _recording.pauseRecording();
+          _stopwatch.stop();
         } catch (e) {
           emit(RecordingState.failure(e.toString()));
           emit(_idleState());
@@ -245,6 +255,7 @@ class RecordingBloc extends Bloc<RecordingEvent, RecordingState> {
         if (!isPaused) return;
         try {
           await _recording.resumeRecording();
+          _stopwatch.start();
         } catch (e) {
           emit(RecordingState.failure(e.toString()));
           emit(_idleState());
@@ -266,7 +277,8 @@ class RecordingBloc extends Bloc<RecordingEvent, RecordingState> {
     await state.maybeWhen(
       recording: (elapsedSeconds, filePath, isPaused) async {
         _timer?.cancel();
-        await _finalizeStop(emit, filePath, elapsedSeconds);
+        _stopwatch.stop();
+        await _finalizeStop(emit, filePath, _stopwatch.elapsed.inSeconds);
       },
       orElse: () async {},
     );

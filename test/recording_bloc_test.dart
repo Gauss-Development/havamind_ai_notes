@@ -18,8 +18,17 @@ class _MockGetCurrentUsage extends Mock implements GetCurrentUsageUseCase {}
 class _MockProcessLocalAudioNote extends Mock
     implements ProcessLocalAudioNoteUseCase {}
 
+/// Test-controlled clock: elapsed only moves when the test says so.
+class _FakeStopwatch extends Stopwatch {
+  Duration now = Duration.zero;
+
+  @override
+  Duration get elapsed => now;
+}
+
 void main() {
   late _MockRecordingService recording;
+  late _FakeStopwatch stopwatch;
   late _MockGetCurrentUsage getCurrentUsage;
   late _MockProcessLocalAudioNote processLocalAudioNote;
 
@@ -46,6 +55,7 @@ void main() {
     recording = _MockRecordingService();
     getCurrentUsage = _MockGetCurrentUsage();
     processLocalAudioNote = _MockProcessLocalAudioNote();
+    stopwatch = _FakeStopwatch();
 
     TestWidgetsFlutterBinding.ensureInitialized();
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
@@ -75,6 +85,7 @@ void main() {
     recordingService: recording,
     processLocalAudioNote: processLocalAudioNote,
     getCurrentUsage: getCurrentUsage,
+    stopwatch: stopwatch,
   );
 
   UsageInfo usageLeft(
@@ -160,7 +171,8 @@ void main() {
       ),
     );
 
-    // Advance one tick so we have a non-zero elapsed time to assert on.
+    // One second passes, so we have a non-zero elapsed time to assert on.
+    stopwatch.now = const Duration(seconds: 1);
     bloc.add(const RecordingEvent.tick());
     await bloc.stream.firstWhere(
       (s) => s.maybeWhen(
@@ -210,6 +222,7 @@ void main() {
       ),
     );
 
+    stopwatch.now = const Duration(seconds: 1);
     bloc.add(const RecordingEvent.tick());
     bloc.add(const RecordingEvent.pausePressed());
     await bloc.stream.firstWhere(
@@ -227,6 +240,55 @@ void main() {
       ),
     );
 
+    verify(() => recording.stopRecording()).called(1);
+    await bloc.close();
+  });
+
+  test('elapsed follows real time, not the tick count', () async {
+    final bloc = buildBloc();
+    bloc.add(const RecordingEvent.startPressed());
+    await bloc.stream.firstWhere(
+      (s) => s.maybeWhen(recording: (_, _, _) => true, orElse: () => false),
+    );
+
+    // Screen off: ticks were throttled, but two minutes really passed.
+    stopwatch.now = const Duration(seconds: 120);
+    bloc.add(const RecordingEvent.tick());
+    await expectLater(
+      bloc.stream,
+      emits(
+        const RecordingState.recording(elapsedSeconds: 120, filePath: path),
+      ),
+    );
+    await bloc.close();
+  });
+
+  test('auto-stops at the quota cap on the first tick past it', () async {
+    when(() => getCurrentUsage(any())).thenAnswer(
+      (_) async => Right(
+        UsageInfo(
+          usedSeconds: kFreeMonthlyLimitSeconds - 600,
+          limitSeconds: kFreeMonthlyLimitSeconds,
+          tier: SubscriptionTier.free,
+          periodStart: DateTime.utc(2026),
+          periodEnd: DateTime.utc(2026, 2),
+        ),
+      ),
+    );
+    final bloc = buildBloc();
+    bloc.add(const RecordingEvent.startPressed());
+    await bloc.stream.firstWhere(
+      (s) => s.maybeWhen(recording: (_, _, _) => true, orElse: () => false),
+    );
+
+    stopwatch.now = const Duration(seconds: 700);
+    bloc.add(const RecordingEvent.tick());
+    await expectLater(
+      bloc.stream,
+      emits(
+        const RecordingState.readyToSave(filePath: path, durationSeconds: 600),
+      ),
+    );
     verify(() => recording.stopRecording()).called(1);
     await bloc.close();
   });
