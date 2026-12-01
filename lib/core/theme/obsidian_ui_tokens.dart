@@ -80,15 +80,6 @@ class ObsidianUiTokens extends ThemeExtension<ObsidianUiTokens> {
       outlineVariant.withValues(alpha: opacity);
 
   // ── Elevation presets ──────────────────────────────────────────────────
-  /// 1dp — subtle separation (chip on card, list dividers).
-  List<BoxShadow> get elevationSm => [
-    BoxShadow(
-      color: primary.withValues(alpha: 0.08),
-      blurRadius: 2,
-      offset: const Offset(0, 1),
-    ),
-  ];
-
   /// 4dp — cards lifted off scroll.
   List<BoxShadow> get elevationMd => [
     BoxShadow(
@@ -120,20 +111,6 @@ class ObsidianUiTokens extends ThemeExtension<ObsidianUiTokens> {
       offset: const Offset(0, 8),
     ),
   ];
-
-  /// Subtle ambient shadow for floating UI (nav bar, elevated menus).
-  ///
-  /// Kept for backwards compatibility; prefer [elevationLg] for new code.
-  List<BoxShadow> get ambientFloating {
-    final isLight = surface.computeLuminance() > 0.5;
-    return [
-      BoxShadow(
-        color: primary.withValues(alpha: isLight ? 0.06 : 0.12),
-        blurRadius: 40,
-        offset: const Offset(0, 20),
-      ),
-    ];
-  }
 
   // ── Presets ─────────────────────────────────────────────────────────────
 

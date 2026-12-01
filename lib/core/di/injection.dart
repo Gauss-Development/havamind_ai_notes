@@ -37,7 +37,6 @@ import 'package:sample/features/audio_notes/domain/usecases/update_note_title_us
 import 'package:sample/features/audio_notes/domain/usecases/watch_audio_note_usecase.dart';
 import 'package:sample/features/audio_notes/presentation/bloc/audio_notes_list_bloc.dart';
 import 'package:sample/features/audio_notes/presentation/cubit/notes_count_cubit.dart';
-import 'package:sample/features/audio_notes/presentation/cubit/plan_readiness_home_cubit.dart';
 import 'package:sample/features/audio_notes/presentation/bloc/note_detail_bloc.dart';
 import 'package:sample/features/audio_notes/presentation/bloc/plan_refinement_cubit.dart';
 import 'package:sample/features/audio_notes/presentation/bloc/plan_version_history_cubit.dart';
@@ -62,7 +61,6 @@ import 'package:sample/features/tags/data/datasources/tags_remote_data_source.da
 import 'package:sample/features/tags/data/repositories/tags_repository_impl.dart';
 import 'package:sample/features/tags/domain/repositories/tags_repository.dart';
 import 'package:sample/features/tags/presentation/bloc/tags_cubit.dart';
-import 'package:sample/features/thesis/di/thesis_injection.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 final getIt = GetIt.instance;
@@ -146,7 +144,6 @@ Future<void> configureDependencies() async {
 
   getIt.registerFactory(() => AudioNotesListBloc(listAudioNotes: getIt()));
   getIt.registerFactory(() => NotesCountCubit(countNotes: getIt()));
-  getIt.registerFactory(() => PlanReadinessHomeCubit(getAnalysis: getIt()));
   getIt.registerFactory(
     () => RecordingBloc(
       recordingService: getIt(),
@@ -207,10 +204,6 @@ Future<void> configureDependencies() async {
     () => TagsRepositoryImpl(remote: getIt()),
   );
   getIt.registerFactory(() => TagsCubit(repository: getIt()));
-
-  // ── Thesis ───────────────────────────────────────────────────────────────
-
-  registerThesisDependencies(getIt);
 
   // ── Subscription ─────────────────────────────────────────────────────────
 

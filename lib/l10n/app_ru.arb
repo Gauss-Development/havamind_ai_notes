@@ -215,22 +215,6 @@
   },
   "planReadinessComplete": "Все ключевые разделы заполнены.",
   "planReadinessHint": "Запишите короткие дополнения, чтобы усилить слабые разделы.",
-  "planReadinessHomeTitle": "УСИЛЬТЕ ПЛАН",
-  "planReadinessHomeBody": "«{title}» заполнен на {percent}% — ещё {count, plural, one{# раздел} few{# раздела} many{# разделов} other{# раздела}} без деталей.",
-  "@planReadinessHomeBody": {
-    "placeholders": {
-      "title": {
-        "type": "String"
-      },
-      "percent": {
-        "type": "int"
-      },
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "planReadinessUntitledNote": "Без названия",
   "answerByVoice": "Ответить голосом",
   "planGapAskProblem": "Какую ключевую проблему вы решаете и кто от неё страдает больше всего?",
   "planGapAskSolution": "Как ваш продукт решает эту проблему и чем отличается от альтернатив?",
@@ -335,68 +319,6 @@
   "restoring": "Восстановление…",
   "planFieldStartupTitle": "НАЗВАНИЕ СТАРТАПА",
   "planFieldSummary": "РЕЗЮМЕ",
-  "homeGreetingMorning": "Доброе утро",
-  "homeGreetingAfternoon": "Добрый день",
-  "homeGreetingEvening": "Добрый вечер",
-  "homeGreetingFallback": "основатель",
-  "thesisLivingEyebrow": "ЖИВОЙ ТЕЗИС",
-  "thesisLivingSlogan": "Живой тезис. Не заметка.",
-  "thesisUntitled": "Ваш тезис",
-  "thesisReadinessTitle": "ГОТОВНОСТЬ ТЕЗИСА",
-  "thesisReadinessComplete": "Все ключевые ставки заполнены.",
-  "thesisUnbackedGapsLabel": "ЕЩЁ БЕЗ УЛИК",
-  "thesisDebriefCta": "Дебриф только что произнесённого питча",
-  "thesisDebriefBody": "Кто его слышал? Перепишем речь целиком и оставим ту, что уже прозвучала.",
-  "thesisDebriefAction": "Дебриф питча",
-  "thesisDebriefFab": "Дебриф питча",
-  "thesisColdPitchCta": "Расскажи идею две минуты",
-  "thesisColdPitchBody": "Речь, которую ещё никто не слышал. Заменит концепт без слушателя.",
-  "thesisCurrentSpeechEyebrow": "РЕЧЬ",
-  "thesisCurrentSpeechTitle": "Что скажете следующим",
-  "thesisHeardVersionsEyebrow": "УЖЕ СЛЫШАЛИ",
-  "thesisHeardVersionsTitle": "Кто слышал",
-  "thesisHeardBy": "Эту версию слышал: {label}",
-  "thesisHearerPrompt": "Кто слышал этот питч?",
-  "thesisHearerHint": "Имя, как вы его скажете",
-  "thesisConfirmHearer": "Это тот, кто слышал",
-  "thesisRewriteSpeech": "Переписать речь",
-  "thesisColdPitchAction": "Холодный питч",
-  "thesisCollectWeekAction": "Собрать неделю",
-  "thesisCollectWeekSoon": "Недельный экспорт будет следующим шагом.",
-  "thesisCollectWeekTitle": "Собрать неделю",
-  "thesisCollectWeekSubtitle": "Речь, которую скажете следующей, и кто на этой неделе уже слышал версию. Скопируйте или отправьте.",
-  "thesisCollectWeekNoHeard": "На этой неделе эту речь никто не слышал.",
-  "thesisCollectWeekEmpty": "На этой неделе дебрифов нет",
-  "thesisCollectWeekEmptyHint": "Отправлять пока нечего. Сначала запишите дебриф разговора — письмо собирается из корпуса недели, не из старой карточки.",
-  "thesisCollectWeekNoMetrics": "Метрик за неделю нет.",
-  "thesisCollectWeekNoAsk": "Запроса пока нет — следующий разговор ещё открыт.",
-  "thesisCollectWeekDebriefCount": "{count, plural, one{{count} дебриф за неделю} few{{count} дебрифа за неделю} many{{count} дебрифов за неделю} other{{count} дебрифа за неделю}}",
-  "@thesisCollectWeekDebriefCount": {
-    "placeholders": {
-      "count": { "type": "int" }
-    }
-  },
-  "thesisCollectWeekRange": "Неделя {range}",
-  "@thesisCollectWeekRange": {
-    "placeholders": {
-      "range": { "type": "String" }
-    }
-  },
-  "thesisLastDebriefEyebrow": "ПОСЛЕДНЕЕ",
-  "thesisLastDebriefTitle": "Последний питч",
-  "thesisLoadError": "Не удалось загрузить тезис",
-  "thesisRetry": "Попробовать снова",
-  "thesisResultTitle": "Речь",
-  "thesisResultProcessing": "Дебриф ещё обрабатывается…",
-  "thesisResultProcessingHint": "Покажем речь, как только заметка станет готовой.",
-  "thesisResultApplying": "Переписываем речь…",
-  "thesisResultApplyingHint": "Речь, которую уже слышали, останется с именем.",
-  "thesisResultFailed": "Дебриф не обработался",
-  "thesisResultFailedHint": "Повторите обработку. Заметка на месте.",
-  "thesisSeeTranscript": "Открыть транскрипт заметки",
-  "thesisResultDone": "На главную",
-  "thesisApplyPending": "Тезис ещё догоняет этот дебриф.",
-  "thesisVoicePromptEyebrow": "ОТВЕТЬТЕ",
   "flowRecordingTitle": "Запись встречи",
   "flowGetSummary": "Получить итоги",
   "flowEmptyTitle": "Здесь будут ваши встречи",

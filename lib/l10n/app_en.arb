@@ -250,22 +250,6 @@
   },
   "planReadinessComplete": "All core sections are filled in.",
   "planReadinessHint": "Record short follow-ups to strengthen weak sections.",
-  "planReadinessHomeTitle": "STRENGTHEN YOUR PLAN",
-  "planReadinessHomeBody": "{title} is {percent}% complete — {count, plural, =1{1 section} other{{count} sections}} still need detail.",
-  "@planReadinessHomeBody": {
-    "placeholders": {
-      "title": {
-        "type": "String"
-      },
-      "percent": {
-        "type": "int"
-      },
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "planReadinessUntitledNote": "Untitled note",
   "answerByVoice": "Answer by voice",
   "planGapAskProblem": "What is the core problem you are solving, and who feels it most?",
   "planGapAskSolution": "How does your product solve this problem in a unique way?",
@@ -370,73 +354,6 @@
   "restoring": "Restoring…",
   "planFieldStartupTitle": "STARTUP TITLE",
   "planFieldSummary": "SUMMARY",
-  "homeGreetingMorning": "Good morning",
-  "homeGreetingAfternoon": "Good afternoon",
-  "homeGreetingEvening": "Good evening",
-  "homeGreetingFallback": "there",
-  "thesisLivingEyebrow": "LIVING THESIS",
-  "thesisLivingSlogan": "Living thesis. Not a note.",
-  "thesisUntitled": "Your thesis",
-  "thesisReadinessTitle": "THESIS READINESS",
-  "thesisReadinessComplete": "Every core stake is filled in.",
-  "thesisUnbackedGapsLabel": "STILL UNBACKED",
-  "thesisDebriefCta": "Debrief the pitch you just gave",
-  "thesisDebriefBody": "Who heard it? We rewrite the speech, and keep the one they already heard.",
-  "thesisDebriefAction": "Pitch debrief",
-  "thesisDebriefFab": "Pitch debrief",
-  "thesisColdPitchCta": "Tell the idea for two minutes",
-  "thesisColdPitchBody": "A speech nobody has heard yet. It replaces the concept without a hearer.",
-  "thesisCurrentSpeechEyebrow": "SPEECH",
-  "thesisCurrentSpeechTitle": "What you'll say next",
-  "thesisHeardVersionsEyebrow": "ALREADY HEARD",
-  "thesisHeardVersionsTitle": "Who heard it",
-  "thesisHeardBy": "This version was heard by: {label}",
-  "@thesisHeardBy": {
-    "placeholders": {
-      "label": { "type": "String" }
-    }
-  },
-  "thesisHearerPrompt": "Who heard this pitch?",
-  "thesisHearerHint": "Name, as you would say it",
-  "thesisConfirmHearer": "This is who heard it",
-  "thesisRewriteSpeech": "Rewrite the speech",
-  "thesisColdPitchAction": "Cold pitch",
-  "thesisCollectWeekAction": "Collect the week",
-  "thesisCollectWeekSoon": "Weekly export is next — not ready yet.",
-  "thesisCollectWeekTitle": "Collect the week",
-  "thesisCollectWeekSubtitle": "The speech you'll say next, and who already heard a version this week. Copy or send.",
-  "thesisCollectWeekNoHeard": "No one heard a version this week.",
-  "thesisCollectWeekEmpty": "No debriefs this week",
-  "thesisCollectWeekEmptyHint": "Nothing honest to send yet. Debrief a conversation first — this letter is the week’s corpus, not last month’s card.",
-  "thesisCollectWeekNoMetrics": "No metrics captured this week.",
-  "thesisCollectWeekNoAsk": "No ask yet — the next conversation is still open.",
-  "thesisCollectWeekDebriefCount": "{count, plural, one{{count} debrief this week} other{{count} debriefs this week}}",
-  "@thesisCollectWeekDebriefCount": {
-    "placeholders": {
-      "count": { "type": "int" }
-    }
-  },
-  "thesisCollectWeekRange": "Week of {range}",
-  "@thesisCollectWeekRange": {
-    "placeholders": {
-      "range": { "type": "String" }
-    }
-  },
-  "thesisLastDebriefEyebrow": "LATEST",
-  "thesisLastDebriefTitle": "Last pitch",
-  "thesisLoadError": "Couldn’t load your thesis",
-  "thesisRetry": "Try again",
-  "thesisResultTitle": "The speech",
-  "thesisResultProcessing": "Still processing this debrief…",
-  "thesisResultProcessingHint": "We’ll show the speech as soon as the note completes.",
-  "thesisResultApplying": "Rewriting the speech…",
-  "thesisResultApplyingHint": "The speech they heard stays marked with their name.",
-  "thesisResultFailed": "This debrief didn’t process",
-  "thesisResultFailedHint": "Retry processing. The note is still here.",
-  "thesisSeeTranscript": "Open the note transcript",
-  "thesisResultDone": "Back to Home",
-  "thesisApplyPending": "The thesis is still catching up with this debrief.",
-  "thesisVoicePromptEyebrow": "ANSWER THIS",
   "flowRecordingTitle": "Meeting recording",
   "flowGetSummary": "Get summary",
   "flowEmptyTitle": "Your meetings will live here",

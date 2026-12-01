@@ -358,15 +358,3 @@ ThemeData buildObsidianTheme() =>
 /// Light theme.
 ThemeData buildObsidianLightTheme() =>
     _buildTheme(tokens: ObsidianUiTokens.light, brightness: Brightness.light);
-
-// ── Forward-looking aliases (Obsidian* → AppTheme/AppColors/AppTokens) ────
-//
-// The existing `Obsidian*` symbols are being incrementally renamed to a neutral
-// `App*` prefix per the approved Step-3 plan. Keep both names live during the
-// migration so consumers can update at their own pace without churn.
-
-/// Dark theme. Prefer over [buildObsidianTheme] in new code.
-ThemeData buildAppTheme() => buildObsidianTheme();
-
-/// Light theme. Prefer over [buildObsidianLightTheme] in new code.
-ThemeData buildAppLightTheme() => buildObsidianLightTheme();

@@ -43,6 +43,3 @@ abstract final class ObsidianColors {
   static Color ghostBorder([double opacity = 0.15]) =>
       outlineVariant.withValues(alpha: opacity);
 }
-
-/// Raw color palette. Prefer over [ObsidianColors] in new code.
-typedef AppColors = ObsidianColors;
