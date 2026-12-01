@@ -2,14 +2,17 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:sample/core/theme/app_spacing.dart';
 import 'package:sample/core/theme/obsidian_ui_tokens.dart';
+import 'package:sample/core/widgets/app_card.dart';
 import 'package:sample/core/widgets/app_list_row.dart';
+import 'package:sample/core/widgets/app_section_header.dart';
 import 'package:sample/core/widgets/app_sheet_scaffold.dart';
+import 'package:sample/core/widgets/obsidian_gradient_button.dart';
 import 'package:sample/features/subscription/domain/entities/subscription_status.dart';
 import 'package:sample/features/subscription/domain/entities/usage_info.dart';
 import 'package:sample/features/subscription/presentation/widgets/subscription_labels.dart';
 import 'package:sample/l10n/generated/app_localizations.dart';
 
-enum SubscriptionSheetAction { changePlan, customerCenter }
+enum SubscriptionSheetAction { changePlan, customerCenter, restore }
 
 Future<SubscriptionSheetAction?> showSubscriptionDetailSheet({
   required BuildContext context,
@@ -55,22 +58,10 @@ class _SubscriptionDetailSheet extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
     final locale = Localizations.localeOf(context).toString();
     final bottom = MediaQuery.paddingOf(context).bottom;
-    final billing = status.billingLabel(l10n);
+    final paid = status.isActive;
+    final billing = paid ? status.billingLabel(l10n) : null;
     final banner = status.banner(context);
-    final tierGradient = status.tier == SubscriptionTier.basic
-        ? LinearGradient(
-            colors: [t.secondary, t.secondary.withValues(alpha: 0.75)],
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-          )
-        : LinearGradient(
-            colors: [t.primary, t.primary.withValues(alpha: 0.7)],
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-          );
-    final tierIcon = status.tier == SubscriptionTier.basic
-        ? Icons.record_voice_over_rounded
-        : Icons.workspace_premium_rounded;
+    final usage = usageInfo;
 
     final primaryLabel = accountDisplayName?.trim();
     final emailLabel = accountEmail?.trim();
@@ -79,12 +70,19 @@ class _SubscriptionDetailSheet extends StatelessWidget {
         (emailLabel != null && emailLabel.isNotEmpty) ||
         memberSince != null;
 
+    final ctaLabel = !paid
+        ? l10n.subscriptionUpgrade
+        : status.isLifetime
+        ? null
+        : l10n.subscriptionChangePlan;
+
     return AppSheetScaffold(
+      title: (paid ? status : SubscriptionStatus.inactive).marketingProductName,
       child: SingleChildScrollView(
         child: Padding(
           padding: EdgeInsets.fromLTRB(
             AppSpacing.lg,
-            AppSpacing.sm,
+            AppSpacing.xs,
             AppSpacing.lg,
             AppSpacing.lg + bottom,
           ),
@@ -92,49 +90,30 @@ class _SubscriptionDetailSheet extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             mainAxisSize: MainAxisSize.min,
             children: [
-              Row(
+              Wrap(
+                spacing: AppSpacing.sm,
+                runSpacing: AppSpacing.xs,
+                crossAxisAlignment: WrapCrossAlignment.center,
                 children: [
-                  Container(
-                    width: 52,
-                    height: 52,
-                    decoration: BoxDecoration(
-                      gradient: tierGradient,
-                      shape: BoxShape.circle,
-                    ),
-                    child: Icon(tierIcon, color: t.onPrimaryButton, size: 28),
+                  subscriptionTierPill(
+                    paid ? status.tier : SubscriptionTier.free,
+                    l10n,
                   ),
-                  const SizedBox(width: AppSpacing.base),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          status.marketingProductName,
-                          style: theme.textTheme.titleLarge?.copyWith(
-                            fontWeight: FontWeight.w800,
-                          ),
-                        ),
-                        if (billing != null) ...[
-                          const SizedBox(height: AppSpacing.xs),
-                          Text(
-                            billing,
-                            style: theme.textTheme.bodyMedium?.copyWith(
-                              color: t.onSurfaceVariant,
-                            ),
-                          ),
-                        ],
-                      ],
+                  if (paid) status.statusPill(l10n),
+                  if (billing != null)
+                    Text(
+                      billing,
+                      style: theme.textTheme.bodyMedium?.copyWith(
+                        color: t.onSurfaceVariant,
+                      ),
                     ),
-                  ),
-                  status.statusPill(l10n),
                 ],
               ),
-
               const SizedBox(height: AppSpacing.xl),
 
               if (hasAccountBlock) ...[
-                _SectionTitle(text: l10n.subscriptionYourAccount),
-                _Section(
+                _Header(l10n.subscriptionYourAccount),
+                AppCard(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -149,7 +128,7 @@ class _SubscriptionDetailSheet extends StatelessWidget {
                           emailLabel.isNotEmpty &&
                           emailLabel != primaryLabel) ...[
                         if (primaryLabel != null && primaryLabel.isNotEmpty)
-                          const SizedBox(height: 4),
+                          const SizedBox(height: AppSpacing.xs),
                         Text(
                           emailLabel,
                           style: theme.textTheme.bodySmall?.copyWith(
@@ -176,59 +155,41 @@ class _SubscriptionDetailSheet extends StatelessWidget {
                 const SizedBox(height: AppSpacing.xl),
               ],
 
-              if (usageInfo != null) ...[
-                _SectionTitle(text: l10n.subscriptionQuotaTitle),
-                _Section(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+              if (usage != null) ...[
+                _Header(l10n.subscriptionQuotaTitle),
+                AppCard(
+                  child: Row(
                     children: [
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Text(
-                            l10n.subscriptionUsageOf(
-                              usageInfo!.usedMinutes,
-                              usageInfo!.limitMinutes,
+                      SubscriptionQuotaRing(usage: usage),
+                      const SizedBox(width: AppSpacing.base),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              l10n.subscriptionUsageOf(
+                                usage.usedMinutes,
+                                usage.limitMinutes,
+                              ),
+                              style: theme.textTheme.titleSmall?.copyWith(
+                                fontWeight: FontWeight.w700,
+                              ),
                             ),
-                            style: theme.textTheme.titleSmall?.copyWith(
-                              fontWeight: FontWeight.w600,
+                            const SizedBox(height: AppSpacing.xs),
+                            Text(
+                              usage.isExhausted
+                                  ? l10n.subscriptionQuotaExhausted
+                                  : l10n.subscriptionQuotaPeriod(
+                                      _periodRange(usage, locale),
+                                    ),
+                              style: theme.textTheme.bodySmall?.copyWith(
+                                color: usage.isExhausted
+                                    ? t.danger
+                                    : t.onSurfaceVariant,
+                                height: 1.35,
+                              ),
                             ),
-                          ),
-                          Text(
-                            l10n.subscriptionMinutesLeft(
-                              usageInfo!.remainingMinutes,
-                            ),
-                            style: theme.textTheme.bodySmall?.copyWith(
-                              color: usageInfo!.isExhausted
-                                  ? theme.colorScheme.error
-                                  : t.onSurfaceVariant,
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: AppSpacing.sm),
-                      ClipRRect(
-                        borderRadius: BorderRadius.circular(AppTokens.radiusXs),
-                        child: LinearProgressIndicator(
-                          value: usageInfo!.usageRatio.clamp(0.0, 1.0),
-                          minHeight: 6,
-                          backgroundColor: t.outlineVariant.withValues(
-                            alpha: 0.2,
-                          ),
-                          color: usageInfo!.isExhausted
-                              ? theme.colorScheme.error
-                              : t.primary,
-                        ),
-                      ),
-                      const SizedBox(height: AppSpacing.sm),
-                      Text(
-                        l10n.subscriptionQuotaPeriod(
-                          _periodRange(usageInfo!, locale),
-                        ),
-                        style: theme.textTheme.bodySmall?.copyWith(
-                          color: t.onSurfaceVariant,
-                          height: 1.35,
+                          ],
                         ),
                       ),
                     ],
@@ -244,34 +205,47 @@ class _SubscriptionDetailSheet extends StatelessWidget {
 
               ..._subscriptionDetailSection(context, t, l10n),
 
-              _Section(
+              AppCard(
                 padding: const EdgeInsets.all(AppSpacing.xs),
                 child: Column(
                   children: [
-                    if (!status.isLifetime)
+                    if (paid) ...[
                       AppListRow(
-                        icon: Icons.swap_horiz_rounded,
-                        title: l10n.subscriptionChangePlan,
-                        subtitle: l10n.subscriptionChangePlanSubtitle,
+                        icon: Icons.manage_accounts_rounded,
+                        title: l10n.subscriptionManage,
+                        subtitle: status.isCancelled
+                            ? l10n.subscriptionManageSubtitleCancelled
+                            : l10n.subscriptionManageSubtitle,
                         onTap: () => Navigator.pop(
                           context,
-                          SubscriptionSheetAction.changePlan,
+                          SubscriptionSheetAction.customerCenter,
                         ),
                       ),
+                      const SizedBox(height: AppSpacing.xs),
+                    ],
                     AppListRow(
-                      icon: Icons.manage_accounts_rounded,
-                      title: l10n.subscriptionManage,
-                      subtitle: status.isCancelled
-                          ? l10n.subscriptionManageSubtitleCancelled
-                          : l10n.subscriptionManageSubtitle,
+                      icon: Icons.restore_rounded,
+                      title: l10n.paywallRestore,
                       onTap: () => Navigator.pop(
                         context,
-                        SubscriptionSheetAction.customerCenter,
+                        SubscriptionSheetAction.restore,
                       ),
                     ),
                   ],
                 ),
               ),
+
+              if (ctaLabel != null) ...[
+                const SizedBox(height: AppSpacing.xl),
+                AppGradientButton(
+                  label: ctaLabel,
+                  expand: true,
+                  onPressed: () => Navigator.pop(
+                    context,
+                    SubscriptionSheetAction.changePlan,
+                  ),
+                ),
+              ],
             ],
           ),
         ),
@@ -325,8 +299,8 @@ class _SubscriptionDetailSheet extends StatelessWidget {
     if (rows.isEmpty) return const [];
     // No-Divider Rule: rows are separated by their own vertical padding.
     return [
-      _SectionTitle(text: l10n.subscriptionSection),
-      _Section(
+      _Header(l10n.subscriptionSection),
+      AppCard(
         padding: EdgeInsets.zero,
         child: Column(children: rows),
       ),
@@ -340,52 +314,17 @@ class _SubscriptionDetailSheet extends StatelessWidget {
   }
 }
 
-/// Tonal section surface inside the sheet.
-class _Section extends StatelessWidget {
-  const _Section({
-    required this.child,
-    this.padding = const EdgeInsets.all(AppSpacing.base),
-  });
-
-  final Widget child;
-  final EdgeInsetsGeometry padding;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: double.infinity,
-      padding: padding,
-      decoration: BoxDecoration(
-        color: context.appTokens.surfaceContainerLow,
-        borderRadius: BorderRadius.circular(AppTokens.radiusXl),
-      ),
-      child: child,
-    );
-  }
-}
-
-class _SectionTitle extends StatelessWidget {
-  const _SectionTitle({required this.text});
+/// Eyebrow above a sheet section.
+class _Header extends StatelessWidget {
+  const _Header(this.text);
 
   final String text;
 
   @override
-  Widget build(BuildContext context) {
-    final t = context.appTokens;
-    final theme = Theme.of(context);
-
-    return Padding(
-      padding: const EdgeInsets.only(bottom: AppSpacing.sm),
-      child: Text(
-        text.toUpperCase(),
-        style: theme.textTheme.labelSmall?.copyWith(
-          letterSpacing: 0.85,
-          fontWeight: FontWeight.w700,
-          color: t.onSurfaceVariant,
-        ),
-      ),
-    );
-  }
+  Widget build(BuildContext context) => AppSectionHeader(
+    eyebrow: text,
+    padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+  );
 }
 
 class _DetailRow extends StatelessWidget {

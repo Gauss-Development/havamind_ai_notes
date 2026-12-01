@@ -247,13 +247,7 @@
     "placeholders": { "date": { "type": "String" } }
   },
   "subscriptionBannerTrialActive": "Free trial is active.",
-  "subscriptionRenewsOn": "Renews {date}",
-  "@subscriptionRenewsOn": {
-    "placeholders": { "date": { "type": "String" } }
-  },
-  "subscriptionDetails": "Subscription details",
   "subscriptionManage": "Manage subscription",
-  "subscriptionResubscribe": "Resubscribe or get help",
   "subscriptionFreeSubtitle": "Upgrade for more recording time",
   "subscriptionUpgrade": "Upgrade to Pro",
   "subscriptionLoadError": "Couldn't load your subscription.",
@@ -272,18 +266,12 @@
     "placeholders": { "count": { "type": "int" } }
   },
   "subscriptionRingMinLeft": "min left",
-  "subscriptionUsageLabel": "Usage",
   "subscriptionQuotaPeriod": "Counts transcribed audio for the current billing period ({range}).",
   "@subscriptionQuotaPeriod": {
     "placeholders": { "range": { "type": "String" } }
   },
   "subscriptionQuotaExhausted": "Quota used for this period. Upgrade for more recording time.",
-  "subscriptionUsageRemaining": "{count, plural, one{{tier} · {count} minute left this period} other{{tier} · {count} minutes left this period}}",
-  "@subscriptionUsageRemaining": {
-    "placeholders": { "tier": { "type": "String" }, "count": { "type": "int" } }
-  },
   "subscriptionChangePlan": "Change plan",
-  "subscriptionChangePlanSubtitle": "Compare plans and billing periods",
   "subscriptionManageSubtitle": "Cancel, update payment, or get help",
   "subscriptionManageSubtitleCancelled": "Resubscribe or update payment",
   "subscriptionSection": "Subscription",

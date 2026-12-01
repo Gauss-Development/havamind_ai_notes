@@ -686,18 +686,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get subscriptionBannerTrialActive => 'Free trial is active.';
 
   @override
-  String subscriptionRenewsOn(String date) {
-    return 'Renews $date';
-  }
-
-  @override
-  String get subscriptionDetails => 'Subscription details';
-
-  @override
   String get subscriptionManage => 'Manage subscription';
-
-  @override
-  String get subscriptionResubscribe => 'Resubscribe or get help';
 
   @override
   String get subscriptionFreeSubtitle => 'Upgrade for more recording time';
@@ -733,9 +722,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get subscriptionRingMinLeft => 'min left';
 
   @override
-  String get subscriptionUsageLabel => 'Usage';
-
-  @override
   String subscriptionQuotaPeriod(String range) {
     return 'Counts transcribed audio for the current billing period ($range).';
   }
@@ -745,22 +731,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Quota used for this period. Upgrade for more recording time.';
 
   @override
-  String subscriptionUsageRemaining(String tier, int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$tier · $count minutes left this period',
-      one: '$tier · $count minute left this period',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String get subscriptionChangePlan => 'Change plan';
-
-  @override
-  String get subscriptionChangePlanSubtitle =>
-      'Compare plans and billing periods';
 
   @override
   String get subscriptionManageSubtitle =>

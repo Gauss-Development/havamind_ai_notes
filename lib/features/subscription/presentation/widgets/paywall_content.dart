@@ -6,7 +6,9 @@ import 'package:sample/core/constants/audio_notes_constants.dart';
 import 'package:sample/core/error/failure.dart';
 import 'package:sample/core/theme/app_spacing.dart';
 import 'package:sample/core/theme/obsidian_ui_tokens.dart';
+import 'package:sample/core/widgets/app_segmented_pill.dart';
 import 'package:sample/core/widgets/app_status_pill.dart';
+import 'package:sample/core/widgets/obsidian_gradient_button.dart';
 import 'package:sample/features/subscription/domain/entities/subscription_status.dart';
 import 'package:sample/features/subscription/presentation/cubit/subscription_cubit.dart';
 import 'package:sample/features/subscription/presentation/cubit/subscription_state.dart';
@@ -463,6 +465,8 @@ class _ValuePropList extends StatelessWidget {
   }
 }
 
+/// Monthly / annual switch. The savings pill sits under the annual half,
+/// off the selected segment's gradient, so it reads in either state.
 class _BillingToggle extends StatelessWidget {
   const _BillingToggle({
     required this.value,
@@ -476,83 +480,43 @@ class _BillingToggle extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final t = context.appTokens;
-    final theme = Theme.of(context);
     final l10n = AppLocalizations.of(context)!;
+    final savings = annualSavingsPercent;
 
-    Widget option(_BillingPeriod period, String label, {String? trailing}) {
-      final selected = period == value;
-      return Expanded(
-        child: GestureDetector(
-          behavior: HitTestBehavior.opaque,
-          onTap: () => onChanged(period),
-          child: AnimatedContainer(
-            duration: const Duration(milliseconds: 180),
-            curve: Curves.easeOutCubic,
-            padding: const EdgeInsets.symmetric(vertical: AppSpacing.md),
-            decoration: BoxDecoration(
-              color: selected ? t.primary : Colors.transparent,
-              borderRadius: BorderRadius.circular(AppTokens.radiusXl),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        AppSegmentedPill<_BillingPeriod>(
+          selected: value,
+          onChanged: onChanged,
+          segments: [
+            AppPillSegment(
+              value: _BillingPeriod.monthly,
+              label: l10n.paywallBillingMonthly,
             ),
-            alignment: Alignment.center,
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(
-                  label,
-                  style: theme.textTheme.titleSmall?.copyWith(
-                    color: selected ? t.onPrimaryButton : t.onSurface,
-                    fontWeight: FontWeight.w700,
+            AppPillSegment(
+              value: _BillingPeriod.annual,
+              label: l10n.paywallBillingAnnual,
+            ),
+          ],
+        ),
+        if (savings != null) ...[
+          const SizedBox(height: AppSpacing.sm),
+          Row(
+            children: [
+              const Spacer(),
+              Expanded(
+                child: Center(
+                  child: AppStatusPill(
+                    label: l10n.paywallSavePercent(savings),
+                    tone: AppStatusPillTone.success,
                   ),
                 ),
-                if (trailing != null) ...[
-                  const SizedBox(width: AppSpacing.sm),
-                  Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: AppSpacing.sm,
-                      vertical: 2,
-                    ),
-                    decoration: BoxDecoration(
-                      color: selected
-                          ? t.onPrimaryButton.withValues(alpha: 0.20)
-                          : t.secondary.withValues(alpha: 0.18),
-                      borderRadius: BorderRadius.circular(AppTokens.radiusFull),
-                    ),
-                    child: Text(
-                      trailing,
-                      style: theme.textTheme.labelSmall?.copyWith(
-                        color: selected ? t.onPrimaryButton : t.secondary,
-                        fontWeight: FontWeight.w800,
-                      ),
-                    ),
-                  ),
-                ],
-              ],
-            ),
-          ),
-        ),
-      );
-    }
-
-    return Container(
-      padding: const EdgeInsets.all(4),
-      decoration: BoxDecoration(
-        color: t.surfaceContainerHigh,
-        borderRadius: BorderRadius.circular(AppTokens.radiusXl),
-      ),
-      child: Row(
-        children: [
-          option(_BillingPeriod.monthly, l10n.paywallBillingMonthly),
-          option(
-            _BillingPeriod.annual,
-            l10n.paywallBillingAnnual,
-            trailing: annualSavingsPercent == null
-                ? null
-                : l10n.paywallSavePercent(annualSavingsPercent!),
+              ),
+            ],
           ),
         ],
-      ),
+      ],
     );
   }
 }
@@ -584,15 +548,7 @@ class _TierCard extends StatelessWidget {
     final bgColor = isSelected
         ? t.primary.withValues(alpha: 0.10)
         : t.surfaceContainer;
-    final glow = isSelected
-        ? <BoxShadow>[
-            BoxShadow(
-              color: t.primary.withValues(alpha: 0.28),
-              blurRadius: 24,
-              offset: Offset.zero,
-            ),
-          ]
-        : <BoxShadow>[];
+    final glow = isSelected ? t.elevationMd : const <BoxShadow>[];
 
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
@@ -747,53 +703,15 @@ class _ContinueButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final t = context.appTokens;
-    final theme = Theme.of(context);
-
-    final enabled = package != null && !isPurchasing;
     final price = package?.storeProduct.priceString;
     final l10n = AppLocalizations.of(context)!;
-    final label = price == null
-        ? l10n.paywallContinue
-        : l10n.paywallStartFor(price);
 
-    return Container(
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(AppTokens.radiusXl),
-        boxShadow: enabled
-            ? [
-                BoxShadow(
-                  color: t.primary.withValues(alpha: 0.32),
-                  blurRadius: 24,
-                  offset: const Offset(0, 8),
-                ),
-              ]
-            : const [],
-      ),
-      child: FilledButton(
-        onPressed: enabled ? () => onPurchase(package!) : null,
-        style: FilledButton.styleFrom(
-          backgroundColor: t.primary,
-          foregroundColor: t.onPrimaryButton,
-          padding: const EdgeInsets.symmetric(vertical: AppSpacing.lg),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(AppTokens.radiusXl),
-          ),
-          textStyle: theme.textTheme.titleMedium?.copyWith(
-            fontWeight: FontWeight.w800,
-          ),
-        ),
-        child: isPurchasing
-            ? SizedBox(
-                width: 22,
-                height: 22,
-                child: CircularProgressIndicator(
-                  strokeWidth: 2.4,
-                  color: t.onPrimaryButton,
-                ),
-              )
-            : Text(label),
-      ),
+    // AppGradientButton carries the brand glow (t.vibrantGlow) itself.
+    return AppGradientButton(
+      onPressed: package == null ? null : () => onPurchase(package!),
+      isLoading: isPurchasing,
+      expand: true,
+      label: price == null ? l10n.paywallContinue : l10n.paywallStartFor(price),
     );
   }
 }

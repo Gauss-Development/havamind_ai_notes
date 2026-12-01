@@ -9,6 +9,7 @@ import 'package:sample/core/theme/obsidian_theme.dart';
 import 'package:sample/dev/gallery_foundation.dart';
 import 'package:sample/dev/gallery_notes.dart';
 import 'package:sample/dev/gallery_recording.dart';
+import 'package:sample/dev/gallery_subscription.dart';
 import 'package:sample/l10n/generated/app_localizations.dart';
 
 void main() => runApp(const ComponentGallery());
@@ -63,6 +64,7 @@ class _ComponentGalleryState extends State<ComponentGallery> {
               ...foundationGallery(context),
               ...notesGallery(context),
               ...recordingGallery(context),
+              ...subscriptionGallery(context),
             ],
           ),
         ),

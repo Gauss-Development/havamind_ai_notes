@@ -1304,29 +1304,11 @@ abstract class AppLocalizations {
   /// **'Free trial is active.'**
   String get subscriptionBannerTrialActive;
 
-  /// No description provided for @subscriptionRenewsOn.
-  ///
-  /// In en, this message translates to:
-  /// **'Renews {date}'**
-  String subscriptionRenewsOn(String date);
-
-  /// No description provided for @subscriptionDetails.
-  ///
-  /// In en, this message translates to:
-  /// **'Subscription details'**
-  String get subscriptionDetails;
-
   /// No description provided for @subscriptionManage.
   ///
   /// In en, this message translates to:
   /// **'Manage subscription'**
   String get subscriptionManage;
-
-  /// No description provided for @subscriptionResubscribe.
-  ///
-  /// In en, this message translates to:
-  /// **'Resubscribe or get help'**
-  String get subscriptionResubscribe;
 
   /// No description provided for @subscriptionFreeSubtitle.
   ///
@@ -1382,12 +1364,6 @@ abstract class AppLocalizations {
   /// **'min left'**
   String get subscriptionRingMinLeft;
 
-  /// No description provided for @subscriptionUsageLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Usage'**
-  String get subscriptionUsageLabel;
-
   /// No description provided for @subscriptionQuotaPeriod.
   ///
   /// In en, this message translates to:
@@ -1400,23 +1376,11 @@ abstract class AppLocalizations {
   /// **'Quota used for this period. Upgrade for more recording time.'**
   String get subscriptionQuotaExhausted;
 
-  /// No description provided for @subscriptionUsageRemaining.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, one{{tier} · {count} minute left this period} other{{tier} · {count} minutes left this period}}'**
-  String subscriptionUsageRemaining(String tier, int count);
-
   /// No description provided for @subscriptionChangePlan.
   ///
   /// In en, this message translates to:
   /// **'Change plan'**
   String get subscriptionChangePlan;
-
-  /// No description provided for @subscriptionChangePlanSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Compare plans and billing periods'**
-  String get subscriptionChangePlanSubtitle;
 
   /// No description provided for @subscriptionManageSubtitle.
   ///
