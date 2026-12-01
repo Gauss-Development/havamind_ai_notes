@@ -79,23 +79,23 @@ class _RecordingView extends StatelessWidget {
         final bloc = context.read<RecordingBloc>();
 
         final elapsed = state.maybeWhen(
-          recording: (seconds, _, _) => seconds,
-          readyToSave: (_, duration, _) => duration,
+          recording: (seconds, _, _, _) => seconds,
+          readyToSave: (_, duration, _, _) => duration,
           orElse: () => 0,
         );
         final isRecording = state.maybeWhen(
-          recording: (_, _, _) => true,
+          recording: (_, _, _, _) => true,
           orElse: () => false,
         );
         final isPaused = state.maybeWhen(
-          recording: (_, _, paused) => paused,
+          recording: (_, _, paused, _) => paused,
           orElse: () => false,
         );
         final isActivelyRecording = isRecording && !isPaused;
         // A take that exists only on this device: leaving would delete it.
         final hasUnsavedTake = state.maybeWhen(
-          recording: (_, _, _) => true,
-          readyToSave: (_, _, _) => true,
+          recording: (_, _, _, _) => true,
+          readyToSave: (_, _, _, _) => true,
           orElse: () => false,
         );
         final maxSeconds = bloc.maxSeconds;
@@ -198,7 +198,7 @@ class _RecordingView extends StatelessWidget {
                         ),
                         if (state.maybeWhen(
                           idle: (_, _) => true,
-                          recording: (_, _, _) => true,
+                          recording: (_, _, _, _) => true,
                           orElse: () => false,
                         )) ...[
                           const SizedBox(height: AppSpacing.md),
@@ -351,17 +351,40 @@ class _RecordingFooterControls extends StatelessWidget {
     }
 
     return state.maybeWhen(
-      recording: (_, _, _) => _ActionRow(
-        secondaryLabel: l10n.cancel,
-        onSecondary: confirmCancel,
-        primaryLabel: l10n.finishRecording,
-        primaryIcon: Icons.check_rounded,
-        onPrimary: () => bloc.add(const RecordingEvent.stopPressed()),
+      recording: (_, _, _, interrupted) => Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (interrupted) ...[
+            // Tapping resumes now; otherwise the plugin resumes by itself
+            // once the call ends.
+            Semantics(
+              button: true,
+              child: InkWell(
+                onTap: () => bloc.add(const RecordingEvent.resumePressed()),
+                borderRadius: BorderRadius.circular(AppTokens.radiusLg),
+                child: AppBanner(
+                  text: l10n.recordInterruptedBanner,
+                  tone: AppBannerTone.warning,
+                  icon: Icons.phone_paused_rounded,
+                ),
+              ),
+            ),
+            const SizedBox(height: AppSpacing.md),
+          ],
+          _ActionRow(
+            secondaryLabel: l10n.cancel,
+            onSecondary: confirmCancel,
+            primaryLabel: l10n.finishRecording,
+            primaryIcon: Icons.check_rounded,
+            onPrimary: () => bloc.add(const RecordingEvent.stopPressed()),
+          ),
+        ],
       ),
       // After a failed upload the same buttons become "delete" (cancel
       // deletes the file, the label already says so) and "retry upload"
       // (save re-sends the same file).
-      readyToSave: (path, duration, uploadFailed) => Column(
+      readyToSave: (path, duration, uploadFailed, stoppedEarly) => Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -369,6 +392,12 @@ class _RecordingFooterControls extends StatelessWidget {
             AppBanner(
               text: l10n.recordErrorUploadFailed,
               tone: AppBannerTone.error,
+            ),
+            const SizedBox(height: AppSpacing.md),
+          ] else if (stoppedEarly) ...[
+            AppBanner(
+              text: l10n.recordStoppedEarly((duration + 59) ~/ 60),
+              tone: AppBannerTone.warning,
             ),
             const SizedBox(height: AppSpacing.md),
           ],

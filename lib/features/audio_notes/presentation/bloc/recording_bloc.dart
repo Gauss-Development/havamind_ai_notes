@@ -6,6 +6,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:permission_handler/permission_handler.dart';
+import 'package:record/record.dart' show RecordState;
 import 'package:sample/core/constants/audio_notes_constants.dart';
 import 'package:sample/core/usecases/usecase.dart';
 import 'package:sample/features/audio_notes/data/services/audio_recording_service.dart';
@@ -34,6 +35,11 @@ class RecordingEvent with _$RecordingEvent {
   const factory RecordingEvent.tick() = _Tick;
   const factory RecordingEvent.templateSelected(String templateId) =
       _TemplateSelected;
+
+  /// The native recorder changed state (echo of our own calls, or a call
+  /// interruption / recorder failure the bloc did not ask for).
+  const factory RecordingEvent.nativeStateChanged(RecordState state) =
+      _NativeStateChanged;
 }
 
 @freezed
@@ -48,6 +54,10 @@ class RecordingState with _$RecordingState {
     required int elapsedSeconds,
     required String filePath,
     @Default(false) bool isPaused,
+
+    /// Paused by the system (phone call, another app), not by the user.
+    /// The plugin resumes on its own when the interruption ends.
+    @Default(false) bool interrupted,
   }) = _Recording;
   const factory RecordingState.readyToSave({
     required String filePath,
@@ -56,6 +66,10 @@ class RecordingState with _$RecordingState {
     /// The last upload failed but the take is still on disk: the page
     /// offers "retry upload" (savePressed) or "delete" (cancelPressed).
     @Default(false) bool uploadFailed,
+
+    /// The recorder stopped on its own (failure) before the user tapped
+    /// done; the file holds what was captured until then.
+    @Default(false) bool stoppedEarly,
   }) = _ReadyToSave;
   const factory RecordingState.uploading() = _Uploading;
   const factory RecordingState.success(AudioNote note) = _Success;
@@ -73,8 +87,14 @@ class RecordingBloc extends Bloc<RecordingEvent, RecordingState> {
     required GetCurrentUsageUseCase getCurrentUsage,
     String? initialTemplateId,
     Stopwatch? stopwatch,
+
+    /// Android 13+ hides the foreground-service notification without
+    /// POST_NOTIFICATIONS. Defaults to the platform; tests override it.
+    bool? askNotificationPermission,
   }) : _recording = recordingService,
        _stopwatch = stopwatch ?? Stopwatch(),
+       _askNotificationPermission =
+           askNotificationPermission ?? Platform.isAndroid,
        _processLocalAudioNote = processLocalAudioNote,
        _getCurrentUsage = getCurrentUsage,
        _templateId = RecordingTemplateIds.normalize(
@@ -96,12 +116,20 @@ class RecordingBloc extends Bloc<RecordingEvent, RecordingState> {
     on<_SavePressed>(_onSave);
     on<_Tick>(_onTick);
     on<_TemplateSelected>(_onTemplateSelected);
+    on<_NativeStateChanged>(_onNativeState);
   }
 
   final AudioRecordingService _recording;
   final ProcessLocalAudioNoteUseCase _processLocalAudioNote;
   final GetCurrentUsageUseCase _getCurrentUsage;
+  final bool _askNotificationPermission;
   Timer? _timer;
+  StreamSubscription<RecordState>? _nativeStates;
+
+  /// True while a handler is driving the recorder itself: the native echo
+  /// of that call may arrive before the handler emits the new state and
+  /// must not be mistaken for an interruption or failure.
+  bool _ownCall = false;
 
   /// Real recorded time (excludes pauses). Ticks only repaint: in background
   /// they can be throttled, and a tick count would under-run the cap.
@@ -191,6 +219,16 @@ class RecordingBloc extends Bloc<RecordingEvent, RecordingState> {
       return;
     }
 
+    if (_askNotificationPermission && await Permission.notification.isDenied) {
+      // Refusal does not block recording; Android stops showing the dialog
+      // after two refusals, so this never nags.
+      await Permission.notification.request();
+    }
+
+    _nativeStates ??= _recording.stateChanges().listen((s) {
+      if (!isClosed) add(RecordingEvent.nativeStateChanged(s));
+    }, onError: (Object e) => debugPrint('Recorder error: $e'));
+
     final path = await _recording.createRecordingPath();
     try {
       await _recording.startRecording(path);
@@ -221,7 +259,7 @@ class RecordingBloc extends Bloc<RecordingEvent, RecordingState> {
 
   Future<void> _onTick(_Tick event, Emitter<RecordingState> emit) async {
     await state.maybeWhen(
-      recording: (elapsedSeconds, filePath, isPaused) async {
+      recording: (elapsedSeconds, filePath, isPaused, _) async {
         // Paused wall time must not move the timer or consume quota.
         if (isPaused) return;
         final next = _stopwatch.elapsed.inSeconds;
@@ -243,24 +281,26 @@ class RecordingBloc extends Bloc<RecordingEvent, RecordingState> {
     Emitter<RecordingState> emit,
   ) async {
     await state.maybeWhen(
-      recording: (elapsedSeconds, filePath, isPaused) async {
+      recording: (elapsedSeconds, filePath, isPaused, _) async {
         if (isPaused) return;
         _timer?.cancel();
+        _ownCall = true;
         try {
           await _recording.pauseRecording();
           _stopwatch.stop();
+          emit(
+            RecordingState.recording(
+              elapsedSeconds: elapsedSeconds,
+              filePath: filePath,
+              isPaused: true,
+            ),
+          );
         } catch (e) {
           _fail(emit, 'pause', e);
           emit(_idleState());
-          return;
+        } finally {
+          _ownCall = false;
         }
-        emit(
-          RecordingState.recording(
-            elapsedSeconds: elapsedSeconds,
-            filePath: filePath,
-            isPaused: true,
-          ),
-        );
       },
       orElse: () async {},
     );
@@ -271,23 +311,25 @@ class RecordingBloc extends Bloc<RecordingEvent, RecordingState> {
     Emitter<RecordingState> emit,
   ) async {
     await state.maybeWhen(
-      recording: (elapsedSeconds, filePath, isPaused) async {
+      recording: (elapsedSeconds, filePath, isPaused, _) async {
         if (!isPaused) return;
+        _ownCall = true;
         try {
           await _recording.resumeRecording();
           _stopwatch.start();
+          emit(
+            RecordingState.recording(
+              elapsedSeconds: elapsedSeconds,
+              filePath: filePath,
+            ),
+          );
+          _startTimer();
         } catch (e) {
           _fail(emit, 'resume', e);
           emit(_idleState());
-          return;
+        } finally {
+          _ownCall = false;
         }
-        emit(
-          RecordingState.recording(
-            elapsedSeconds: elapsedSeconds,
-            filePath: filePath,
-          ),
-        );
-        _startTimer();
       },
       orElse: () async {},
     );
@@ -295,7 +337,7 @@ class RecordingBloc extends Bloc<RecordingEvent, RecordingState> {
 
   Future<void> _onStop(_StopPressed event, Emitter<RecordingState> emit) async {
     await state.maybeWhen(
-      recording: (elapsedSeconds, filePath, isPaused) async {
+      recording: (elapsedSeconds, filePath, isPaused, _) async {
         _timer?.cancel();
         _stopwatch.stop();
         await _finalizeStop(emit, filePath, _stopwatch.elapsed.inSeconds);
@@ -309,18 +351,77 @@ class RecordingBloc extends Bloc<RecordingEvent, RecordingState> {
     String path,
     int durationSeconds,
   ) async {
+    _ownCall = true;
     try {
       await _recording.stopRecording();
+      emit(
+        RecordingState.readyToSave(
+          filePath: path,
+          durationSeconds: durationSeconds == 0 ? 1 : durationSeconds,
+        ),
+      );
     } catch (e) {
       _fail(emit, 'stop', e);
       emit(_idleState());
-      return;
+    } finally {
+      _ownCall = false;
     }
-    emit(
-      RecordingState.readyToSave(
-        filePath: path,
-        durationSeconds: durationSeconds == 0 ? 1 : durationSeconds,
-      ),
+  }
+
+  /// Reconciles the bloc with what the recorder actually does. Only acts
+  /// while recording and never on the echo of the bloc's own calls.
+  void _onNativeState(_NativeStateChanged event, Emitter<RecordingState> emit) {
+    if (_ownCall) return;
+    state.maybeWhen(
+      recording: (elapsedSeconds, filePath, isPaused, _) {
+        switch (event.state) {
+          case RecordState.pause when !isPaused:
+            // A call or another app took the mic: stop the clock so the
+            // timer and the quota cap only count captured audio.
+            _timer?.cancel();
+            _stopwatch.stop();
+            emit(
+              RecordingState.recording(
+                elapsedSeconds: _stopwatch.elapsed.inSeconds,
+                filePath: filePath,
+                isPaused: true,
+                interrupted: true,
+              ),
+            );
+          case RecordState.record when isPaused:
+            // The plugin resumed after the interruption (pauseResume).
+            _stopwatch.start();
+            emit(
+              RecordingState.recording(
+                elapsedSeconds: _stopwatch.elapsed.inSeconds,
+                filePath: filePath,
+              ),
+            );
+            _startTimer();
+          case RecordState.stop:
+            // The recorder died on its own (e.g. a failure on Android, a
+            // failed resume on iOS). The file is finalized up to here, so
+            // offer it for upload instead of letting the timer run on.
+            _timer?.cancel();
+            _stopwatch.stop();
+            if (!File(filePath).existsSync()) {
+              emit(const RecordingState.failure(RecordingError.failed));
+              emit(_idleState());
+              return;
+            }
+            final seconds = _stopwatch.elapsed.inSeconds;
+            emit(
+              RecordingState.readyToSave(
+                filePath: filePath,
+                durationSeconds: seconds == 0 ? 1 : seconds,
+                stoppedEarly: true,
+              ),
+            );
+          default:
+            break;
+        }
+      },
+      orElse: () {},
     );
   }
 
@@ -329,28 +430,33 @@ class RecordingBloc extends Bloc<RecordingEvent, RecordingState> {
     Emitter<RecordingState> emit,
   ) async {
     _timer?.cancel();
-    await state.maybeWhen(
-      recording: (elapsedSeconds, filePath, isPaused) async {
-        try {
-          await _recording.cancelRecording();
-          final f = File(filePath);
-          if (await f.exists()) await f.delete();
-        } catch (_) {}
-      },
-      readyToSave: (filePath, durationSeconds, _) async {
-        try {
-          final f = File(filePath);
-          if (await f.exists()) await f.delete();
-        } catch (_) {}
-      },
-      orElse: () async {},
-    );
-    emit(_idleState());
+    _ownCall = true;
+    try {
+      await state.maybeWhen(
+        recording: (elapsedSeconds, filePath, isPaused, _) async {
+          try {
+            await _recording.cancelRecording();
+            final f = File(filePath);
+            if (await f.exists()) await f.delete();
+          } catch (_) {}
+        },
+        readyToSave: (filePath, durationSeconds, _, _) async {
+          try {
+            final f = File(filePath);
+            if (await f.exists()) await f.delete();
+          } catch (_) {}
+        },
+        orElse: () async {},
+      );
+      emit(_idleState());
+    } finally {
+      _ownCall = false;
+    }
   }
 
   Future<void> _onSave(_SavePressed event, Emitter<RecordingState> emit) async {
     await state.maybeWhen(
-      readyToSave: (filePath, durationSeconds, _) async {
+      readyToSave: (filePath, durationSeconds, _, _) async {
         emit(const RecordingState.uploading());
         final result = await _processLocalAudioNote(
           ProcessLocalAudioNoteParams(
@@ -391,19 +497,21 @@ class RecordingBloc extends Bloc<RecordingEvent, RecordingState> {
   @override
   Future<void> close() async {
     _timer?.cancel();
+    // Stop listening first: cancelling below echoes a native stop.
+    await _nativeStates?.cancel();
     // Don't dispose the recorder — it's shared across consumers (see DI).
     // Just release the mic and clean up any local file so the user's
     // documents directory doesn't accumulate orphan recordings when the
     // page is closed mid-session.
     await state.maybeWhen(
-      recording: (_, filePath, _) async {
+      recording: (_, filePath, _, _) async {
         try {
           await _recording.cancelRecording();
           final f = File(filePath);
           if (await f.exists()) await f.delete();
         } catch (_) {}
       },
-      readyToSave: (filePath, _, _) async {
+      readyToSave: (filePath, _, _, _) async {
         // Stop was already called; nothing to cancel — just remove the
         // stranded file the user never got around to saving.
         try {

@@ -506,6 +506,18 @@ abstract class AppLocalizations {
   /// **'{count, plural, one{{count} min left, then recording stops} other{{count} min left, then recording stops}}'**
   String recordMinutesLeft(int count);
 
+  /// No description provided for @recordInterruptedBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Recording paused by a call or another app. It resumes on its own, or tap to continue now.'**
+  String get recordInterruptedBanner;
+
+  /// No description provided for @recordStoppedEarly.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Recording stopped early: {count} min saved.} other{Recording stopped early: {count} min saved.}}'**
+  String recordStoppedEarly(int count);
+
   /// No description provided for @note.
   ///
   /// In en, this message translates to:

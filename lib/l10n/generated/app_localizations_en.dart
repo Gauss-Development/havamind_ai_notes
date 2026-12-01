@@ -245,6 +245,21 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get recordInterruptedBanner =>
+      'Recording paused by a call or another app. It resumes on its own, or tap to continue now.';
+
+  @override
+  String recordStoppedEarly(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Recording stopped early: $count min saved.',
+      one: 'Recording stopped early: $count min saved.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get note => 'Note';
 
   @override

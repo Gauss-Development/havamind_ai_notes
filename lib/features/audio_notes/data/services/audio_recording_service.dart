@@ -66,6 +66,15 @@ class AudioRecordingService {
         bitRate: 32000,
         sampleRate: 16000,
         numChannels: 1,
+        // A call pauses the take; the plugin resumes it when the call ends.
+        // On iOS this resume works even when the pause event never fired
+        // (the native pause() bails if AVAudioRecorder already stopped), so
+        // the meeting keeps recording instead of silently ending at a call.
+        // ponytail: on iOS that resume also fires after a call that came
+        // while the user had paused, with no event, so audio is captured
+        // while the UI says paused. Needs a plugin fix (resume only what
+        // the interruption paused) if it matters.
+        audioInterruption: AudioInterruptionMode.pauseResume,
         // Foreground service keeps the mic alive with the screen off or the
         // app in background (iOS relies on UIBackgroundModes audio).
         androidConfig: AndroidRecordConfig(
@@ -97,6 +106,10 @@ class AudioRecordingService {
   Future<void> cancelRecording() async {
     await _recorder.cancel();
   }
+
+  /// Native recorder states: pause/record/stop, including the ones the
+  /// platform causes on its own (call interruption, recorder failure).
+  Stream<RecordState> stateChanges() => _recorder.onStateChanged();
 
   /// Microphone level 0..1, sampled every [interval] while recording.
   /// Emits nothing while paused (the plugin stops polling), so a waveform
