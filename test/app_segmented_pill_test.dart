@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:sample/core/theme/obsidian_theme.dart';
 import 'package:sample/core/theme/obsidian_ui_tokens.dart';
 import 'package:sample/core/widgets/app_segmented_pill.dart';
+import 'package:sample/core/widgets/obsidian_floating_nav_bar.dart';
 
 void main() {
   Future<void> pump(
@@ -74,6 +75,77 @@ void main() {
 
     await tester.tap(find.text('Beta'));
     expect(taps, isEmpty);
+  });
+
+  testWidgets('disabled pill fades to half opacity, enabled stays opaque', (
+    tester,
+  ) async {
+    double opacity() => tester
+        .widget<AnimatedOpacity>(
+          find.descendant(
+            of: find.byType(AppSegmentedPill<String>),
+            matching: find.byType(AnimatedOpacity),
+          ),
+        )
+        .opacity;
+
+    await pump(
+      tester,
+      theme: buildObsidianTheme(),
+      selected: 'a',
+      onChanged: (_) {},
+      enabled: false,
+    );
+    expect(opacity(), 0.5);
+
+    await pump(
+      tester,
+      theme: buildObsidianTheme(),
+      selected: 'a',
+      onChanged: (_) {},
+    );
+    expect(opacity(), 1);
+  });
+
+  testWidgets('nav bar shows a visible label on every tab', (tester) async {
+    var index = 0;
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: buildObsidianLightTheme(),
+        home: StatefulBuilder(
+          builder: (context, setState) => Scaffold(
+            bottomNavigationBar: AppFloatingNavBar(
+              currentIndex: index,
+              onTap: (i) => setState(() => index = i),
+              items: const [
+                AppNavItem(
+                  icon: Icons.description_outlined,
+                  activeIcon: Icons.description_rounded,
+                  label: 'Meetings',
+                ),
+                AppNavItem(
+                  icon: Icons.favorite_border_rounded,
+                  activeIcon: Icons.favorite_rounded,
+                  label: 'Favorites',
+                ),
+                AppNavItem(
+                  icon: Icons.person_outline_rounded,
+                  activeIcon: Icons.person_rounded,
+                  label: 'Profile',
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+
+    for (final label in ['Meetings', 'Favorites', 'Profile']) {
+      expect(find.text(label), findsOneWidget);
+    }
+    await tester.tap(find.text('Profile'));
+    await tester.pumpAndSettle();
+    expect(index, 2);
   });
 
   testWidgets('icon segments are 48dp targets labelled for screen readers', (

@@ -234,8 +234,9 @@ ThemeData _buildTheme({
       ),
     ),
     filledButtonTheme: FilledButtonThemeData(
+      // No foregroundColor here: it would also paint FilledButton.tonal,
+      // which must keep onSecondaryContainer. Filled gets onPrimary.
       style: FilledButton.styleFrom(
-        foregroundColor: tokens.onPrimaryButton,
         minimumSize: const Size(0, AppTapTarget.minSize),
         padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
         shape: const StadiumBorder(),

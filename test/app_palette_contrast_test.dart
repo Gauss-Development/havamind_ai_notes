@@ -1,10 +1,13 @@
 import 'dart:convert';
 import 'dart:math' as math;
 
+import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sample/core/theme/app_palette.dart';
 import 'package:sample/core/theme/obsidian_theme.dart';
+import 'package:sample/core/theme/obsidian_ui_tokens.dart';
+import 'package:sample/core/widgets/app_card.dart';
 
 double _contrast(Color a, Color b) {
   final la = a.computeLuminance();
@@ -94,6 +97,37 @@ void main() {
           );
         }
       });
+    });
+  }
+
+  for (final (name, theme) in [
+    ('light', buildObsidianLightTheme()),
+    ('dark', buildObsidianTheme()),
+  ]) {
+    testWidgets('$name: AppCard stands off the page by at least 1.1:1', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: theme,
+          home: const Scaffold(body: AppCard(child: Text('card'))),
+        ),
+      );
+
+      final card = tester
+          .widget<Material>(
+            find
+                .descendant(
+                  of: find.byType(AppCard),
+                  matching: find.byType(Material),
+                )
+                .first,
+          )
+          .color!;
+      expect(
+        _contrast(card, theme.extension<AppTokens>()!.surface),
+        greaterThanOrEqualTo(1.1),
+      );
     });
   }
 

@@ -12,9 +12,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appTitle => 'Hava Mind';
 
   @override
-  String get signIn => 'Sign in with Google';
-
-  @override
   String get signInWithGoogle => 'Sign in with Google';
 
   @override
@@ -27,7 +24,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get signUp => 'Create account';
 
   @override
-  String get signInSubtitle => 'Sign in to save your notes and analysis.';
+  String get signInSubtitle =>
+      'Record your meetings. Summaries, decisions and action items write themselves.';
 
   @override
   String get email => 'Email';
@@ -61,16 +59,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get hidePassword => 'Hide password';
 
   @override
-  String get alreadyHaveAccount => 'Already have an account? Sign in';
-
-  @override
-  String get dontHaveAccount => 'Don\'t have an account? Create one';
-
-  @override
   String get home => 'Home';
 
   @override
   String get notes => 'Notes';
+
+  @override
+  String get navMeetings => 'Meetings';
 
   @override
   String get favorites => 'Favorites';
@@ -79,22 +74,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get profile => 'Profile';
 
   @override
-  String get newNote => 'New Note';
-
-  @override
   String get record => 'Record';
-
-  @override
-  String get noNotesYet => 'No notes yet';
-
-  @override
-  String get noNotesHint => 'Record a voice note and it will appear here.';
-
-  @override
-  String get recordFirstNote => 'Record your first note';
-
-  @override
-  String get recentNotes => 'Recent Notes';
 
   @override
   String notesCount(int count) {
@@ -136,9 +116,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noMatchesHint => 'Try a shorter phrase or check spelling.';
 
   @override
-  String get voiceMemo => 'Voice Memo';
-
-  @override
   String get readyToCapture => 'READY TO CAPTURE';
 
   @override
@@ -167,9 +144,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get finishRecording => 'Done';
-
-  @override
-  String get submitForAnalysis => 'Submit for analysis';
 
   @override
   String get transcribingAndAnalyzing => 'Transcribing & analyzing...';
@@ -237,11 +211,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'Couldn\'t upload the recording. Check your connection.';
 
   @override
-  String debriefAboutMinutes(int count) {
-    return 'About $count minutes is enough';
-  }
-
-  @override
   String get note => 'Note';
 
   @override
@@ -253,16 +222,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get delete => 'Delete';
-
-  @override
-  String get deleteLocalFile => 'Delete local file?';
-
-  @override
-  String get deleteLocalFileBody =>
-      'The audio will be removed from this device. The analysis will remain.';
-
-  @override
-  String get deleteFile => 'Delete file';
 
   @override
   String get summary => 'Summary';
@@ -296,15 +255,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get technicalComplexity => 'Technical Complexity';
-
-  @override
-  String get localAudioSaved => 'Local audio file saved on device';
-
-  @override
-  String get audioNotAvailable => 'Audio file not available';
-
-  @override
-  String get playbackError => 'Playback error';
 
   @override
   String get copyToClipboard => 'Copy to clipboard';
@@ -383,19 +333,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get themeModeSystem => 'System';
 
   @override
-  String get notifications => 'Notifications';
-
-  @override
-  String get smartAlertsOnly => 'Smart alerts only';
-
-  @override
   String get disabled => 'Disabled';
 
   @override
   String get language => 'Language';
-
-  @override
-  String get englishUs => 'English (US)';
 
   @override
   String get logOut => 'Log Out';
@@ -454,15 +395,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get earlier => 'EARLIER';
-
-  @override
-  String get goodMorning => 'Good morning';
-
-  @override
-  String get goodAfternoon => 'Good afternoon';
-
-  @override
-  String get goodEvening => 'Good evening';
 
   @override
   String get total => 'Total';
@@ -904,171 +836,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get continueRecording => 'Continue recording';
 
   @override
-  String get founderPitchGuideTitle => 'Founder pitch guide';
-
-  @override
-  String get founderPitchGuideSubtitle =>
-      'Speak freely — hit these points and we will turn your memo into a structured plan.';
-
-  @override
-  String get hideGuide => 'Hide guide';
-
-  @override
-  String get recordingGuideShowAllTopics => 'Show all topics';
-
-  @override
-  String get recordingGuideShowLess => 'Show less';
-
-  @override
-  String tryCoveringTitle(String title) {
-    return 'Try covering: $title';
-  }
-
-  @override
-  String get founderPromptProblemTitle => 'Problem';
-
-  @override
-  String get founderPromptProblemHint =>
-      'What pain are you solving, and for whom?';
-
-  @override
-  String get founderPromptAudienceTitle => 'Audience';
-
-  @override
-  String get founderPromptAudienceHint =>
-      'Who is your ideal customer or early adopter?';
-
-  @override
-  String get founderPromptSolutionTitle => 'Solution';
-
-  @override
-  String get founderPromptSolutionHint =>
-      'How does your product solve it differently?';
-
-  @override
-  String get founderPromptMonetizationTitle => 'Monetization';
-
-  @override
-  String get founderPromptMonetizationHint =>
-      'How will you make money — pricing or model?';
-
-  @override
-  String get founderPromptTractionTitle => 'Traction & next steps';
-
-  @override
-  String get founderPromptTractionHint =>
-      'What have you tried, and what is the immediate next move?';
-
-  @override
-  String get recordingTemplateFounderPitch => 'Founder pitch';
-
-  @override
-  String get recordingTemplateCustomerDiscovery => 'Customer discovery';
-
-  @override
-  String get recordingTemplateInvestorUpdate => 'Investor update';
-
-  @override
-  String get recordingOnboardingTitle => 'Before you record';
-
-  @override
-  String get recordingOnboardingSubtitle =>
-      'Pick a template and skim the prompts so your note lands with the right structure.';
-
-  @override
-  String get recordingOnboardingTemplateLabel => 'Recording type';
-
-  @override
-  String get recordingOnboardingContinue => 'Continue to recording';
-
-  @override
-  String get recordingOnboardingSkip => 'Skip';
-
-  @override
-  String get customerDiscoveryGuideTitle => 'Customer discovery guide';
-
-  @override
-  String get customerDiscoveryGuideSubtitle =>
-      'Debrief the call you just finished — about two minutes is enough. We will update what changed and who to talk to next.';
-
-  @override
-  String get customerDiscoveryPromptWorkflowTitle => 'Interview flow';
-
-  @override
-  String get customerDiscoveryPromptWorkflowHint =>
-      'Who did you talk to and what did you ask?';
-
-  @override
-  String get customerDiscoveryPromptPainTitle => 'Pain & urgency';
-
-  @override
-  String get customerDiscoveryPromptPainHint =>
-      'What problem came up, and how painful is it today?';
-
-  @override
-  String get customerDiscoveryPromptSubjectTitle => 'Who you spoke with';
-
-  @override
-  String get customerDiscoveryPromptSubjectHint =>
-      'Role, segment, or company type of the interviewee.';
-
-  @override
-  String get customerDiscoveryPromptInsightTitle => 'Key insight';
-
-  @override
-  String get customerDiscoveryPromptInsightHint =>
-      'What surprised you or changed your thinking?';
-
-  @override
-  String get customerDiscoveryPromptNextTitle => 'Next interviews';
-
-  @override
-  String get customerDiscoveryPromptNextHint =>
-      'Who else should you talk to, and what will you validate next?';
-
-  @override
-  String get investorUpdateGuideTitle => 'Investor update guide';
-
-  @override
-  String get investorUpdateGuideSubtitle =>
-      'Share progress honestly — we will turn your memo into a crisp update with metrics and asks.';
-
-  @override
-  String get investorUpdatePromptHighlightsTitle => 'Highlights';
-
-  @override
-  String get investorUpdatePromptHighlightsHint =>
-      'What shipped, closed, or moved the needle this period?';
-
-  @override
-  String get investorUpdatePromptMetricsTitle => 'Metrics';
-
-  @override
-  String get investorUpdatePromptMetricsHint =>
-      'Revenue, users, growth, burn — numbers you can share.';
-
-  @override
-  String get investorUpdatePromptProductTitle => 'Product';
-
-  @override
-  String get investorUpdatePromptProductHint =>
-      'What changed in the product or roadmap?';
-
-  @override
-  String get investorUpdatePromptChallengesTitle => 'Challenges';
-
-  @override
-  String get investorUpdatePromptChallengesHint =>
-      'Blockers, misses, or risks investors should know.';
-
-  @override
-  String get investorUpdatePromptAskTitle => 'The ask';
-
-  @override
-  String get investorUpdatePromptAskHint =>
-      'What help, intro, or decision do you need from investors?';
-
-  @override
   String get exportPlan => 'Export plan…';
 
   @override
@@ -1116,9 +883,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get versionChangesTitle => 'What changed';
-
-  @override
-  String get versionFieldUpdated => 'Updated';
 
   @override
   String get versionFieldNew => 'New';

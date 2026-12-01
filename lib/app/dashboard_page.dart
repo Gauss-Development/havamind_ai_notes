@@ -59,7 +59,7 @@ class _DashboardPageState extends State<DashboardPage> {
     AppNavItem(
       icon: Icons.description_outlined,
       activeIcon: Icons.description_rounded,
-      label: l10n.notes,
+      label: l10n.navMeetings,
     ),
     AppNavItem(
       icon: Icons.favorite_border_rounded,
