@@ -1,14 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:intl/intl.dart';
 import 'package:sample/core/theme/app_spacing.dart';
 import 'package:sample/core/theme/obsidian_ui_tokens.dart';
+import 'package:sample/core/widgets/app_bullet.dart';
+import 'package:sample/core/widgets/app_card.dart';
+import 'package:sample/core/widgets/app_section_card.dart';
 import 'package:sample/features/audio_notes/domain/entities/audio_note.dart';
 import 'package:sample/features/audio_notes/domain/entities/audio_note_transcript.dart';
 import 'package:sample/features/audio_notes/domain/entities/meeting_summary.dart';
 import 'package:sample/features/audio_notes/presentation/bloc/note_detail_bloc.dart';
 import 'package:sample/features/audio_notes/presentation/utils/meeting_share_formatter.dart';
-import 'package:sample/features/audio_notes/presentation/widgets/audio_note_duration_formatter.dart';
+import 'package:sample/features/audio_notes/presentation/utils/note_meta_format.dart';
 import 'package:sample/features/audio_notes/presentation/widgets/note_detail/note_meta_editing.dart';
 import 'package:sample/l10n/generated/app_localizations.dart';
 
@@ -28,16 +30,12 @@ class MeetingNoteView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final t = context.obsidian;
+    final t = context.appTokens;
     final theme = Theme.of(context);
     final l10n = AppLocalizations.of(context)!;
     final type = effectiveMeetingType(note, summary);
     final transcriptText = transcript?.transcriptText.trim() ?? '';
-    final meta = [
-      DateFormat.yMMMd(l10n.localeName).format(note.createdAt.toLocal()),
-      if (note.durationSeconds > 0)
-        AudioNoteDurationFormatter.mmSs(note.durationSeconds),
-    ].join(' · ');
+    final meta = formatNoteMeta(note, l10n);
     final bodyStyle = theme.textTheme.bodyLarge?.copyWith(
       height: 1.55,
       color: t.onSurfaceVariant,
@@ -87,43 +85,31 @@ class MeetingNoteView extends StatelessWidget {
         const SizedBox(height: AppSpacing.base),
         NoteTagsSection(noteId: note.id),
         if (summary.summary.isNotEmpty)
-          _Section(
-            title: l10n.meetingSummary,
-            children: [Text(summary.summary, style: bodyStyle)],
-          ),
+          _section(l10n.meetingSummary, [
+            Text(summary.summary, style: bodyStyle),
+          ]),
         if (summary.takeaways.isNotEmpty)
-          _Section(
-            title: l10n.meetingTakeaways,
-            children: [for (final s in summary.takeaways) _Bullet(s)],
-          ),
+          _section(l10n.meetingTakeaways, [
+            for (final s in summary.takeaways) AppBullet(s),
+          ]),
         if (summary.topics.isNotEmpty)
-          _Section(
-            title: l10n.meetingTopics,
-            children: [
-              for (var i = 0; i < summary.topics.length; i++) ...[
-                if (i > 0) const SizedBox(height: AppSpacing.md),
-                Text(
-                  '${i + 1}. ${summary.topics[i].title}',
-                  style: theme.textTheme.titleSmall,
-                ),
-                for (final p in summary.topics[i].items) _Bullet(p),
-              ],
+          _section(l10n.meetingTopics, [
+            for (var i = 0; i < summary.topics.length; i++) ...[
+              if (i > 0) const SizedBox(height: AppSpacing.md),
+              Text(
+                '${i + 1}. ${summary.topics[i].title}',
+                style: theme.textTheme.titleSmall,
+              ),
+              for (final p in summary.topics[i].items) AppBullet(p),
             ],
-          ),
+          ]),
         for (final block in summary.blocks)
           if (block.items.isNotEmpty)
-            _Section(
-              title: block.title,
-              children: [for (final s in block.items) _Bullet(s)],
-            ),
+            _section(block.title, [for (final s in block.items) AppBullet(s)]),
         if (transcriptText.isNotEmpty) ...[
           const SizedBox(height: AppSpacing.lg),
-          Container(
-            decoration: BoxDecoration(
-              color: t.surfaceContainerLow,
-              borderRadius: BorderRadius.circular(ObsidianUiTokens.roundXl),
-            ),
-            clipBehavior: Clip.antiAlias,
+          AppCard(
+            padding: EdgeInsets.zero,
             child: ExpansionTile(
               title: Text(
                 l10n.meetingTranscript,
@@ -144,6 +130,12 @@ class MeetingNoteView extends StatelessWidget {
       ],
     );
   }
+
+  /// Spaced [AppSectionCard] for one summary section.
+  static Widget _section(String eyebrow, List<Widget> children) => Padding(
+    padding: const EdgeInsets.only(top: AppSpacing.lg),
+    child: AppSectionCard(eyebrow: eyebrow, children: children),
+  );
 
   Future<void> _pickType(BuildContext context, MeetingType current) async {
     final l10n = AppLocalizations.of(context)!;
@@ -179,65 +171,5 @@ class MeetingNoteView extends StatelessWidget {
         NoteDetailEvent.meetingTypeChangeRequested(picked),
       );
     }
-  }
-}
-
-class _Section extends StatelessWidget {
-  const _Section({required this.title, required this.children});
-
-  final String title;
-  final List<Widget> children;
-
-  @override
-  Widget build(BuildContext context) {
-    final t = context.obsidian;
-    final theme = Theme.of(context);
-
-    return Container(
-      margin: const EdgeInsets.only(top: AppSpacing.lg),
-      padding: const EdgeInsets.all(AppSpacing.base),
-      decoration: BoxDecoration(
-        color: t.surfaceContainerLow,
-        borderRadius: BorderRadius.circular(ObsidianUiTokens.roundXl),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          if (title.isNotEmpty) ...[
-            Text(
-              title,
-              style: theme.textTheme.labelSmall?.copyWith(color: t.primary),
-            ),
-            const SizedBox(height: AppSpacing.sm),
-          ],
-          ...children,
-        ],
-      ),
-    );
-  }
-}
-
-class _Bullet extends StatelessWidget {
-  const _Bullet(this.text);
-
-  final String text;
-
-  @override
-  Widget build(BuildContext context) {
-    final t = context.obsidian;
-    final style = Theme.of(
-      context,
-    ).textTheme.bodyMedium?.copyWith(height: 1.5, color: t.onSurfaceVariant);
-
-    return Padding(
-      padding: const EdgeInsets.only(top: AppSpacing.xs),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text('•  ', style: style?.copyWith(color: t.primary)),
-          Expanded(child: Text(text, style: style)),
-        ],
-      ),
-    );
   }
 }

@@ -472,6 +472,12 @@ class AppLocalizationsRu extends AppLocalizations {
   String get addTag => 'Добавить тег';
 
   @override
+  String get notesFavoriteAdd => 'Добавить в избранное';
+
+  @override
+  String get notesFavoriteRemove => 'Убрать из избранного';
+
+  @override
   String get paywallTitle => 'Живой тезис. Не ещё одна заметка';
 
   @override

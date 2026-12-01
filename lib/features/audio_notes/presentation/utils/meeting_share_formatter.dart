@@ -1,7 +1,6 @@
-import 'package:intl/intl.dart';
 import 'package:sample/features/audio_notes/domain/entities/audio_note.dart';
 import 'package:sample/features/audio_notes/domain/entities/meeting_summary.dart';
-import 'package:sample/features/audio_notes/presentation/widgets/audio_note_duration_formatter.dart';
+import 'package:sample/features/audio_notes/presentation/utils/note_meta_format.dart';
 import 'package:sample/l10n/generated/app_localizations.dart';
 
 String meetingTypeLabel(AppLocalizations l10n, MeetingType type) =>
@@ -27,12 +26,11 @@ class MeetingShareFormatter {
     required MeetingSummary summary,
     required AppLocalizations l10n,
   }) {
-    final meta = [
-      meetingTypeLabel(l10n, effectiveMeetingType(note, summary)),
-      DateFormat.yMMMd(l10n.localeName).format(note.createdAt.toLocal()),
-      if (note.durationSeconds > 0)
-        AudioNoteDurationFormatter.mmSs(note.durationSeconds),
-    ].join(' · ');
+    final meta = formatNoteMeta(
+      note,
+      l10n,
+      type: effectiveMeetingType(note, summary),
+    );
 
     final sections = <String>[
       '${note.title}\n$meta',

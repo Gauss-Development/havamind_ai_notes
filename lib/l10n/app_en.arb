@@ -175,6 +175,8 @@
   "statusReady": "Ready",
   "statusFailed": "Failed",
   "addTag": "Add tag",
+  "notesFavoriteAdd": "Add to favorites",
+  "notesFavoriteRemove": "Remove from favorites",
   "paywallTitle": "A living thesis, not another note",
   "paywallSubtitle": "Debrief the call you just finished. See what changed, what is still a bet, and who to talk to next.",
   "paywallLimitReachedTitle": "You've used all your minutes",

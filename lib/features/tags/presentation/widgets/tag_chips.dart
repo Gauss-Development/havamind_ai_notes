@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:sample/core/theme/app_spacing.dart';
 import 'package:sample/core/theme/obsidian_ui_tokens.dart';
 import 'package:sample/features/tags/domain/entities/note_tag.dart';
+import 'package:sample/l10n/generated/app_localizations.dart';
 
 /// Displays a horizontal list of tag chips with optional selection.
 class TagChips extends StatelessWidget {
@@ -20,7 +21,7 @@ class TagChips extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final t = context.obsidian;
+    final t = context.appTokens;
     final theme = Theme.of(context);
 
     return SingleChildScrollView(
@@ -33,7 +34,7 @@ class TagChips extends StatelessWidget {
               child: ActionChip(
                 avatar: Icon(Icons.add, size: 16, color: t.primary),
                 label: Text(
-                  'Add tag',
+                  AppLocalizations.of(context)!.addTag,
                   style: theme.textTheme.labelMedium?.copyWith(
                     color: t.primary,
                   ),
@@ -53,7 +54,7 @@ class TagChips extends StatelessWidget {
                 selectedColor: t.primaryContainer,
                 checkmarkColor: t.primary,
                 backgroundColor: t.surfaceContainerLowest,
-                side: BorderSide(color: t.ghostBorder(0.12)),
+                side: BorderSide.none,
                 labelStyle: theme.textTheme.labelMedium,
               ),
             ),

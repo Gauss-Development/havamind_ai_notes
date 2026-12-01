@@ -47,7 +47,7 @@ void main() {
 
     expect(text, '''
 Weekly sync
-Work meeting · Nov 29, 2026 · 12:34
+Work meeting · Nov 29, 2026 10:00 · 12:34
 
 Summary
 Team agreed on the release date.
@@ -73,6 +73,9 @@ Decisions
       l10n: l10n,
     );
 
-    expect(text, 'Weekly sync\nOther · Nov 29, 2026\n\nSummary\nQuick chat.');
+    expect(
+      text,
+      'Weekly sync\nOther · Nov 29, 2026 10:00\n\nSummary\nQuick chat.',
+    );
   });
 }

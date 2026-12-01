@@ -89,7 +89,8 @@ class AudioNotesListBloc
       return;
     }
 
-    emit(current.copyWith(isLoadingMore: true));
+    final loading = current.copyWith(isLoadingMore: true);
+    emit(loading);
     final tagFilter = _activeTagIds.isNotEmpty ? _activeTagIds : null;
     final result = await _listAudioNotes(
       ListAudioNotesParams(
@@ -98,15 +99,19 @@ class AudioNotesListBloc
         tagIds: tagFilter,
       ),
     );
-    result.fold(
-      (f) => emit(current.copyWith(isLoadingMore: false)),
-      (newNotes) => emit(
+    // A refresh or filter change landed meanwhile: this page is stale.
+    if (!identical(state, loading)) return;
+    result.fold((f) => emit(current), (newNotes) {
+      // Offset paging shifts when a note is added on top, so the next page
+      // can repeat the last row of the previous one.
+      final seen = {for (final n in current.notes) n.id};
+      emit(
         AudioNotesListState.loaded([
           ...current.notes,
-          ...newNotes,
+          ...newNotes.where((n) => seen.add(n.id)),
         ], hasReachedEnd: newNotes.length < _pageSize),
-      ),
-    );
+      );
+    });
   }
 
   Future<void> _onTagFilterChanged(
