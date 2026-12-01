@@ -461,8 +461,20 @@ abstract class AppLocalizations {
   /// No description provided for @maxMinutes.
   ///
   /// In en, this message translates to:
-  /// **'Max {count} minutes'**
+  /// **'{count, plural, one{Max {count} minute} other{Max {count} minutes}}'**
   String maxMinutes(int count);
+
+  /// No description provided for @recordNotificationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Recording a meeting'**
+  String get recordNotificationTitle;
+
+  /// No description provided for @recordNotificationContent.
+  ///
+  /// In en, this message translates to:
+  /// **'Recording continues while the screen is off.'**
+  String get recordNotificationContent;
 
   /// No description provided for @debriefAboutMinutes.
   ///

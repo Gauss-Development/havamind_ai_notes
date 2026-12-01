@@ -197,8 +197,21 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String maxMinutes(int count) {
-    return 'Max $count minutes';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Max $count minutes',
+      one: 'Max $count minute',
+    );
+    return '$_temp0';
   }
+
+  @override
+  String get recordNotificationTitle => 'Recording a meeting';
+
+  @override
+  String get recordNotificationContent =>
+      'Recording continues while the screen is off.';
 
   @override
   String debriefAboutMinutes(int count) {

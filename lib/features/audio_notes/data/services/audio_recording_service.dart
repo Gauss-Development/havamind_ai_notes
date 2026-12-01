@@ -1,7 +1,9 @@
 import 'dart:io';
+import 'dart:ui' show Locale, PlatformDispatcher;
 
 import 'package:path_provider/path_provider.dart';
 import 'package:record/record.dart';
+import 'package:sample/l10n/generated/app_localizations.dart';
 import 'package:uuid/uuid.dart';
 
 const _uuid = Uuid();
@@ -40,14 +42,30 @@ class AudioRecordingService {
         'Finish or cancel that recording before starting a new one.',
       );
     }
+    // No BuildContext here: resolve strings like MaterialApp does (system
+    // locale, English when unsupported).
+    final locale = PlatformDispatcher.instance.locale;
+    final l10n = lookupAppLocalizations(
+      AppLocalizations.delegate.isSupported(locale)
+          ? locale
+          : const Locale('en'),
+    );
     await _recorder.start(
       // Speech-grade mono: ~14 MB/h keeps a 90-min meeting under the 25 MB
       // transcription limit (default 128 kbps stereo hits it at ~27 min).
-      const RecordConfig(
+      RecordConfig(
         encoder: AudioEncoder.aacLc,
         bitRate: 32000,
         sampleRate: 16000,
         numChannels: 1,
+        // Foreground service keeps the mic alive with the screen off or the
+        // app in background (iOS relies on UIBackgroundModes audio).
+        androidConfig: AndroidRecordConfig(
+          service: AndroidService(
+            title: l10n.recordNotificationTitle,
+            content: l10n.recordNotificationContent,
+          ),
+        ),
       ),
       path: path,
     );

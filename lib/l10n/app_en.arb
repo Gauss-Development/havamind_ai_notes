@@ -75,12 +75,14 @@
   "done": "DONE",
   "limitReached": "LIMIT REACHED",
   "refine": "Refine",
-  "maxMinutes": "Max {count} minutes",
+  "maxMinutes": "{count, plural, one{Max {count} minute} other{Max {count} minutes}}",
   "@maxMinutes": {
     "placeholders": {
       "count": { "type": "int" }
     }
   },
+  "recordNotificationTitle": "Recording a meeting",
+  "recordNotificationContent": "Recording continues while the screen is off.",
   "debriefAboutMinutes": "About {count} minutes is enough",
   "@debriefAboutMinutes": {
     "placeholders": {

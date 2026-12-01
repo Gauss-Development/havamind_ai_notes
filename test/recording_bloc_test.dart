@@ -77,6 +77,63 @@ void main() {
     getCurrentUsage: getCurrentUsage,
   );
 
+  UsageInfo usageLeft(
+    int remainingSeconds, {
+    int limit = kFreeMonthlyLimitSeconds,
+  }) => UsageInfo(
+    usedSeconds: limit - remainingSeconds,
+    limitSeconds: limit,
+    tier: SubscriptionTier.free,
+    periodStart: DateTime.utc(2026),
+    periodEnd: DateTime.utc(2026, 2),
+  );
+
+  group('opened loads the real maximum for the idle hint', () {
+    test('quota left under 90 min caps maxSeconds', () async {
+      when(
+        () => getCurrentUsage(any()),
+      ).thenAnswer((_) async => Right(usageLeft(1800)));
+      final bloc = buildBloc()..add(const RecordingEvent.opened());
+      await expectLater(
+        bloc.stream,
+        emits(const RecordingState.idle(maxSeconds: 1800)),
+      );
+      expect(bloc.maxSeconds, 1800);
+      await bloc.close();
+    });
+
+    test('quota left over 90 min keeps the recorder cap', () async {
+      when(
+        () => getCurrentUsage(any()),
+      ).thenAnswer((_) async => Right(usageLeft(20 * 3600, limit: 30 * 3600)));
+      final bloc = buildBloc()..add(const RecordingEvent.opened());
+      await bloc.stream.first.timeout(
+        const Duration(milliseconds: 200),
+        onTimeout: () => bloc.state,
+      );
+      expect(
+        bloc.state,
+        const RecordingState.idle(maxSeconds: kMaxRecordingDurationSeconds),
+      );
+      await bloc.close();
+    });
+
+    test('exhausted quota shows the paywall like start does', () async {
+      when(
+        () => getCurrentUsage(any()),
+      ).thenAnswer((_) async => Right(usageLeft(0)));
+      final bloc = buildBloc()..add(const RecordingEvent.opened());
+      await expectLater(
+        bloc.stream,
+        emitsInOrder(const [
+          RecordingState.limitReached(),
+          RecordingState.idle(maxSeconds: 0),
+        ]),
+      );
+      await bloc.close();
+    });
+  });
+
   test('start enters recording (not paused)', () async {
     final bloc = buildBloc();
     bloc.add(const RecordingEvent.startPressed());

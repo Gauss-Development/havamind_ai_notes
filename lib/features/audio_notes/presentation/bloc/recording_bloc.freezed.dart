@@ -19,6 +19,7 @@ final _privateConstructorUsedError = UnsupportedError(
 mixin _$RecordingEvent {
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
+    required TResult Function() opened,
     required TResult Function() startPressed,
     required TResult Function() pausePressed,
     required TResult Function() resumePressed,
@@ -30,6 +31,7 @@ mixin _$RecordingEvent {
   }) => throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function()? opened,
     TResult? Function()? startPressed,
     TResult? Function()? pausePressed,
     TResult? Function()? resumePressed,
@@ -41,6 +43,7 @@ mixin _$RecordingEvent {
   }) => throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
+    TResult Function()? opened,
     TResult Function()? startPressed,
     TResult Function()? pausePressed,
     TResult Function()? resumePressed,
@@ -53,6 +56,7 @@ mixin _$RecordingEvent {
   }) => throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult map<TResult extends Object?>({
+    required TResult Function(_Opened value) opened,
     required TResult Function(_StartPressed value) startPressed,
     required TResult Function(_PausePressed value) pausePressed,
     required TResult Function(_ResumePressed value) resumePressed,
@@ -64,6 +68,7 @@ mixin _$RecordingEvent {
   }) => throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(_Opened value)? opened,
     TResult? Function(_StartPressed value)? startPressed,
     TResult? Function(_PausePressed value)? pausePressed,
     TResult? Function(_ResumePressed value)? resumePressed,
@@ -75,6 +80,7 @@ mixin _$RecordingEvent {
   }) => throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
+    TResult Function(_Opened value)? opened,
     TResult Function(_StartPressed value)? startPressed,
     TResult Function(_PausePressed value)? pausePressed,
     TResult Function(_ResumePressed value)? resumePressed,
@@ -107,6 +113,155 @@ class _$RecordingEventCopyWithImpl<$Res, $Val extends RecordingEvent>
 
   /// Create a copy of RecordingEvent
   /// with the given fields replaced by the non-null parameter values.
+}
+
+/// @nodoc
+abstract class _$$OpenedImplCopyWith<$Res> {
+  factory _$$OpenedImplCopyWith(
+    _$OpenedImpl value,
+    $Res Function(_$OpenedImpl) then,
+  ) = __$$OpenedImplCopyWithImpl<$Res>;
+}
+
+/// @nodoc
+class __$$OpenedImplCopyWithImpl<$Res>
+    extends _$RecordingEventCopyWithImpl<$Res, _$OpenedImpl>
+    implements _$$OpenedImplCopyWith<$Res> {
+  __$$OpenedImplCopyWithImpl(
+    _$OpenedImpl _value,
+    $Res Function(_$OpenedImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of RecordingEvent
+  /// with the given fields replaced by the non-null parameter values.
+}
+
+/// @nodoc
+
+class _$OpenedImpl implements _Opened {
+  const _$OpenedImpl();
+
+  @override
+  String toString() {
+    return 'RecordingEvent.opened()';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType && other is _$OpenedImpl);
+  }
+
+  @override
+  int get hashCode => runtimeType.hashCode;
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function() opened,
+    required TResult Function() startPressed,
+    required TResult Function() pausePressed,
+    required TResult Function() resumePressed,
+    required TResult Function() stopPressed,
+    required TResult Function() cancelPressed,
+    required TResult Function() savePressed,
+    required TResult Function() tick,
+    required TResult Function(String templateId) templateSelected,
+  }) {
+    return opened();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function()? opened,
+    TResult? Function()? startPressed,
+    TResult? Function()? pausePressed,
+    TResult? Function()? resumePressed,
+    TResult? Function()? stopPressed,
+    TResult? Function()? cancelPressed,
+    TResult? Function()? savePressed,
+    TResult? Function()? tick,
+    TResult? Function(String templateId)? templateSelected,
+  }) {
+    return opened?.call();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function()? opened,
+    TResult Function()? startPressed,
+    TResult Function()? pausePressed,
+    TResult Function()? resumePressed,
+    TResult Function()? stopPressed,
+    TResult Function()? cancelPressed,
+    TResult Function()? savePressed,
+    TResult Function()? tick,
+    TResult Function(String templateId)? templateSelected,
+    required TResult orElse(),
+  }) {
+    if (opened != null) {
+      return opened();
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(_Opened value) opened,
+    required TResult Function(_StartPressed value) startPressed,
+    required TResult Function(_PausePressed value) pausePressed,
+    required TResult Function(_ResumePressed value) resumePressed,
+    required TResult Function(_StopPressed value) stopPressed,
+    required TResult Function(_CancelPressed value) cancelPressed,
+    required TResult Function(_SavePressed value) savePressed,
+    required TResult Function(_Tick value) tick,
+    required TResult Function(_TemplateSelected value) templateSelected,
+  }) {
+    return opened(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(_Opened value)? opened,
+    TResult? Function(_StartPressed value)? startPressed,
+    TResult? Function(_PausePressed value)? pausePressed,
+    TResult? Function(_ResumePressed value)? resumePressed,
+    TResult? Function(_StopPressed value)? stopPressed,
+    TResult? Function(_CancelPressed value)? cancelPressed,
+    TResult? Function(_SavePressed value)? savePressed,
+    TResult? Function(_Tick value)? tick,
+    TResult? Function(_TemplateSelected value)? templateSelected,
+  }) {
+    return opened?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(_Opened value)? opened,
+    TResult Function(_StartPressed value)? startPressed,
+    TResult Function(_PausePressed value)? pausePressed,
+    TResult Function(_ResumePressed value)? resumePressed,
+    TResult Function(_StopPressed value)? stopPressed,
+    TResult Function(_CancelPressed value)? cancelPressed,
+    TResult Function(_SavePressed value)? savePressed,
+    TResult Function(_Tick value)? tick,
+    TResult Function(_TemplateSelected value)? templateSelected,
+    required TResult orElse(),
+  }) {
+    if (opened != null) {
+      return opened(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class _Opened implements RecordingEvent {
+  const factory _Opened() = _$OpenedImpl;
 }
 
 /// @nodoc
@@ -152,6 +307,7 @@ class _$StartPressedImpl implements _StartPressed {
   @override
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
+    required TResult Function() opened,
     required TResult Function() startPressed,
     required TResult Function() pausePressed,
     required TResult Function() resumePressed,
@@ -167,6 +323,7 @@ class _$StartPressedImpl implements _StartPressed {
   @override
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function()? opened,
     TResult? Function()? startPressed,
     TResult? Function()? pausePressed,
     TResult? Function()? resumePressed,
@@ -182,6 +339,7 @@ class _$StartPressedImpl implements _StartPressed {
   @override
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
+    TResult Function()? opened,
     TResult Function()? startPressed,
     TResult Function()? pausePressed,
     TResult Function()? resumePressed,
@@ -201,6 +359,7 @@ class _$StartPressedImpl implements _StartPressed {
   @override
   @optionalTypeArgs
   TResult map<TResult extends Object?>({
+    required TResult Function(_Opened value) opened,
     required TResult Function(_StartPressed value) startPressed,
     required TResult Function(_PausePressed value) pausePressed,
     required TResult Function(_ResumePressed value) resumePressed,
@@ -216,6 +375,7 @@ class _$StartPressedImpl implements _StartPressed {
   @override
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(_Opened value)? opened,
     TResult? Function(_StartPressed value)? startPressed,
     TResult? Function(_PausePressed value)? pausePressed,
     TResult? Function(_ResumePressed value)? resumePressed,
@@ -231,6 +391,7 @@ class _$StartPressedImpl implements _StartPressed {
   @override
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
+    TResult Function(_Opened value)? opened,
     TResult Function(_StartPressed value)? startPressed,
     TResult Function(_PausePressed value)? pausePressed,
     TResult Function(_ResumePressed value)? resumePressed,
@@ -295,6 +456,7 @@ class _$PausePressedImpl implements _PausePressed {
   @override
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
+    required TResult Function() opened,
     required TResult Function() startPressed,
     required TResult Function() pausePressed,
     required TResult Function() resumePressed,
@@ -310,6 +472,7 @@ class _$PausePressedImpl implements _PausePressed {
   @override
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function()? opened,
     TResult? Function()? startPressed,
     TResult? Function()? pausePressed,
     TResult? Function()? resumePressed,
@@ -325,6 +488,7 @@ class _$PausePressedImpl implements _PausePressed {
   @override
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
+    TResult Function()? opened,
     TResult Function()? startPressed,
     TResult Function()? pausePressed,
     TResult Function()? resumePressed,
@@ -344,6 +508,7 @@ class _$PausePressedImpl implements _PausePressed {
   @override
   @optionalTypeArgs
   TResult map<TResult extends Object?>({
+    required TResult Function(_Opened value) opened,
     required TResult Function(_StartPressed value) startPressed,
     required TResult Function(_PausePressed value) pausePressed,
     required TResult Function(_ResumePressed value) resumePressed,
@@ -359,6 +524,7 @@ class _$PausePressedImpl implements _PausePressed {
   @override
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(_Opened value)? opened,
     TResult? Function(_StartPressed value)? startPressed,
     TResult? Function(_PausePressed value)? pausePressed,
     TResult? Function(_ResumePressed value)? resumePressed,
@@ -374,6 +540,7 @@ class _$PausePressedImpl implements _PausePressed {
   @override
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
+    TResult Function(_Opened value)? opened,
     TResult Function(_StartPressed value)? startPressed,
     TResult Function(_PausePressed value)? pausePressed,
     TResult Function(_ResumePressed value)? resumePressed,
@@ -438,6 +605,7 @@ class _$ResumePressedImpl implements _ResumePressed {
   @override
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
+    required TResult Function() opened,
     required TResult Function() startPressed,
     required TResult Function() pausePressed,
     required TResult Function() resumePressed,
@@ -453,6 +621,7 @@ class _$ResumePressedImpl implements _ResumePressed {
   @override
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function()? opened,
     TResult? Function()? startPressed,
     TResult? Function()? pausePressed,
     TResult? Function()? resumePressed,
@@ -468,6 +637,7 @@ class _$ResumePressedImpl implements _ResumePressed {
   @override
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
+    TResult Function()? opened,
     TResult Function()? startPressed,
     TResult Function()? pausePressed,
     TResult Function()? resumePressed,
@@ -487,6 +657,7 @@ class _$ResumePressedImpl implements _ResumePressed {
   @override
   @optionalTypeArgs
   TResult map<TResult extends Object?>({
+    required TResult Function(_Opened value) opened,
     required TResult Function(_StartPressed value) startPressed,
     required TResult Function(_PausePressed value) pausePressed,
     required TResult Function(_ResumePressed value) resumePressed,
@@ -502,6 +673,7 @@ class _$ResumePressedImpl implements _ResumePressed {
   @override
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(_Opened value)? opened,
     TResult? Function(_StartPressed value)? startPressed,
     TResult? Function(_PausePressed value)? pausePressed,
     TResult? Function(_ResumePressed value)? resumePressed,
@@ -517,6 +689,7 @@ class _$ResumePressedImpl implements _ResumePressed {
   @override
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
+    TResult Function(_Opened value)? opened,
     TResult Function(_StartPressed value)? startPressed,
     TResult Function(_PausePressed value)? pausePressed,
     TResult Function(_ResumePressed value)? resumePressed,
@@ -581,6 +754,7 @@ class _$StopPressedImpl implements _StopPressed {
   @override
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
+    required TResult Function() opened,
     required TResult Function() startPressed,
     required TResult Function() pausePressed,
     required TResult Function() resumePressed,
@@ -596,6 +770,7 @@ class _$StopPressedImpl implements _StopPressed {
   @override
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function()? opened,
     TResult? Function()? startPressed,
     TResult? Function()? pausePressed,
     TResult? Function()? resumePressed,
@@ -611,6 +786,7 @@ class _$StopPressedImpl implements _StopPressed {
   @override
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
+    TResult Function()? opened,
     TResult Function()? startPressed,
     TResult Function()? pausePressed,
     TResult Function()? resumePressed,
@@ -630,6 +806,7 @@ class _$StopPressedImpl implements _StopPressed {
   @override
   @optionalTypeArgs
   TResult map<TResult extends Object?>({
+    required TResult Function(_Opened value) opened,
     required TResult Function(_StartPressed value) startPressed,
     required TResult Function(_PausePressed value) pausePressed,
     required TResult Function(_ResumePressed value) resumePressed,
@@ -645,6 +822,7 @@ class _$StopPressedImpl implements _StopPressed {
   @override
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(_Opened value)? opened,
     TResult? Function(_StartPressed value)? startPressed,
     TResult? Function(_PausePressed value)? pausePressed,
     TResult? Function(_ResumePressed value)? resumePressed,
@@ -660,6 +838,7 @@ class _$StopPressedImpl implements _StopPressed {
   @override
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
+    TResult Function(_Opened value)? opened,
     TResult Function(_StartPressed value)? startPressed,
     TResult Function(_PausePressed value)? pausePressed,
     TResult Function(_ResumePressed value)? resumePressed,
@@ -724,6 +903,7 @@ class _$CancelPressedImpl implements _CancelPressed {
   @override
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
+    required TResult Function() opened,
     required TResult Function() startPressed,
     required TResult Function() pausePressed,
     required TResult Function() resumePressed,
@@ -739,6 +919,7 @@ class _$CancelPressedImpl implements _CancelPressed {
   @override
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function()? opened,
     TResult? Function()? startPressed,
     TResult? Function()? pausePressed,
     TResult? Function()? resumePressed,
@@ -754,6 +935,7 @@ class _$CancelPressedImpl implements _CancelPressed {
   @override
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
+    TResult Function()? opened,
     TResult Function()? startPressed,
     TResult Function()? pausePressed,
     TResult Function()? resumePressed,
@@ -773,6 +955,7 @@ class _$CancelPressedImpl implements _CancelPressed {
   @override
   @optionalTypeArgs
   TResult map<TResult extends Object?>({
+    required TResult Function(_Opened value) opened,
     required TResult Function(_StartPressed value) startPressed,
     required TResult Function(_PausePressed value) pausePressed,
     required TResult Function(_ResumePressed value) resumePressed,
@@ -788,6 +971,7 @@ class _$CancelPressedImpl implements _CancelPressed {
   @override
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(_Opened value)? opened,
     TResult? Function(_StartPressed value)? startPressed,
     TResult? Function(_PausePressed value)? pausePressed,
     TResult? Function(_ResumePressed value)? resumePressed,
@@ -803,6 +987,7 @@ class _$CancelPressedImpl implements _CancelPressed {
   @override
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
+    TResult Function(_Opened value)? opened,
     TResult Function(_StartPressed value)? startPressed,
     TResult Function(_PausePressed value)? pausePressed,
     TResult Function(_ResumePressed value)? resumePressed,
@@ -867,6 +1052,7 @@ class _$SavePressedImpl implements _SavePressed {
   @override
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
+    required TResult Function() opened,
     required TResult Function() startPressed,
     required TResult Function() pausePressed,
     required TResult Function() resumePressed,
@@ -882,6 +1068,7 @@ class _$SavePressedImpl implements _SavePressed {
   @override
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function()? opened,
     TResult? Function()? startPressed,
     TResult? Function()? pausePressed,
     TResult? Function()? resumePressed,
@@ -897,6 +1084,7 @@ class _$SavePressedImpl implements _SavePressed {
   @override
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
+    TResult Function()? opened,
     TResult Function()? startPressed,
     TResult Function()? pausePressed,
     TResult Function()? resumePressed,
@@ -916,6 +1104,7 @@ class _$SavePressedImpl implements _SavePressed {
   @override
   @optionalTypeArgs
   TResult map<TResult extends Object?>({
+    required TResult Function(_Opened value) opened,
     required TResult Function(_StartPressed value) startPressed,
     required TResult Function(_PausePressed value) pausePressed,
     required TResult Function(_ResumePressed value) resumePressed,
@@ -931,6 +1120,7 @@ class _$SavePressedImpl implements _SavePressed {
   @override
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(_Opened value)? opened,
     TResult? Function(_StartPressed value)? startPressed,
     TResult? Function(_PausePressed value)? pausePressed,
     TResult? Function(_ResumePressed value)? resumePressed,
@@ -946,6 +1136,7 @@ class _$SavePressedImpl implements _SavePressed {
   @override
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
+    TResult Function(_Opened value)? opened,
     TResult Function(_StartPressed value)? startPressed,
     TResult Function(_PausePressed value)? pausePressed,
     TResult Function(_ResumePressed value)? resumePressed,
@@ -1008,6 +1199,7 @@ class _$TickImpl implements _Tick {
   @override
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
+    required TResult Function() opened,
     required TResult Function() startPressed,
     required TResult Function() pausePressed,
     required TResult Function() resumePressed,
@@ -1023,6 +1215,7 @@ class _$TickImpl implements _Tick {
   @override
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function()? opened,
     TResult? Function()? startPressed,
     TResult? Function()? pausePressed,
     TResult? Function()? resumePressed,
@@ -1038,6 +1231,7 @@ class _$TickImpl implements _Tick {
   @override
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
+    TResult Function()? opened,
     TResult Function()? startPressed,
     TResult Function()? pausePressed,
     TResult Function()? resumePressed,
@@ -1057,6 +1251,7 @@ class _$TickImpl implements _Tick {
   @override
   @optionalTypeArgs
   TResult map<TResult extends Object?>({
+    required TResult Function(_Opened value) opened,
     required TResult Function(_StartPressed value) startPressed,
     required TResult Function(_PausePressed value) pausePressed,
     required TResult Function(_ResumePressed value) resumePressed,
@@ -1072,6 +1267,7 @@ class _$TickImpl implements _Tick {
   @override
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(_Opened value)? opened,
     TResult? Function(_StartPressed value)? startPressed,
     TResult? Function(_PausePressed value)? pausePressed,
     TResult? Function(_ResumePressed value)? resumePressed,
@@ -1087,6 +1283,7 @@ class _$TickImpl implements _Tick {
   @override
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
+    TResult Function(_Opened value)? opened,
     TResult Function(_StartPressed value)? startPressed,
     TResult Function(_PausePressed value)? pausePressed,
     TResult Function(_ResumePressed value)? resumePressed,
@@ -1182,6 +1379,7 @@ class _$TemplateSelectedImpl implements _TemplateSelected {
   @override
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
+    required TResult Function() opened,
     required TResult Function() startPressed,
     required TResult Function() pausePressed,
     required TResult Function() resumePressed,
@@ -1197,6 +1395,7 @@ class _$TemplateSelectedImpl implements _TemplateSelected {
   @override
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function()? opened,
     TResult? Function()? startPressed,
     TResult? Function()? pausePressed,
     TResult? Function()? resumePressed,
@@ -1212,6 +1411,7 @@ class _$TemplateSelectedImpl implements _TemplateSelected {
   @override
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
+    TResult Function()? opened,
     TResult Function()? startPressed,
     TResult Function()? pausePressed,
     TResult Function()? resumePressed,
@@ -1231,6 +1431,7 @@ class _$TemplateSelectedImpl implements _TemplateSelected {
   @override
   @optionalTypeArgs
   TResult map<TResult extends Object?>({
+    required TResult Function(_Opened value) opened,
     required TResult Function(_StartPressed value) startPressed,
     required TResult Function(_PausePressed value) pausePressed,
     required TResult Function(_ResumePressed value) resumePressed,
@@ -1246,6 +1447,7 @@ class _$TemplateSelectedImpl implements _TemplateSelected {
   @override
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(_Opened value)? opened,
     TResult? Function(_StartPressed value)? startPressed,
     TResult? Function(_PausePressed value)? pausePressed,
     TResult? Function(_ResumePressed value)? resumePressed,
@@ -1261,6 +1463,7 @@ class _$TemplateSelectedImpl implements _TemplateSelected {
   @override
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
+    TResult Function(_Opened value)? opened,
     TResult Function(_StartPressed value)? startPressed,
     TResult Function(_PausePressed value)? pausePressed,
     TResult Function(_ResumePressed value)? resumePressed,
@@ -1295,7 +1498,7 @@ abstract class _TemplateSelected implements RecordingEvent {
 mixin _$RecordingState {
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
-    required TResult Function(String templateId) idle,
+    required TResult Function(String templateId, int maxSeconds) idle,
     required TResult Function(
       int elapsedSeconds,
       String filePath,
@@ -1310,7 +1513,7 @@ mixin _$RecordingState {
   }) => throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function(String templateId)? idle,
+    TResult? Function(String templateId, int maxSeconds)? idle,
     TResult? Function(int elapsedSeconds, String filePath, bool isPaused)?
     recording,
     TResult? Function(String filePath, int durationSeconds)? readyToSave,
@@ -1321,7 +1524,7 @@ mixin _$RecordingState {
   }) => throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
-    TResult Function(String templateId)? idle,
+    TResult Function(String templateId, int maxSeconds)? idle,
     TResult Function(int elapsedSeconds, String filePath, bool isPaused)?
     recording,
     TResult Function(String filePath, int durationSeconds)? readyToSave,
@@ -1393,7 +1596,7 @@ abstract class _$$IdleImplCopyWith<$Res> {
     $Res Function(_$IdleImpl) then,
   ) = __$$IdleImplCopyWithImpl<$Res>;
   @useResult
-  $Res call({String templateId});
+  $Res call({String templateId, int maxSeconds});
 }
 
 /// @nodoc
@@ -1407,13 +1610,17 @@ class __$$IdleImplCopyWithImpl<$Res>
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
-  $Res call({Object? templateId = null}) {
+  $Res call({Object? templateId = null, Object? maxSeconds = null}) {
     return _then(
       _$IdleImpl(
         templateId: null == templateId
             ? _value.templateId
             : templateId // ignore: cast_nullable_to_non_nullable
                   as String,
+        maxSeconds: null == maxSeconds
+            ? _value.maxSeconds
+            : maxSeconds // ignore: cast_nullable_to_non_nullable
+                  as int,
       ),
     );
   }
@@ -1422,15 +1629,23 @@ class __$$IdleImplCopyWithImpl<$Res>
 /// @nodoc
 
 class _$IdleImpl implements _Idle {
-  const _$IdleImpl({this.templateId = RecordingTemplateIds.founderPitch});
+  const _$IdleImpl({
+    this.templateId = RecordingTemplateIds.founderPitch,
+    this.maxSeconds = kMaxRecordingDurationSeconds,
+  });
 
   @override
   @JsonKey()
   final String templateId;
 
+  /// Longest take allowed right now: min(recorder cap, quota left).
+  @override
+  @JsonKey()
+  final int maxSeconds;
+
   @override
   String toString() {
-    return 'RecordingState.idle(templateId: $templateId)';
+    return 'RecordingState.idle(templateId: $templateId, maxSeconds: $maxSeconds)';
   }
 
   @override
@@ -1439,11 +1654,13 @@ class _$IdleImpl implements _Idle {
         (other.runtimeType == runtimeType &&
             other is _$IdleImpl &&
             (identical(other.templateId, templateId) ||
-                other.templateId == templateId));
+                other.templateId == templateId) &&
+            (identical(other.maxSeconds, maxSeconds) ||
+                other.maxSeconds == maxSeconds));
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, templateId);
+  int get hashCode => Object.hash(runtimeType, templateId, maxSeconds);
 
   /// Create a copy of RecordingState
   /// with the given fields replaced by the non-null parameter values.
@@ -1456,7 +1673,7 @@ class _$IdleImpl implements _Idle {
   @override
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
-    required TResult Function(String templateId) idle,
+    required TResult Function(String templateId, int maxSeconds) idle,
     required TResult Function(
       int elapsedSeconds,
       String filePath,
@@ -1469,13 +1686,13 @@ class _$IdleImpl implements _Idle {
     required TResult Function(String message) failure,
     required TResult Function() limitReached,
   }) {
-    return idle(templateId);
+    return idle(templateId, maxSeconds);
   }
 
   @override
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function(String templateId)? idle,
+    TResult? Function(String templateId, int maxSeconds)? idle,
     TResult? Function(int elapsedSeconds, String filePath, bool isPaused)?
     recording,
     TResult? Function(String filePath, int durationSeconds)? readyToSave,
@@ -1484,13 +1701,13 @@ class _$IdleImpl implements _Idle {
     TResult? Function(String message)? failure,
     TResult? Function()? limitReached,
   }) {
-    return idle?.call(templateId);
+    return idle?.call(templateId, maxSeconds);
   }
 
   @override
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
-    TResult Function(String templateId)? idle,
+    TResult Function(String templateId, int maxSeconds)? idle,
     TResult Function(int elapsedSeconds, String filePath, bool isPaused)?
     recording,
     TResult Function(String filePath, int durationSeconds)? readyToSave,
@@ -1501,7 +1718,7 @@ class _$IdleImpl implements _Idle {
     required TResult orElse(),
   }) {
     if (idle != null) {
-      return idle(templateId);
+      return idle(templateId, maxSeconds);
     }
     return orElse();
   }
@@ -1554,9 +1771,13 @@ class _$IdleImpl implements _Idle {
 }
 
 abstract class _Idle implements RecordingState {
-  const factory _Idle({final String templateId}) = _$IdleImpl;
+  const factory _Idle({final String templateId, final int maxSeconds}) =
+      _$IdleImpl;
 
   String get templateId;
+
+  /// Longest take allowed right now: min(recorder cap, quota left).
+  int get maxSeconds;
 
   /// Create a copy of RecordingState
   /// with the given fields replaced by the non-null parameter values.
@@ -1662,7 +1883,7 @@ class _$RecordingImpl implements _Recording {
   @override
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
-    required TResult Function(String templateId) idle,
+    required TResult Function(String templateId, int maxSeconds) idle,
     required TResult Function(
       int elapsedSeconds,
       String filePath,
@@ -1681,7 +1902,7 @@ class _$RecordingImpl implements _Recording {
   @override
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function(String templateId)? idle,
+    TResult? Function(String templateId, int maxSeconds)? idle,
     TResult? Function(int elapsedSeconds, String filePath, bool isPaused)?
     recording,
     TResult? Function(String filePath, int durationSeconds)? readyToSave,
@@ -1696,7 +1917,7 @@ class _$RecordingImpl implements _Recording {
   @override
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
-    TResult Function(String templateId)? idle,
+    TResult Function(String templateId, int maxSeconds)? idle,
     TResult Function(int elapsedSeconds, String filePath, bool isPaused)?
     recording,
     TResult Function(String filePath, int durationSeconds)? readyToSave,
@@ -1859,7 +2080,7 @@ class _$ReadyToSaveImpl implements _ReadyToSave {
   @override
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
-    required TResult Function(String templateId) idle,
+    required TResult Function(String templateId, int maxSeconds) idle,
     required TResult Function(
       int elapsedSeconds,
       String filePath,
@@ -1878,7 +2099,7 @@ class _$ReadyToSaveImpl implements _ReadyToSave {
   @override
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function(String templateId)? idle,
+    TResult? Function(String templateId, int maxSeconds)? idle,
     TResult? Function(int elapsedSeconds, String filePath, bool isPaused)?
     recording,
     TResult? Function(String filePath, int durationSeconds)? readyToSave,
@@ -1893,7 +2114,7 @@ class _$ReadyToSaveImpl implements _ReadyToSave {
   @override
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
-    TResult Function(String templateId)? idle,
+    TResult Function(String templateId, int maxSeconds)? idle,
     TResult Function(int elapsedSeconds, String filePath, bool isPaused)?
     recording,
     TResult Function(String filePath, int durationSeconds)? readyToSave,
@@ -2015,7 +2236,7 @@ class _$UploadingImpl implements _Uploading {
   @override
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
-    required TResult Function(String templateId) idle,
+    required TResult Function(String templateId, int maxSeconds) idle,
     required TResult Function(
       int elapsedSeconds,
       String filePath,
@@ -2034,7 +2255,7 @@ class _$UploadingImpl implements _Uploading {
   @override
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function(String templateId)? idle,
+    TResult? Function(String templateId, int maxSeconds)? idle,
     TResult? Function(int elapsedSeconds, String filePath, bool isPaused)?
     recording,
     TResult? Function(String filePath, int durationSeconds)? readyToSave,
@@ -2049,7 +2270,7 @@ class _$UploadingImpl implements _Uploading {
   @override
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
-    TResult Function(String templateId)? idle,
+    TResult Function(String templateId, int maxSeconds)? idle,
     TResult Function(int elapsedSeconds, String filePath, bool isPaused)?
     recording,
     TResult Function(String filePath, int durationSeconds)? readyToSave,
@@ -2186,7 +2407,7 @@ class _$SuccessImpl implements _Success {
   @override
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
-    required TResult Function(String templateId) idle,
+    required TResult Function(String templateId, int maxSeconds) idle,
     required TResult Function(
       int elapsedSeconds,
       String filePath,
@@ -2205,7 +2426,7 @@ class _$SuccessImpl implements _Success {
   @override
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function(String templateId)? idle,
+    TResult? Function(String templateId, int maxSeconds)? idle,
     TResult? Function(int elapsedSeconds, String filePath, bool isPaused)?
     recording,
     TResult? Function(String filePath, int durationSeconds)? readyToSave,
@@ -2220,7 +2441,7 @@ class _$SuccessImpl implements _Success {
   @override
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
-    TResult Function(String templateId)? idle,
+    TResult Function(String templateId, int maxSeconds)? idle,
     TResult Function(int elapsedSeconds, String filePath, bool isPaused)?
     recording,
     TResult Function(String filePath, int durationSeconds)? readyToSave,
@@ -2365,7 +2586,7 @@ class _$FailureImpl implements _Failure {
   @override
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
-    required TResult Function(String templateId) idle,
+    required TResult Function(String templateId, int maxSeconds) idle,
     required TResult Function(
       int elapsedSeconds,
       String filePath,
@@ -2384,7 +2605,7 @@ class _$FailureImpl implements _Failure {
   @override
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function(String templateId)? idle,
+    TResult? Function(String templateId, int maxSeconds)? idle,
     TResult? Function(int elapsedSeconds, String filePath, bool isPaused)?
     recording,
     TResult? Function(String filePath, int durationSeconds)? readyToSave,
@@ -2399,7 +2620,7 @@ class _$FailureImpl implements _Failure {
   @override
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
-    TResult Function(String templateId)? idle,
+    TResult Function(String templateId, int maxSeconds)? idle,
     TResult Function(int elapsedSeconds, String filePath, bool isPaused)?
     recording,
     TResult Function(String filePath, int durationSeconds)? readyToSave,
@@ -2517,7 +2738,7 @@ class _$LimitReachedImpl implements _LimitReached {
   @override
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
-    required TResult Function(String templateId) idle,
+    required TResult Function(String templateId, int maxSeconds) idle,
     required TResult Function(
       int elapsedSeconds,
       String filePath,
@@ -2536,7 +2757,7 @@ class _$LimitReachedImpl implements _LimitReached {
   @override
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function(String templateId)? idle,
+    TResult? Function(String templateId, int maxSeconds)? idle,
     TResult? Function(int elapsedSeconds, String filePath, bool isPaused)?
     recording,
     TResult? Function(String filePath, int durationSeconds)? readyToSave,
@@ -2551,7 +2772,7 @@ class _$LimitReachedImpl implements _LimitReached {
   @override
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
-    TResult Function(String templateId)? idle,
+    TResult Function(String templateId, int maxSeconds)? idle,
     TResult Function(int elapsedSeconds, String filePath, bool isPaused)?
     recording,
     TResult Function(String filePath, int durationSeconds)? readyToSave,

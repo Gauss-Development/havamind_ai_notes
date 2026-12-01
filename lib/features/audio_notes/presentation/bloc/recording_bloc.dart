@@ -11,12 +11,15 @@ import 'package:sample/features/audio_notes/data/services/audio_recording_servic
 import 'package:sample/features/audio_notes/domain/entities/audio_note.dart';
 import 'package:sample/features/audio_notes/domain/entities/recording_template.dart';
 import 'package:sample/features/audio_notes/domain/usecases/process_local_audio_note_usecase.dart';
+import 'package:sample/features/subscription/domain/entities/usage_info.dart';
 import 'package:sample/features/subscription/domain/usecases/get_current_usage_usecase.dart';
 
 part 'recording_bloc.freezed.dart';
 
 @freezed
 class RecordingEvent with _$RecordingEvent {
+  /// Page opened: load the quota so the idle hint shows the real maximum.
+  const factory RecordingEvent.opened() = _Opened;
   const factory RecordingEvent.startPressed() = _StartPressed;
   const factory RecordingEvent.pausePressed() = _PausePressed;
   const factory RecordingEvent.resumePressed() = _ResumePressed;
@@ -32,6 +35,9 @@ class RecordingEvent with _$RecordingEvent {
 class RecordingState with _$RecordingState {
   const factory RecordingState.idle({
     @Default(RecordingTemplateIds.founderPitch) String templateId,
+
+    /// Longest take allowed right now: min(recorder cap, quota left).
+    @Default(kMaxRecordingDurationSeconds) int maxSeconds,
   }) = _Idle;
   const factory RecordingState.recording({
     required int elapsedSeconds,
@@ -70,6 +76,7 @@ class RecordingBloc extends Bloc<RecordingEvent, RecordingState> {
            ),
          ),
        ) {
+    on<_Opened>(_onOpened);
     on<_StartPressed>(_onStart);
     on<_PausePressed>(_onPause);
     on<_ResumePressed>(_onResume);
@@ -89,24 +96,54 @@ class RecordingBloc extends Bloc<RecordingEvent, RecordingState> {
 
   String get selectedTemplateId => _templateId;
 
-  RecordingState _idleState() => RecordingState.idle(templateId: _templateId);
+  /// See [RecordingState.idle] `maxSeconds`; kept while recording too.
+  int get maxSeconds => _effectiveMaxSeconds;
+
+  RecordingState _idleState() => RecordingState.idle(
+    templateId: _templateId,
+    maxSeconds: _effectiveMaxSeconds,
+  );
+
+  /// Fetches usage and caps [_effectiveMaxSeconds] by the quota left.
+  /// Unknown usage (fetch failed) keeps the recorder cap.
+  Future<UsageInfo?> _refreshMaxSeconds() async {
+    final usageResult = await _getCurrentUsage(const NoParams());
+    final usageInfo = usageResult.fold((_) => null, (info) => info);
+    _effectiveMaxSeconds = math.min(
+      kMaxRecordingDurationSeconds,
+      usageInfo?.remainingSeconds ?? kMaxRecordingDurationSeconds,
+    );
+    return usageInfo;
+  }
+
+  bool get _isIdle =>
+      state.maybeWhen(idle: (_, _) => true, orElse: () => false);
+
+  Future<void> _onOpened(_Opened event, Emitter<RecordingState> emit) async {
+    final usageInfo = await _refreshMaxSeconds();
+    // The user may have hit record while usage was loading; never clobber it.
+    if (!_isIdle) return;
+    if (usageInfo != null && usageInfo.isExhausted) {
+      emit(const RecordingState.limitReached());
+    }
+    emit(_idleState());
+  }
 
   void _onTemplateSelected(
     _TemplateSelected event,
     Emitter<RecordingState> emit,
   ) {
     _templateId = RecordingTemplateIds.normalize(event.templateId);
-    state.maybeWhen(idle: (_) => emit(_idleState()), orElse: () {});
+    state.maybeWhen(idle: (_, _) => emit(_idleState()), orElse: () {});
   }
 
   Future<void> _onStart(
     _StartPressed event,
     Emitter<RecordingState> emit,
   ) async {
-    final usageResult = await _getCurrentUsage(const NoParams());
-    final usageInfo = usageResult.fold((_) => null, (info) => info);
+    final usageInfo = await _refreshMaxSeconds();
     state.maybeWhen(
-      idle: (templateId) => _templateId = templateId,
+      idle: (templateId, _) => _templateId = templateId,
       orElse: () {},
     );
 
@@ -115,11 +152,6 @@ class RecordingBloc extends Bloc<RecordingEvent, RecordingState> {
       emit(_idleState());
       return;
     }
-
-    _effectiveMaxSeconds = math.min(
-      kMaxRecordingDurationSeconds,
-      usageInfo?.remainingSeconds ?? kMaxRecordingDurationSeconds,
-    );
 
     var status = await Permission.microphone.status;
     if (status.isDenied) {

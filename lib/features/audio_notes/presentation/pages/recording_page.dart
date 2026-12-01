@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:sample/core/constants/audio_notes_constants.dart';
 import 'package:sample/core/di/injection.dart';
 import 'package:sample/core/theme/app_spacing.dart';
 import 'package:sample/core/theme/obsidian_ui_tokens.dart';
@@ -24,7 +23,7 @@ class RecordingPage extends StatelessWidget {
         processLocalAudioNote: getIt(),
         getCurrentUsage: getIt(),
         initialTemplateId: initialTemplateId,
-      ),
+      )..add(const RecordingEvent.opened()),
       child: const _RecordingView(),
     );
   }
@@ -160,7 +159,7 @@ class _RecordingView extends StatelessWidget {
                         ),
                       ),
                       if (state.maybeWhen(
-                        idle: (_) => true,
+                        idle: (_, _) => true,
                         recording: (_, _, _) => true,
                         orElse: () => false,
                       )) ...[
@@ -205,7 +204,10 @@ class _RecordingView extends StatelessWidget {
                         ),
                       ),
                       Text(
-                        l10n.maxMinutes(kMaxRecordingDurationSeconds ~/ 60),
+                        _maxHint(
+                          l10n,
+                          context.read<RecordingBloc>().maxSeconds,
+                        ),
                         textAlign: TextAlign.center,
                         style: theme.textTheme.bodySmall?.copyWith(
                           color: t.onSurfaceVariant.withValues(alpha: 0.6),
@@ -223,6 +225,11 @@ class _RecordingView extends StatelessWidget {
     );
   }
 }
+
+/// Quota left caps the take; round up so 30 s left reads "1 minute", not 0.
+String _maxHint(AppLocalizations l10n, int maxSeconds) => maxSeconds > 0
+    ? l10n.maxMinutes((maxSeconds + 59) ~/ 60)
+    : l10n.limitReached;
 
 class _RecordingFooterControls extends StatelessWidget {
   const _RecordingFooterControls({
