@@ -4,7 +4,7 @@ import 'package:sample/core/config/environment_config.dart';
 import 'package:sample/core/di/injection.dart';
 import 'package:sample/core/theme/app_spacing.dart';
 import 'package:sample/core/theme/app_theme_cubit.dart';
-import 'package:sample/core/theme/obsidian_ui_tokens.dart';
+import 'package:sample/core/theme/app_tokens.dart';
 import 'package:sample/core/usecases/usecase.dart';
 import 'package:sample/core/widgets/app_card.dart';
 import 'package:sample/core/widgets/app_list_row.dart';
@@ -296,7 +296,7 @@ class _LogOutButton extends StatelessWidget {
           side: BorderSide(color: colorScheme.error.withValues(alpha: 0.3)),
           padding: const EdgeInsets.symmetric(vertical: AppSpacing.base),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(ObsidianUiTokens.radiusMd),
+            borderRadius: BorderRadius.circular(AppTokens.radiusMd),
           ),
           textStyle: theme.textTheme.titleSmall?.copyWith(
             fontWeight: FontWeight.w700,

@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sample/core/theme/obsidian_theme.dart';
-import 'package:sample/core/theme/obsidian_ui_tokens.dart';
+import 'package:sample/core/theme/app_theme.dart';
+import 'package:sample/core/theme/app_tokens.dart';
 import 'package:sample/core/widgets/app_segmented_pill.dart';
-import 'package:sample/core/widgets/obsidian_floating_nav_bar.dart';
+import 'package:sample/core/widgets/app_floating_nav_bar.dart';
 
 void main() {
   Future<void> pump(
@@ -48,8 +48,8 @@ void main() {
   }
 
   for (final (name, theme) in [
-    ('light', buildObsidianLightTheme()),
-    ('dark', buildObsidianTheme()),
+    ('light', buildAppLightTheme()),
+    ('dark', buildAppTheme()),
   ]) {
     testWidgets('$name: tapping another segment reports its value', (
       tester,
@@ -67,7 +67,7 @@ void main() {
     final taps = <String>[];
     await pump(
       tester,
-      theme: buildObsidianTheme(),
+      theme: buildAppTheme(),
       selected: 'a',
       onChanged: taps.add,
       enabled: false,
@@ -91,7 +91,7 @@ void main() {
 
     await pump(
       tester,
-      theme: buildObsidianTheme(),
+      theme: buildAppTheme(),
       selected: 'a',
       onChanged: (_) {},
       enabled: false,
@@ -100,7 +100,7 @@ void main() {
 
     await pump(
       tester,
-      theme: buildObsidianTheme(),
+      theme: buildAppTheme(),
       selected: 'a',
       onChanged: (_) {},
     );
@@ -111,7 +111,7 @@ void main() {
     var index = 0;
     await tester.pumpWidget(
       MaterialApp(
-        theme: buildObsidianLightTheme(),
+        theme: buildAppLightTheme(),
         home: StatefulBuilder(
           builder: (context, setState) => Scaffold(
             bottomNavigationBar: AppFloatingNavBar(
@@ -155,7 +155,7 @@ void main() {
     final taps = <String>[];
     await pump(
       tester,
-      theme: buildObsidianLightTheme(),
+      theme: buildAppLightTheme(),
       selected: 'b',
       onChanged: taps.add,
       icons: true,

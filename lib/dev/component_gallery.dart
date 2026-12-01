@@ -5,7 +5,7 @@
 //
 // Each owner adds widgets to their own section file only.
 import 'package:flutter/material.dart';
-import 'package:sample/core/theme/obsidian_theme.dart';
+import 'package:sample/core/theme/app_theme.dart';
 import 'package:sample/dev/gallery_foundation.dart';
 import 'package:sample/dev/gallery_notes.dart';
 import 'package:sample/dev/gallery_recording.dart';
@@ -29,8 +29,8 @@ class _ComponentGalleryState extends State<ComponentGallery> {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      theme: buildObsidianLightTheme(),
-      darkTheme: buildObsidianTheme(),
+      theme: buildAppLightTheme(),
+      darkTheme: buildAppTheme(),
       themeMode: _mode,
       locale: _locale,
       localizationsDelegates: AppLocalizations.localizationsDelegates,

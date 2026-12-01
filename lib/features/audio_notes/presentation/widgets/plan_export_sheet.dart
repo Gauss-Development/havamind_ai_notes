@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:sample/core/theme/app_spacing.dart';
-import 'package:sample/core/theme/obsidian_ui_tokens.dart';
+import 'package:sample/core/theme/app_tokens.dart';
 import 'package:sample/features/audio_notes/domain/entities/startup_analysis.dart';
 import 'package:sample/features/audio_notes/presentation/utils/plan_export_formatter.dart';
 import 'package:sample/l10n/generated/app_localizations.dart';
@@ -79,13 +79,13 @@ class _PlanExportSheet extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
-    final t = context.obsidian;
+    final t = context.appTokens;
 
     return Container(
       decoration: BoxDecoration(
         color: t.surfaceContainerLowest,
         borderRadius: const BorderRadius.vertical(
-          top: Radius.circular(ObsidianUiTokens.radiusXxl),
+          top: Radius.circular(AppTokens.radiusXxl),
         ),
       ),
       padding: const EdgeInsets.fromLTRB(
@@ -105,9 +105,7 @@ class _PlanExportSheet extends StatelessWidget {
               margin: const EdgeInsets.only(bottom: AppSpacing.base),
               decoration: BoxDecoration(
                 color: t.outlineVariant.withValues(alpha: 0.5),
-                borderRadius: BorderRadius.circular(
-                  ObsidianUiTokens.radiusFull,
-                ),
+                borderRadius: BorderRadius.circular(AppTokens.radiusFull),
               ),
             ),
           ),
@@ -163,13 +161,13 @@ class _ExportFormatRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final t = context.obsidian;
+    final t = context.appTokens;
 
     return Container(
       padding: const EdgeInsets.all(AppSpacing.base),
       decoration: BoxDecoration(
         color: t.surfaceContainerLow,
-        borderRadius: BorderRadius.circular(ObsidianUiTokens.radiusMd),
+        borderRadius: BorderRadius.circular(AppTokens.radiusMd),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,

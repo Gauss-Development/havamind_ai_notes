@@ -242,12 +242,6 @@ abstract class AppLocalizations {
   /// **'Search meetings...'**
   String get searchNotes;
 
-  /// No description provided for @searchNotesSemantics.
-  ///
-  /// In en, this message translates to:
-  /// **'Search notes by title or transcript'**
-  String get searchNotesSemantics;
-
   /// No description provided for @clearSearch.
   ///
   /// In en, this message translates to:

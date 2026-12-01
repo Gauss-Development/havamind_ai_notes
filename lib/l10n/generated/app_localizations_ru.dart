@@ -85,9 +85,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get searchNotes => 'Поиск встреч...';
 
   @override
-  String get searchNotesSemantics => 'Поиск по названию или транскрипту';
-
-  @override
   String get clearSearch => 'Очистить поиск';
 
   @override

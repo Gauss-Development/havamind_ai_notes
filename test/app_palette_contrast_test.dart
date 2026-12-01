@@ -5,8 +5,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sample/core/theme/app_palette.dart';
-import 'package:sample/core/theme/obsidian_theme.dart';
-import 'package:sample/core/theme/obsidian_ui_tokens.dart';
+import 'package:sample/core/theme/app_theme.dart';
+import 'package:sample/core/theme/app_tokens.dart';
 import 'package:sample/core/widgets/app_card.dart';
 
 double _contrast(Color a, Color b) {
@@ -101,8 +101,8 @@ void main() {
   }
 
   for (final (name, theme) in [
-    ('light', buildObsidianLightTheme()),
-    ('dark', buildObsidianTheme()),
+    ('light', buildAppLightTheme()),
+    ('dark', buildAppTheme()),
   ]) {
     testWidgets('$name: AppCard stands off the page by at least 1.1:1', (
       tester,
@@ -142,7 +142,7 @@ void main() {
     };
     expect(weights, containsAll(<int>[400, 500, 600, 700, 800]));
 
-    for (final theme in [buildObsidianTheme(), buildObsidianLightTheme()]) {
+    for (final theme in [buildAppTheme(), buildAppLightTheme()]) {
       final t = theme.textTheme;
       final styles = [
         t.displayLarge, t.displayMedium, t.displaySmall, //

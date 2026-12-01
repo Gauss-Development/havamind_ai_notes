@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:sample/core/theme/app_spacing.dart';
-import 'package:sample/core/theme/obsidian_ui_tokens.dart';
+import 'package:sample/core/theme/app_tokens.dart';
 import 'package:sample/core/widgets/app_banner.dart';
 import 'package:sample/core/widgets/app_hero_backdrop.dart';
 import 'package:sample/core/widgets/app_segmented_pill.dart';
-import 'package:sample/core/widgets/obsidian_gradient_button.dart';
+import 'package:sample/core/widgets/app_gradient_button.dart';
 import 'package:sample/features/auth/domain/entities/email_password_params.dart';
 import 'package:sample/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:sample/l10n/generated/app_localizations.dart';

@@ -12,7 +12,7 @@ import 'package:sample/core/widgets/app_bullet.dart';
 import 'package:sample/core/widgets/app_card.dart';
 import 'package:sample/core/widgets/app_section_card.dart';
 import 'package:sample/core/widgets/app_state_view.dart';
-import 'package:sample/core/widgets/obsidian_note_list_tile.dart';
+import 'package:sample/core/widgets/app_note_list_tile.dart';
 import 'package:sample/features/audio_notes/domain/entities/audio_note.dart';
 import 'package:sample/features/audio_notes/domain/entities/audio_note_status.dart';
 import 'package:sample/features/audio_notes/domain/entities/audio_note_transcript.dart';

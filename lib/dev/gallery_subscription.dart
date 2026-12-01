@@ -1,6 +1,7 @@
 // Gallery section owned by dilshod: the subscription card in every state
 // and the detail sheet it opens.
 import 'package:flutter/material.dart';
+import 'package:sample/core/constants/audio_notes_constants.dart';
 import 'package:sample/core/theme/app_spacing.dart';
 import 'package:sample/features/subscription/domain/entities/subscription_status.dart';
 import 'package:sample/features/subscription/domain/entities/usage_info.dart';
@@ -8,11 +9,17 @@ import 'package:sample/features/subscription/presentation/cubit/subscription_sta
 import 'package:sample/features/subscription/presentation/widgets/subscription_detail_sheet.dart';
 import 'package:sample/features/subscription/presentation/widgets/subscription_status_card.dart';
 
-UsageInfo _usage(SubscriptionTier tier, int usedMin, int limitMin) {
+/// Usage at [ratio] of the tier's real monthly limit.
+UsageInfo _usage(SubscriptionTier tier, double ratio) {
+  final limit = switch (tier) {
+    SubscriptionTier.free => kFreeMonthlyLimitSeconds,
+    SubscriptionTier.basic => kBasicMonthlyLimitSeconds,
+    SubscriptionTier.pro => kProMonthlyLimitSeconds,
+  };
   final now = DateTime.now();
   return UsageInfo(
-    usedSeconds: usedMin * 60,
-    limitSeconds: limitMin * 60,
+    usedSeconds: (limit * ratio).round(),
+    limitSeconds: limit,
     tier: tier,
     periodStart: DateTime(now.year, now.month),
     periodEnd: DateTime(now.year, now.month + 1),
@@ -34,15 +41,12 @@ List<Widget> subscriptionGallery(BuildContext context) {
       'Free · 20%',
       SubscriptionLoaded(
         SubscriptionStatus.inactive,
-        usageInfo: _usage(SubscriptionTier.free, 6, 30),
+        usageInfo: _usage(SubscriptionTier.free, 0.2),
       ),
     ),
     (
       'Pro · 40%',
-      SubscriptionLoaded(
-        _pro,
-        usageInfo: _usage(SubscriptionTier.pro, 240, 600),
-      ),
+      SubscriptionLoaded(_pro, usageInfo: _usage(SubscriptionTier.pro, 0.4)),
     ),
     (
       'Basic, cancelled · almost out (90%)',
@@ -53,14 +57,14 @@ List<Widget> subscriptionGallery(BuildContext context) {
           period: SubscriptionPeriod.yearly,
           expirationDate: DateTime.now().add(const Duration(days: 5)),
         ),
-        usageInfo: _usage(SubscriptionTier.basic, 270, 300),
+        usageInfo: _usage(SubscriptionTier.basic, 0.9),
       ),
     ),
     (
       'Free · exhausted',
       SubscriptionLoaded(
         SubscriptionStatus.inactive,
-        usageInfo: _usage(SubscriptionTier.free, 30, 30),
+        usageInfo: _usage(SubscriptionTier.free, 1),
       ),
     ),
     ('Error', const SubscriptionError('offline')),

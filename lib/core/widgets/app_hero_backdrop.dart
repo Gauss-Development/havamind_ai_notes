@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:sample/core/theme/obsidian_ui_tokens.dart';
+import 'package:sample/core/theme/app_tokens.dart';
 
 /// Soft brand backdrop for hero surfaces — login, recording stage,
 /// empty states.

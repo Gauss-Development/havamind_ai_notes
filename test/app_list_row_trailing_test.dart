@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sample/core/theme/obsidian_theme.dart';
+import 'package:sample/core/theme/app_theme.dart';
 import 'package:sample/core/widgets/app_list_row.dart';
 
 void main() {
   Future<void> pump(WidgetTester tester, Widget row) => tester.pumpWidget(
     MaterialApp(
-      theme: buildObsidianTheme(),
+      theme: buildAppTheme(),
       home: Scaffold(body: row),
     ),
   );

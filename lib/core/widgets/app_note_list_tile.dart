@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:sample/core/theme/app_spacing.dart';
-import 'package:sample/core/theme/obsidian_ui_tokens.dart';
+import 'package:sample/core/theme/app_tokens.dart';
 import 'package:sample/core/widgets/app_card.dart';
 import 'package:sample/core/widgets/app_status_pill.dart';
 import 'package:sample/features/audio_notes/domain/entities/audio_note_status.dart';
@@ -149,36 +149,4 @@ class _StatusIndicator extends StatelessWidget {
 
     return const SizedBox.shrink();
   }
-}
-
-// ── Backwards-compatible alias ────────────────────────────────────────────
-
-/// Alias for [AppNoteListTile]. Prefer the new name in new code.
-class ObsidianNoteListTile extends StatelessWidget {
-  const ObsidianNoteListTile({
-    super.key,
-    required this.title,
-    required this.subtitle,
-    required this.onTap,
-    required this.status,
-    required this.index,
-    this.trailing,
-  });
-
-  final String title;
-  final String subtitle;
-  final VoidCallback onTap;
-  final AudioNoteStatus status;
-  final int index;
-  final Widget? trailing;
-
-  @override
-  Widget build(BuildContext context) => AppNoteListTile(
-    title: title,
-    subtitle: subtitle,
-    onTap: onTap,
-    status: status,
-    index: index,
-    trailing: trailing,
-  );
 }

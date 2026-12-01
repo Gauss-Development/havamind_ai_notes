@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:sample/core/theme/app_spacing.dart';
-import 'package:sample/core/theme/obsidian_ui_tokens.dart';
+import 'package:sample/core/theme/app_tokens.dart';
 import 'package:sample/features/audio_notes/domain/entities/startup_analysis.dart';
 import 'package:sample/features/audio_notes/domain/utils/analysis_plan_gaps.dart';
 import 'package:sample/l10n/generated/app_localizations.dart';
@@ -22,13 +22,13 @@ class PlanGapsCard extends StatelessWidget {
     if (gaps.isEmpty) return const SizedBox.shrink();
 
     final l10n = AppLocalizations.of(context)!;
-    final t = context.obsidian;
+    final t = context.appTokens;
     final theme = Theme.of(context);
 
     return Container(
       decoration: BoxDecoration(
         color: t.surfaceContainerLowest,
-        borderRadius: BorderRadius.circular(ObsidianUiTokens.radiusMd),
+        borderRadius: BorderRadius.circular(AppTokens.radiusMd),
         border: Border.all(color: t.ghostBorder(0.12)),
       ),
       padding: const EdgeInsets.all(AppSpacing.base),
@@ -121,7 +121,7 @@ class _PlanGapRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final t = context.obsidian;
+    final t = context.appTokens;
     final theme = Theme.of(context);
 
     return Row(

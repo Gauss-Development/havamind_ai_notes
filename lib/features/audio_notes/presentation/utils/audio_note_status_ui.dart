@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:sample/core/theme/obsidian_ui_tokens.dart';
+import 'package:sample/core/theme/app_tokens.dart';
 import 'package:sample/features/audio_notes/domain/entities/audio_note_status.dart';
 import 'package:sample/l10n/generated/app_localizations.dart';
 

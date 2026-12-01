@@ -29,7 +29,6 @@
     }
   },
   "searchNotes": "Search meetings...",
-  "searchNotesSemantics": "Search notes by title or transcript",
   "clearSearch": "Clear search",
   "searchFailed": "Search failed",
   "searchMatchInTranscript": "In transcript",

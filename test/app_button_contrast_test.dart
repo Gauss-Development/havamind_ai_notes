@@ -3,7 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sample/core/theme/obsidian_theme.dart';
+import 'package:sample/core/theme/app_theme.dart';
 
 double _contrast(Color a, Color b) {
   final la = a.computeLuminance();
@@ -31,8 +31,8 @@ void main() {
       tester.renderObject<RenderParagraph>(find.text(text)).text.style!.color!;
 
   for (final (name, theme) in [
-    ('light', buildObsidianLightTheme()),
-    ('dark', buildObsidianTheme()),
+    ('light', buildAppLightTheme()),
+    ('dark', buildAppTheme()),
   ]) {
     testWidgets('$name: FilledButton text reads AA on its fill', (
       tester,

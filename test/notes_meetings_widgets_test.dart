@@ -4,9 +4,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:sample/core/di/injection.dart';
-import 'package:sample/core/theme/obsidian_theme.dart';
+import 'package:sample/core/theme/app_theme.dart';
 import 'package:sample/core/widgets/app_status_pill.dart';
-import 'package:sample/core/widgets/obsidian_note_list_tile.dart';
+import 'package:sample/core/widgets/app_note_list_tile.dart';
 import 'package:sample/features/audio_notes/domain/entities/audio_note.dart';
 import 'package:sample/features/audio_notes/domain/entities/audio_note_status.dart';
 import 'package:sample/features/audio_notes/domain/entities/meeting_summary.dart';
@@ -54,7 +54,7 @@ AudioNote _note(
 
 Future<void> _pump(WidgetTester tester, Widget child) => tester.pumpWidget(
   MaterialApp(
-    theme: buildObsidianTheme(),
+    theme: buildAppTheme(),
     locale: const Locale('en'),
     localizationsDelegates: AppLocalizations.localizationsDelegates,
     supportedLocales: AppLocalizations.supportedLocales,
@@ -221,7 +221,7 @@ void main() {
 
       await tester.pumpWidget(
         MaterialApp(
-          theme: buildObsidianTheme(),
+          theme: buildAppTheme(),
           locale: const Locale('en'),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,

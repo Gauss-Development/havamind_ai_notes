@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
-import 'package:sample/core/theme/obsidian_ui_tokens.dart';
+import 'package:sample/core/theme/app_tokens.dart';
 import 'package:sample/core/widgets/app_banner.dart';
 import 'package:sample/core/widgets/app_progress_ring.dart';
 import 'package:sample/core/widgets/app_status_pill.dart';

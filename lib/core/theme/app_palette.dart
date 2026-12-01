@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 /// The only place raw brand colors live, for both themes.
 ///
-/// [AppTokens] and the [ThemeData] built in `obsidian_theme.dart` read from
+/// [AppTokens] and the [ThemeData] built in `app_theme.dart` read from
 /// here; widgets read tokens, never the palette. Contrast targets (WCAG) are
 /// pinned by `test/app_palette_contrast_test.dart`:
 /// - card ([surfaceContainerLowest]) vs page ([surface]) ≥ 1.1;

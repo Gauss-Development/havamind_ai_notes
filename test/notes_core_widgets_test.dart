@@ -2,14 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:sample/core/theme/obsidian_theme.dart';
-import 'package:sample/core/theme/obsidian_ui_tokens.dart';
+import 'package:sample/core/theme/app_theme.dart';
+import 'package:sample/core/theme/app_tokens.dart';
 import 'package:sample/core/widgets/app_bullet.dart';
 import 'package:sample/core/widgets/app_card.dart';
 import 'package:sample/core/widgets/app_section_card.dart';
 import 'package:sample/core/widgets/app_section_header.dart';
 import 'package:sample/core/widgets/app_state_view.dart';
-import 'package:sample/core/widgets/obsidian_note_list_tile.dart';
+import 'package:sample/core/widgets/app_note_list_tile.dart';
 import 'package:sample/dev/gallery_notes.dart';
 import 'package:sample/features/audio_notes/domain/entities/audio_note_status.dart';
 import 'package:sample/features/favorites/presentation/bloc/favorites_bloc.dart';
@@ -21,8 +21,8 @@ class _MockFavoritesBloc extends Mock implements FavoritesBloc {}
 void main() {
   // Built lazily: the theme loads Manrope, which needs the test binding.
   final themes = <String, ThemeData Function()>{
-    'light': buildObsidianLightTheme,
-    'dark': buildObsidianTheme,
+    'light': buildAppLightTheme,
+    'dark': buildAppTheme,
   };
 
   Future<void> pump(

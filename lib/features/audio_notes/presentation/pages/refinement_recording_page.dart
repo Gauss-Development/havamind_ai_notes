@@ -3,7 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:sample/core/constants/audio_notes_constants.dart';
 import 'package:sample/core/di/injection.dart';
 import 'package:sample/core/theme/app_spacing.dart';
-import 'package:sample/core/theme/obsidian_ui_tokens.dart';
+import 'package:sample/core/theme/app_tokens.dart';
 import 'package:sample/features/audio_notes/presentation/bloc/plan_refinement_cubit.dart';
 import 'package:sample/features/audio_notes/presentation/widgets/audio_note_duration_formatter.dart';
 import 'package:sample/features/audio_notes/presentation/widgets/recording/recording_mic_action_button.dart';
@@ -107,9 +107,7 @@ class _RefinementRecordingView extends StatelessWidget {
                       padding: const EdgeInsets.all(AppSpacing.base),
                       decoration: BoxDecoration(
                         color: t.primaryContainer,
-                        borderRadius: BorderRadius.circular(
-                          ObsidianUiTokens.radiusMd,
-                        ),
+                        borderRadius: BorderRadius.circular(AppTokens.radiusMd),
                       ),
                       child: Row(
                         crossAxisAlignment: CrossAxisAlignment.start,

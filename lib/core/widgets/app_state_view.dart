@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:sample/core/theme/app_spacing.dart';
-import 'package:sample/core/theme/obsidian_ui_tokens.dart';
-import 'package:sample/core/widgets/obsidian_gradient_button.dart';
+import 'package:sample/core/theme/app_tokens.dart';
+import 'package:sample/core/widgets/app_gradient_button.dart';
 import 'package:sample/l10n/generated/app_localizations.dart';
 
 enum _Kind { loading, empty, error }

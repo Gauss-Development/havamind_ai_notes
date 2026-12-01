@@ -82,7 +82,7 @@ Environment variables are in `assets/env/` (`.env.development`, `.env.production
 - **Typography**: Manrope exclusively, bundled in `assets/fonts` as one pubspec family (no `google_fonts`), ExtraBold (800) for headlines
 - **Corners**: Extreme corner radii (`ROUND_XL`) for main containers
 - **Shadows**: Only on floating/active elements, tinted with primary Indigo color, never black
-- Theme defined in `lib/core/theme/` (obsidian_theme, obsidian_colors, obsidian_ui_tokens)
+- Theme defined in `lib/core/theme/`: `app_palette` (all colors, both themes), `app_tokens` (`AppTokens`, `context.appTokens`, motion, icon and avatar sizes), `app_theme` (`buildAppTheme` / `buildAppLightTheme`), `app_spacing`
 
 ## Testing
 

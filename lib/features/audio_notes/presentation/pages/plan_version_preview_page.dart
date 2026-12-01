@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
 import 'package:sample/core/theme/app_spacing.dart';
-import 'package:sample/core/theme/obsidian_ui_tokens.dart';
-import 'package:sample/core/widgets/obsidian_gradient_button.dart';
+import 'package:sample/core/theme/app_tokens.dart';
+import 'package:sample/core/widgets/app_gradient_button.dart';
 import 'package:sample/features/audio_notes/domain/entities/plan_version.dart';
 import 'package:sample/features/audio_notes/domain/utils/plan_snapshot_diff.dart';
 import 'package:sample/features/audio_notes/presentation/bloc/plan_version_history_cubit.dart';
@@ -24,7 +24,7 @@ class PlanVersionPreviewPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
-    final t = context.obsidian;
+    final t = context.appTokens;
     final dateFmt = DateFormat('MMM d, yyyy • h:mm a');
     final snapshot = version.planSnapshot;
 
@@ -89,9 +89,7 @@ class PlanVersionPreviewPage extends StatelessWidget {
                 padding: const EdgeInsets.all(AppSpacing.base),
                 decoration: BoxDecoration(
                   color: t.primaryContainer,
-                  borderRadius: BorderRadius.circular(
-                    ObsidianUiTokens.radiusMd,
-                  ),
+                  borderRadius: BorderRadius.circular(AppTokens.radiusMd),
                 ),
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -156,7 +154,7 @@ class PlanVersionPreviewPage extends StatelessWidget {
             const SizedBox(height: AppSpacing.xl),
             BlocBuilder<PlanVersionHistoryCubit, PlanVersionHistoryState>(
               builder: (context, state) {
-                return ObsidianGradientButton(
+                return AppGradientButton(
                   onPressed: state.isRestoring
                       ? null
                       : () => _confirmRestore(context),
@@ -215,7 +213,7 @@ class _SnapshotDiffSection extends StatelessWidget {
   const _SnapshotDiffSection({required this.diff, required this.tokens});
 
   final PlanSnapshotDiff diff;
-  final ObsidianUiTokens tokens;
+  final AppTokens tokens;
 
   @override
   Widget build(BuildContext context) {
@@ -227,7 +225,7 @@ class _SnapshotDiffSection extends StatelessWidget {
       padding: const EdgeInsets.all(AppSpacing.base),
       decoration: BoxDecoration(
         color: tokens.surfaceContainer,
-        borderRadius: BorderRadius.circular(ObsidianUiTokens.radiusMd),
+        borderRadius: BorderRadius.circular(AppTokens.radiusMd),
         border: Border.all(color: tokens.ghostBorder(0.12)),
       ),
       child: Column(
@@ -255,7 +253,7 @@ class _FieldChangeRow extends StatelessWidget {
   const _FieldChangeRow({required this.change, required this.tokens});
 
   final PlanSnapshotFieldChange change;
-  final ObsidianUiTokens tokens;
+  final AppTokens tokens;
 
   @override
   Widget build(BuildContext context) {
@@ -313,7 +311,7 @@ class _ReadOnlySection extends StatelessWidget {
 
   final String label;
   final String value;
-  final ObsidianUiTokens tokens;
+  final AppTokens tokens;
 
   @override
   Widget build(BuildContext context) {
@@ -324,7 +322,7 @@ class _ReadOnlySection extends StatelessWidget {
       padding: const EdgeInsets.all(AppSpacing.base),
       decoration: BoxDecoration(
         color: tokens.surfaceContainerLowest,
-        borderRadius: BorderRadius.circular(ObsidianUiTokens.radiusMd),
+        borderRadius: BorderRadius.circular(AppTokens.radiusMd),
         border: Border.all(color: tokens.ghostBorder(0.12)),
       ),
       child: Column(
@@ -359,7 +357,7 @@ class _ScoreChip extends StatelessWidget {
   final String label;
   final int value;
   final Color color;
-  final ObsidianUiTokens tokens;
+  final AppTokens tokens;
 
   @override
   Widget build(BuildContext context) {
@@ -369,7 +367,7 @@ class _ScoreChip extends StatelessWidget {
       padding: const EdgeInsets.all(AppSpacing.base),
       decoration: BoxDecoration(
         color: tokens.surfaceContainer,
-        borderRadius: BorderRadius.circular(ObsidianUiTokens.radiusMd),
+        borderRadius: BorderRadius.circular(AppTokens.radiusMd),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -385,9 +383,7 @@ class _ScoreChip extends StatelessWidget {
             children: [
               Expanded(
                 child: ClipRRect(
-                  borderRadius: BorderRadius.circular(
-                    ObsidianUiTokens.radiusFull,
-                  ),
+                  borderRadius: BorderRadius.circular(AppTokens.radiusFull),
                   child: LinearProgressIndicator(
                     value: value / 100,
                     minHeight: 6,

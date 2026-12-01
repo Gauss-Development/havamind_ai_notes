@@ -24,7 +24,6 @@
   "record": "Записать",
   "notesCount": "{count} записей",
   "searchNotes": "Поиск встреч...",
-  "searchNotesSemantics": "Поиск по названию или транскрипту",
   "clearSearch": "Очистить поиск",
   "searchFailed": "Ошибка поиска",
   "searchMatchInTranscript": "В транскрипте",

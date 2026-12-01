@@ -85,9 +85,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get searchNotes => 'Search meetings...';
 
   @override
-  String get searchNotesSemantics => 'Search notes by title or transcript';
-
-  @override
   String get clearSearch => 'Clear search';
 
   @override
