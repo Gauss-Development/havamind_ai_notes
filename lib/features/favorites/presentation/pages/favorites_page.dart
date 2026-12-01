@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:sample/core/theme/app_spacing.dart';
-import 'package:sample/core/theme/obsidian_ui_tokens.dart';
+import 'package:sample/core/theme/app_tokens.dart';
 import 'package:sample/core/widgets/app_state_view.dart';
-import 'package:sample/core/widgets/obsidian_note_list_tile.dart';
+import 'package:sample/core/widgets/app_note_list_tile.dart';
 import 'package:sample/features/audio_notes/presentation/utils/note_meta_format.dart';
 import 'package:sample/features/audio_notes/presentation/utils/open_note_detail.dart';
 import 'package:sample/features/favorites/presentation/bloc/favorites_bloc.dart';

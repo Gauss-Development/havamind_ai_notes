@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:sample/core/theme/obsidian_ui_tokens.dart';
+import 'package:sample/core/theme/app_tokens.dart';
 import 'package:sample/features/subscription/presentation/widgets/paywall_content.dart';
 
 /// Full-screen paywall — used when user manually requests upgrade

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:sample/core/theme/app_spacing.dart';
-import 'package:sample/core/theme/obsidian_ui_tokens.dart';
+import 'package:sample/core/theme/app_tokens.dart';
 
 /// One list item with a primary-colored marker: `•` or `1.`.
 class AppBullet extends StatelessWidget {

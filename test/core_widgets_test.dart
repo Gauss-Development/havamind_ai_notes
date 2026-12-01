@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sample/core/theme/obsidian_ui_tokens.dart';
+import 'package:sample/core/theme/app_tokens.dart';
 import 'package:sample/core/widgets/app_banner.dart';
 import 'package:sample/core/widgets/app_list_row.dart';
 import 'package:sample/core/widgets/app_progress_ring.dart';
@@ -14,10 +14,7 @@ final _themes = {
     brightness: Brightness.light,
     extensions: [AppTokens.light],
   ),
-  'dark': ThemeData(
-    brightness: Brightness.dark,
-    extensions: [AppTokens.dark],
-  ),
+  'dark': ThemeData(brightness: Brightness.dark, extensions: [AppTokens.dark]),
 };
 
 Future<void> _pump(WidgetTester tester, ThemeData theme, Widget child) =>

@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:sample/core/theme/app_spacing.dart';
-import 'package:sample/core/theme/obsidian_ui_tokens.dart';
+import 'package:sample/core/theme/app_tokens.dart';
 import 'package:sample/core/widgets/app_card.dart';
 import 'package:sample/core/widgets/app_list_row.dart';
 import 'package:sample/core/widgets/app_section_header.dart';
 import 'package:sample/core/widgets/app_sheet_scaffold.dart';
-import 'package:sample/core/widgets/obsidian_gradient_button.dart';
+import 'package:sample/core/widgets/app_gradient_button.dart';
 import 'package:sample/features/subscription/domain/entities/subscription_status.dart';
 import 'package:sample/features/subscription/domain/entities/usage_info.dart';
 import 'package:sample/features/subscription/presentation/widgets/subscription_labels.dart';

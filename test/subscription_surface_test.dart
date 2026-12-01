@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sample/core/theme/obsidian_theme.dart';
-import 'package:sample/core/theme/obsidian_ui_tokens.dart';
+import 'package:sample/core/theme/app_theme.dart';
+import 'package:sample/core/theme/app_tokens.dart';
 import 'package:sample/core/widgets/app_progress_ring.dart';
 import 'package:sample/features/subscription/domain/entities/subscription_status.dart';
 import 'package:sample/features/subscription/domain/entities/usage_info.dart';
@@ -28,7 +28,7 @@ const _pro = SubscriptionStatus(
 
 Widget _app(Widget home, {ThemeData? theme, String locale = 'en'}) =>
     MaterialApp(
-      theme: theme ?? buildObsidianTheme(),
+      theme: theme ?? buildAppTheme(),
       locale: Locale(locale),
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
@@ -59,8 +59,8 @@ void main() {
 
   group('SubscriptionSummaryCard', () {
     for (final (name, theme) in [
-      ('light', buildObsidianLightTheme()),
-      ('dark', buildObsidianTheme()),
+      ('light', buildAppLightTheme()),
+      ('dark', buildAppTheme()),
     ]) {
       testWidgets('$name free: plan pill, minutes left, upgrade link', (
         tester,
@@ -121,7 +121,7 @@ void main() {
       );
 
       final ring = tester.widget<AppProgressRing>(find.byType(AppProgressRing));
-      expect(ring.color, buildObsidianTheme().extension<AppTokens>()!.warning);
+      expect(ring.color, buildAppTheme().extension<AppTokens>()!.warning);
     });
 
     testWidgets('error: message and working retry', (tester) async {

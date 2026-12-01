@@ -4,7 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:sample/core/theme/obsidian_theme.dart';
+import 'package:sample/core/theme/app_theme.dart';
 import 'package:sample/features/audio_notes/domain/entities/audio_note.dart';
 import 'package:sample/features/audio_notes/domain/entities/audio_note_status.dart';
 import 'package:sample/features/audio_notes/domain/entities/audio_note_transcript.dart';
@@ -95,7 +95,7 @@ void main() {
 
     await tester.pumpWidget(
       MaterialApp(
-        theme: buildObsidianTheme(),
+        theme: buildAppTheme(),
         locale: const Locale('en'),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,

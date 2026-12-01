@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:sample/core/theme/app_spacing.dart';
-import 'package:sample/core/theme/obsidian_ui_tokens.dart';
+import 'package:sample/core/theme/app_tokens.dart';
 
 /// Hero card painted with a brand gradient surface and soft glow.
 ///
@@ -44,7 +44,7 @@ class AppGradientCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = context.appTokens;
-    final shape = BorderRadius.circular(ObsidianUiTokens.radiusXl);
+    final shape = BorderRadius.circular(AppTokens.radiusXl);
     final resolved =
         gradient ?? (_useAccent ? t.accentGradient : t.primaryGradient);
 

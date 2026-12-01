@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:sample/core/theme/app_palette.dart';
-import 'package:sample/core/theme/obsidian_ui_tokens.dart';
+import 'package:sample/core/theme/app_tokens.dart';
 
 /// Font family bundled in `assets/fonts` and declared in `pubspec.yaml`.
 const kAppFontFamily = 'Manrope';
 
-/// "Obsidian Bold" Manrope expressive type scale.
+/// Manrope expressive type scale.
 ///
 /// Pushes Manrope's weight contrast (400 → 700 → 800) and tightens
 /// tracking on display/headline so hero numerals and section titles read as
@@ -131,13 +131,13 @@ TextTheme _buildTextTheme({
   );
 }
 
-const _kCardRadius = ObsidianUiTokens.radiusXl;
-const _kInputRadius = ObsidianUiTokens.radiusXl;
+const _kCardRadius = AppTokens.radiusXl;
+const _kInputRadius = AppTokens.radiusXl;
 const _kGhost = 0.15;
 
 ThemeData _buildTheme({
   required AppPalette palette,
-  required ObsidianUiTokens tokens,
+  required AppTokens tokens,
   required Brightness brightness,
 }) {
   final p = palette;
@@ -222,7 +222,7 @@ ThemeData _buildTheme({
       surfaceTintColor: Colors.transparent,
       elevation: 0,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(ObsidianUiTokens.radiusLg),
+        borderRadius: BorderRadius.circular(AppTokens.radiusLg),
       ),
     ),
     snackBarTheme: SnackBarThemeData(
@@ -230,7 +230,7 @@ ThemeData _buildTheme({
       backgroundColor: tokens.surfaceContainer,
       contentTextStyle: textTheme.bodyMedium?.copyWith(color: tokens.onSurface),
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(ObsidianUiTokens.radiusMd),
+        borderRadius: BorderRadius.circular(AppTokens.radiusMd),
       ),
     ),
     filledButtonTheme: FilledButtonThemeData(
@@ -310,7 +310,7 @@ ThemeData _buildTheme({
       tileColor: Colors.transparent,
       minTileHeight: AppTapTarget.minSize,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(ObsidianUiTokens.radiusMd),
+        borderRadius: BorderRadius.circular(AppTokens.radiusMd),
       ),
       contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
     ),
@@ -320,7 +320,7 @@ ThemeData _buildTheme({
       elevation: 0,
       highlightElevation: 0,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(ObsidianUiTokens.radiusMd),
+        borderRadius: BorderRadius.circular(AppTokens.radiusMd),
       ),
     ),
     iconButtonTheme: IconButtonThemeData(
@@ -338,7 +338,7 @@ ThemeData _buildTheme({
       surfaceTintColor: Colors.transparent,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(
-          top: Radius.circular(ObsidianUiTokens.radiusXxl),
+          top: Radius.circular(AppTokens.radiusXxl),
         ),
       ),
     ),
@@ -346,16 +346,16 @@ ThemeData _buildTheme({
 }
 
 /// Dark theme.
-ThemeData buildObsidianTheme() => _buildTheme(
+ThemeData buildAppTheme() => _buildTheme(
   palette: AppPalette.dark,
-  tokens: ObsidianUiTokens.dark,
+  tokens: AppTokens.dark,
   brightness: Brightness.dark,
 );
 
 /// Light theme.
-ThemeData buildObsidianLightTheme() => _buildTheme(
+ThemeData buildAppLightTheme() => _buildTheme(
   palette: AppPalette.light,
-  tokens: ObsidianUiTokens.light,
+  tokens: AppTokens.light,
   brightness: Brightness.light,
 );
 

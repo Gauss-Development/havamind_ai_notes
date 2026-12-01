@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:sample/core/theme/app_spacing.dart';
-import 'package:sample/core/theme/obsidian_ui_tokens.dart';
+import 'package:sample/core/theme/app_tokens.dart';
 
 /// Base content surface: a tonal shift off the page (`surfaceContainerLowest`)
 /// with `radiusXl` corners. No border, no shadow (No-Line rule).

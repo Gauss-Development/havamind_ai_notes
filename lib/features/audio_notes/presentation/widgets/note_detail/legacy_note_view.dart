@@ -4,9 +4,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:sample/core/theme/app_spacing.dart';
-import 'package:sample/core/theme/obsidian_ui_tokens.dart';
+import 'package:sample/core/theme/app_tokens.dart';
 import 'package:sample/core/widgets/app_bottom_sheet.dart';
-import 'package:sample/core/widgets/obsidian_gradient_button.dart';
+import 'package:sample/core/widgets/app_gradient_button.dart';
 import 'package:sample/features/audio_notes/domain/entities/audio_note.dart';
 import 'package:sample/features/audio_notes/domain/entities/audio_note_transcript.dart';
 import 'package:sample/features/audio_notes/domain/entities/startup_analysis.dart';
@@ -170,7 +170,7 @@ class _SummaryTab extends StatefulWidget {
 class _SummaryTabState extends State<_SummaryTab> {
   @override
   Widget build(BuildContext context) {
-    final t = context.obsidian;
+    final t = context.appTokens;
     final theme = Theme.of(context);
     final l10n = AppLocalizations.of(context)!;
 
@@ -274,7 +274,7 @@ class _SummaryTabState extends State<_SummaryTab> {
               );
             },
           ),
-          ObsidianGradientButton(
+          AppGradientButton(
             onPressed: () => _openRefinementRecording(context),
             icon: Icons.mic_rounded,
             label: l10n.continueRecording,
@@ -338,7 +338,7 @@ class _AnalysisTab extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final t = context.obsidian;
+    final t = context.appTokens;
     final l10n = AppLocalizations.of(context)!;
 
     if (analysis == null) {
@@ -472,7 +472,7 @@ class _CollapsibleAnalysisCardState extends State<_CollapsibleAnalysisCard> {
 
   @override
   Widget build(BuildContext context) {
-    final t = context.obsidian;
+    final t = context.appTokens;
     final theme = Theme.of(context);
     final l10n = AppLocalizations.of(context)!;
     final hasContent =
@@ -486,7 +486,7 @@ class _CollapsibleAnalysisCardState extends State<_CollapsibleAnalysisCard> {
     return Container(
       decoration: BoxDecoration(
         color: t.surfaceContainerLowest,
-        borderRadius: BorderRadius.circular(ObsidianUiTokens.radiusMd),
+        borderRadius: BorderRadius.circular(AppTokens.radiusMd),
         border: Border.all(color: t.ghostBorder(0.12)),
       ),
       child: Column(
@@ -494,7 +494,7 @@ class _CollapsibleAnalysisCardState extends State<_CollapsibleAnalysisCard> {
         children: [
           InkWell(
             onTap: () => setState(() => _expanded = !_expanded),
-            borderRadius: BorderRadius.circular(ObsidianUiTokens.radiusMd),
+            borderRadius: BorderRadius.circular(AppTokens.radiusMd),
             child: Padding(
               padding: const EdgeInsets.all(AppSpacing.base),
               child: Row(
@@ -606,14 +606,14 @@ class _FollowUpQuestionsCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final t = context.obsidian;
+    final t = context.appTokens;
     final theme = Theme.of(context);
     final l10n = AppLocalizations.of(context)!;
 
     return Container(
       decoration: BoxDecoration(
         color: t.surfaceContainerLowest,
-        borderRadius: BorderRadius.circular(ObsidianUiTokens.radiusMd),
+        borderRadius: BorderRadius.circular(AppTokens.radiusMd),
         border: Border.all(color: t.ghostBorder(0.12)),
       ),
       padding: const EdgeInsets.all(AppSpacing.base),
@@ -677,7 +677,7 @@ class _TranscriptTab extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final t = context.obsidian;
+    final t = context.appTokens;
     final theme = Theme.of(context);
     final l10n = AppLocalizations.of(context)!;
     final text = transcript?.transcriptText.trim();
@@ -740,7 +740,7 @@ class _VentureIntelligence extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final t = context.obsidian;
+    final t = context.appTokens;
     final theme = Theme.of(context);
     final l10n = AppLocalizations.of(context)!;
 
@@ -749,7 +749,7 @@ class _VentureIntelligence extends StatelessWidget {
       padding: const EdgeInsets.all(AppSpacing.base),
       decoration: BoxDecoration(
         color: t.surfaceContainer,
-        borderRadius: BorderRadius.circular(ObsidianUiTokens.radiusMd),
+        borderRadius: BorderRadius.circular(AppTokens.radiusMd),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -786,7 +786,7 @@ class _MetricProgress extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final t = context.obsidian;
+    final t = context.appTokens;
     final theme = Theme.of(context);
 
     return Column(
@@ -813,7 +813,7 @@ class _MetricProgress extends StatelessWidget {
         ),
         const SizedBox(height: AppSpacing.xs),
         ClipRRect(
-          borderRadius: BorderRadius.circular(ObsidianUiTokens.radiusFull),
+          borderRadius: BorderRadius.circular(AppTokens.radiusFull),
           child: LinearProgressIndicator(
             value: value / 100,
             minHeight: 6,

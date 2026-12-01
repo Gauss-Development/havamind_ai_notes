@@ -3,12 +3,12 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:sample/core/theme/app_spacing.dart';
-import 'package:sample/core/theme/obsidian_theme.dart';
-import 'package:sample/core/theme/obsidian_ui_tokens.dart';
+import 'package:sample/core/theme/app_theme.dart';
+import 'package:sample/core/theme/app_tokens.dart';
 import 'package:sample/core/widgets/app_card.dart';
 import 'package:sample/core/widgets/app_list_row.dart';
 import 'package:sample/core/widgets/app_segmented_pill.dart';
-import 'package:sample/core/widgets/obsidian_floating_nav_bar.dart';
+import 'package:sample/core/widgets/app_floating_nav_bar.dart';
 import 'package:sample/l10n/generated/app_localizations.dart';
 
 List<Widget> foundationGallery(BuildContext context) {

@@ -1,7 +1,7 @@
 // Gallery section owned by vas. Add one labelled entry per core widget.
 import 'package:flutter/material.dart';
 import 'package:sample/core/theme/app_spacing.dart';
-import 'package:sample/core/theme/obsidian_ui_tokens.dart';
+import 'package:sample/core/theme/app_tokens.dart';
 import 'package:sample/core/widgets/app_banner.dart';
 import 'package:sample/core/widgets/app_list_row.dart';
 import 'package:sample/core/widgets/app_progress_ring.dart';

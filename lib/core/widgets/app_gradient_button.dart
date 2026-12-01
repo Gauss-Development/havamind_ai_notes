@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:sample/core/theme/obsidian_ui_tokens.dart';
+import 'package:sample/core/theme/app_tokens.dart';
 
 /// Visual variants for [AppGradientButton].
 enum AppButtonVariant {
@@ -264,33 +264,4 @@ class AppGradientFab extends StatelessWidget {
       ),
     );
   }
-}
-
-// ── Backwards-compatible aliases ─────────────────────────────────────────
-//
-// Existing screens import the `Obsidian*` names. Keep them exported so the
-// component-library refactor is non-breaking; Step 5 migrates callsites.
-
-/// Alias for [AppGradientButton]. Prefer the new name in new code.
-class ObsidianGradientButton extends StatelessWidget {
-  const ObsidianGradientButton({
-    super.key,
-    required this.onPressed,
-    required this.label,
-    this.icon,
-    this.isLoading = false,
-  });
-
-  final VoidCallback? onPressed;
-  final String label;
-  final IconData? icon;
-  final bool isLoading;
-
-  @override
-  Widget build(BuildContext context) => AppGradientButton(
-    onPressed: onPressed,
-    label: label,
-    icon: icon,
-    isLoading: isLoading,
-  );
 }

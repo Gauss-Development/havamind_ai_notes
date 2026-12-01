@@ -3,11 +3,11 @@ import 'package:sample/core/theme/app_palette.dart';
 
 /// Design tokens that follow the active [ThemeData] (light/dark).
 ///
-/// Colors come from [AppPalette] via [ObsidianUiTokens.fromPalette]; widgets
+/// Colors come from [AppPalette] via [AppTokens.fromPalette]; widgets
 /// read them through `context.appTokens`.
 @immutable
-class ObsidianUiTokens extends ThemeExtension<ObsidianUiTokens> {
-  const ObsidianUiTokens({
+class AppTokens extends ThemeExtension<AppTokens> {
+  const AppTokens({
     required this.surface,
     required this.surfaceContainerLowest,
     required this.surfaceContainerLow,
@@ -142,7 +142,7 @@ class ObsidianUiTokens extends ThemeExtension<ObsidianUiTokens> {
 
   // ── Presets ─────────────────────────────────────────────────────────────
 
-  factory ObsidianUiTokens.fromPalette(AppPalette p) => ObsidianUiTokens(
+  factory AppTokens.fromPalette(AppPalette p) => AppTokens(
     surface: p.surface,
     surfaceContainerLowest: p.surfaceContainerLowest,
     surfaceContainerLow: p.surfaceContainerLow,
@@ -185,16 +185,12 @@ class ObsidianUiTokens extends ThemeExtension<ObsidianUiTokens> {
     ),
   );
 
-  static final ObsidianUiTokens dark = ObsidianUiTokens.fromPalette(
-    AppPalette.dark,
-  );
+  static final AppTokens dark = AppTokens.fromPalette(AppPalette.dark);
 
-  static final ObsidianUiTokens light = ObsidianUiTokens.fromPalette(
-    AppPalette.light,
-  );
+  static final AppTokens light = AppTokens.fromPalette(AppPalette.light);
 
   @override
-  ObsidianUiTokens copyWith({
+  AppTokens copyWith({
     Color? surface,
     Color? surfaceContainerLowest,
     Color? surfaceContainerLow,
@@ -223,7 +219,7 @@ class ObsidianUiTokens extends ThemeExtension<ObsidianUiTokens> {
     LinearGradient? accentGradient,
     RadialGradient? heroBackdropGradient,
   }) {
-    return ObsidianUiTokens(
+    return AppTokens(
       surface: surface ?? this.surface,
       surfaceContainerLowest:
           surfaceContainerLowest ?? this.surfaceContainerLowest,
@@ -256,9 +252,9 @@ class ObsidianUiTokens extends ThemeExtension<ObsidianUiTokens> {
   }
 
   @override
-  ObsidianUiTokens lerp(ThemeExtension<ObsidianUiTokens>? other, double t) {
-    if (other is! ObsidianUiTokens) return this;
-    return ObsidianUiTokens(
+  AppTokens lerp(ThemeExtension<AppTokens>? other, double t) {
+    if (other is! AppTokens) return this;
+    return AppTokens(
       surface: Color.lerp(surface, other.surface, t)!,
       surfaceContainerLowest: Color.lerp(
         surfaceContainerLowest,
@@ -326,13 +322,14 @@ class ObsidianUiTokens extends ThemeExtension<ObsidianUiTokens> {
   }
 }
 
-extension ObsidianUiTokensContext on BuildContext {
-  ObsidianUiTokens get obsidian =>
-      Theme.of(this).extension<ObsidianUiTokens>() ?? ObsidianUiTokens.dark;
+extension AppTokensContext on BuildContext {
+  /// Active design tokens for the current theme.
+  AppTokens get appTokens =>
+      Theme.of(this).extension<AppTokens>() ?? AppTokens.dark;
 }
 
-/// Height of the dashboard bottom bar content (excluding safe area).
-const double kObsidianNavBarHeight = 64;
+/// Height of the floating bottom nav bar content (excluding safe area).
+const double kAppNavBarHeight = 64;
 
 /// System bottom inset (home indicator / gesture bar).
 double appSystemBottomInset(BuildContext context) =>
@@ -340,25 +337,11 @@ double appSystemBottomInset(BuildContext context) =>
 
 /// Total height reserved above the physical screen bottom for the floating nav.
 double appNavBarTotalHeight(BuildContext context) =>
-    kObsidianNavBarHeight + appSystemBottomInset(context) + 8;
+    kAppNavBarHeight + appSystemBottomInset(context) + 8;
 
 /// Extra space so scroll content and FABs clear the floating nav.
-double obsidianFabBottomPadding(BuildContext context) =>
+double appFabBottomPadding(BuildContext context) =>
     appNavBarTotalHeight(context) + 12;
-
-// ── Forward-looking aliases (Obsidian* → App*) ───────────────────────────
-//
-// Step-3 plan introduces neutral `App*` names for the design system. Both
-// names live side-by-side during the migration so consumers can update
-// incrementally without churn.
-
-/// Design tokens. Prefer over [ObsidianUiTokens] in new code.
-typedef AppTokens = ObsidianUiTokens;
-
-extension AppTokensContext on BuildContext {
-  /// Active design tokens for the current theme. Prefer over `obsidian`.
-  AppTokens get appTokens => obsidian;
-}
 
 /// Tap-target sizing rules. Every interactive element must meet
 /// [minSize] (48dp) — Material guideline + WCAG 2.5.5.
@@ -407,10 +390,3 @@ abstract final class AppAvatarSize {
   /// Profile header.
   static const double lg = 96;
 }
-
-/// Floating bottom-nav metrics. Re-exported under the `App*` prefix.
-const double kAppNavBarHeight = kObsidianNavBarHeight;
-
-/// Extra padding for FABs so they clear the floating nav + home indicator.
-double appFabBottomPadding(BuildContext context) =>
-    obsidianFabBottomPadding(context);

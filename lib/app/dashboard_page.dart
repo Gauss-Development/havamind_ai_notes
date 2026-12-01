@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:sample/core/di/injection.dart';
-import 'package:sample/core/widgets/obsidian_floating_nav_bar.dart';
+import 'package:sample/core/widgets/app_floating_nav_bar.dart';
 import 'package:sample/features/audio_notes/presentation/bloc/audio_notes_list_bloc.dart';
 import 'package:sample/features/audio_notes/presentation/cubit/notes_count_cubit.dart';
 import 'package:sample/features/audio_notes/presentation/pages/notes_list_page.dart';
