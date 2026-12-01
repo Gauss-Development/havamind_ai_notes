@@ -247,6 +247,23 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
+  String get recordInterruptedBanner =>
+      'Запись на паузе: звонок или другое приложение. Продолжится сама, или нажмите, чтобы продолжить сейчас.';
+
+  @override
+  String recordStoppedEarly(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Запись остановилась раньше времени: сохранено $count мин.',
+      many: 'Запись остановилась раньше времени: сохранено $count мин.',
+      few: 'Запись остановилась раньше времени: сохранено $count мин.',
+      one: 'Запись остановилась раньше времени: сохранена $count мин.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get note => 'Заметка';
 
   @override

@@ -1,9 +1,12 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:dartz/dartz.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:permission_handler/permission_handler.dart';
+import 'package:record/record.dart' show RecordState;
 import 'package:sample/core/constants/audio_notes_constants.dart';
 import 'package:sample/core/error/failure.dart';
 import 'package:sample/core/usecases/usecase.dart';
@@ -36,6 +39,7 @@ void main() {
   late _FakeStopwatch stopwatch;
   late _MockGetCurrentUsage getCurrentUsage;
   late _MockProcessLocalAudioNote processLocalAudioNote;
+  late StreamController<RecordState> nativeStates;
 
   const path = '/tmp/test_recording.m4a';
 
@@ -64,6 +68,7 @@ void main() {
     getCurrentUsage = _MockGetCurrentUsage();
     processLocalAudioNote = _MockProcessLocalAudioNote();
     stopwatch = _FakeStopwatch();
+    nativeStates = StreamController<RecordState>.broadcast();
 
     TestWidgetsFlutterBinding.ensureInitialized();
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
@@ -82,19 +87,23 @@ void main() {
     when(() => recording.stopRecording()).thenAnswer((_) async {});
     when(() => recording.cancelRecording()).thenAnswer((_) async {});
     when(() => recording.isRecording()).thenAnswer((_) async => false);
+    when(() => recording.stateChanges()).thenAnswer((_) => nativeStates.stream);
   });
 
   tearDown(() {
+    nativeStates.close();
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .setMockMethodCallHandler(permissionsChannel, null);
   });
 
-  RecordingBloc buildBloc() => RecordingBloc(
-    recordingService: recording,
-    processLocalAudioNote: processLocalAudioNote,
-    getCurrentUsage: getCurrentUsage,
-    stopwatch: stopwatch,
-  );
+  RecordingBloc buildBloc({bool askNotificationPermission = false}) =>
+      RecordingBloc(
+        recordingService: recording,
+        processLocalAudioNote: processLocalAudioNote,
+        getCurrentUsage: getCurrentUsage,
+        stopwatch: stopwatch,
+        askNotificationPermission: askNotificationPermission,
+      );
 
   UsageInfo usageLeft(
     int remainingSeconds, {
@@ -174,7 +183,7 @@ void main() {
     bloc.add(const RecordingEvent.startPressed());
     await bloc.stream.firstWhere(
       (s) => s.maybeWhen(
-        recording: (_, _, isPaused) => !isPaused,
+        recording: (_, _, isPaused, _) => !isPaused,
         orElse: () => false,
       ),
     );
@@ -184,7 +193,7 @@ void main() {
     bloc.add(const RecordingEvent.tick());
     await bloc.stream.firstWhere(
       (s) => s.maybeWhen(
-        recording: (elapsed, _, _) => elapsed == 1,
+        recording: (elapsed, _, _, _) => elapsed == 1,
         orElse: () => false,
       ),
     );
@@ -225,7 +234,7 @@ void main() {
     bloc.add(const RecordingEvent.startPressed());
     await bloc.stream.firstWhere(
       (s) => s.maybeWhen(
-        recording: (_, _, isPaused) => !isPaused,
+        recording: (_, _, isPaused, _) => !isPaused,
         orElse: () => false,
       ),
     );
@@ -235,7 +244,7 @@ void main() {
     bloc.add(const RecordingEvent.pausePressed());
     await bloc.stream.firstWhere(
       (s) => s.maybeWhen(
-        recording: (_, _, isPaused) => isPaused,
+        recording: (_, _, isPaused, _) => isPaused,
         orElse: () => false,
       ),
     );
@@ -256,7 +265,7 @@ void main() {
     final bloc = buildBloc();
     bloc.add(const RecordingEvent.startPressed());
     await bloc.stream.firstWhere(
-      (s) => s.maybeWhen(recording: (_, _, _) => true, orElse: () => false),
+      (s) => s.maybeWhen(recording: (_, _, _, _) => true, orElse: () => false),
     );
 
     // Screen off: ticks were throttled, but two minutes really passed.
@@ -286,7 +295,7 @@ void main() {
     final bloc = buildBloc();
     bloc.add(const RecordingEvent.startPressed());
     await bloc.stream.firstWhere(
-      (s) => s.maybeWhen(recording: (_, _, _) => true, orElse: () => false),
+      (s) => s.maybeWhen(recording: (_, _, _, _) => true, orElse: () => false),
     );
 
     stopwatch.now = const Duration(seconds: 700);
@@ -383,11 +392,13 @@ void main() {
     Future<RecordingBloc> failedUpload() async {
       final bloc = buildBloc()..add(const RecordingEvent.startPressed());
       await bloc.stream.firstWhere(
-        (s) => s.maybeWhen(recording: (_, _, _) => true, orElse: () => false),
+        (s) =>
+            s.maybeWhen(recording: (_, _, _, _) => true, orElse: () => false),
       );
       bloc.add(const RecordingEvent.stopPressed());
       await bloc.stream.firstWhere(
-        (s) => s.maybeWhen(readyToSave: (_, _, _) => true, orElse: () => false),
+        (s) =>
+            s.maybeWhen(readyToSave: (_, _, _, _) => true, orElse: () => false),
       );
       bloc.add(const RecordingEvent.savePressed());
       await expectLater(
@@ -474,12 +485,15 @@ void main() {
         });
         final bloc = buildBloc()..add(const RecordingEvent.startPressed());
         await bloc.stream.firstWhere(
-          (s) => s.maybeWhen(recording: (_, _, _) => true, orElse: () => false),
+          (s) =>
+              s.maybeWhen(recording: (_, _, _, _) => true, orElse: () => false),
         );
         bloc.add(const RecordingEvent.stopPressed());
         await bloc.stream.firstWhere(
-          (s) =>
-              s.maybeWhen(readyToSave: (_, _, _) => true, orElse: () => false),
+          (s) => s.maybeWhen(
+            readyToSave: (_, _, _, _) => true,
+            orElse: () => false,
+          ),
         );
         bloc.add(const RecordingEvent.savePressed());
         await expectLater(
@@ -502,4 +516,266 @@ void main() {
     expect(await bloc.amplitudeLevels.toList(), [0.1, 0.8]);
     await bloc.close();
   });
+
+  group('native recorder state', () {
+    bool isRecording(RecordingState s) =>
+        s.maybeWhen(recording: (_, _, _, _) => true, orElse: () => false);
+
+    Future<RecordingBloc> started() async {
+      final bloc = buildBloc()..add(const RecordingEvent.startPressed());
+      await bloc.stream.firstWhere(isRecording);
+      return bloc;
+    }
+
+    /// Lets the broadcast stream and the bloc's event queue settle.
+    Future<void> settle() =>
+        Future<void>.delayed(const Duration(milliseconds: 20));
+
+    test(
+      'a call pauses the take, stops the clock, then auto-resumes',
+      () async {
+        final bloc = await started();
+        stopwatch.now = const Duration(seconds: 10);
+
+        nativeStates.add(RecordState.pause);
+        await expectLater(
+          bloc.stream,
+          emits(
+            const RecordingState.recording(
+              elapsedSeconds: 10,
+              filePath: path,
+              isPaused: true,
+              interrupted: true,
+            ),
+          ),
+        );
+        expect(stopwatch.isRunning, isFalse);
+
+        // Ticks during the call do not move the timer.
+        stopwatch.now = const Duration(seconds: 40);
+        bloc.add(const RecordingEvent.tick());
+        await settle();
+        expect(
+          bloc.state,
+          const RecordingState.recording(
+            elapsedSeconds: 10,
+            filePath: path,
+            isPaused: true,
+            interrupted: true,
+          ),
+        );
+
+        // The plugin resumes when the call ends (pauseResume).
+        stopwatch.now = const Duration(seconds: 10);
+        nativeStates.add(RecordState.record);
+        await expectLater(
+          bloc.stream,
+          emits(
+            const RecordingState.recording(elapsedSeconds: 10, filePath: path),
+          ),
+        );
+        expect(stopwatch.isRunning, isTrue);
+        await bloc.close();
+      },
+    );
+
+    test('tapping resume during an interruption clears it', () async {
+      final bloc = await started();
+      nativeStates.add(RecordState.pause);
+      await bloc.stream.firstWhere(
+        (s) => s.maybeWhen(
+          recording: (_, _, _, interrupted) => interrupted,
+          orElse: () => false,
+        ),
+      );
+
+      bloc.add(const RecordingEvent.resumePressed());
+      await expectLater(
+        bloc.stream,
+        emits(
+          const RecordingState.recording(elapsedSeconds: 0, filePath: path),
+        ),
+      );
+      verify(() => recording.resumeRecording()).called(1);
+      await bloc.close();
+    });
+
+    test('the echo of our own pause is not an interruption', () async {
+      when(() => recording.pauseRecording()).thenAnswer((_) async {
+        // Echo lands while the handler still awaits the plugin.
+        nativeStates.add(RecordState.pause);
+        await settle();
+      });
+      final bloc = await started();
+      final seen = <RecordingState>[];
+      final sub = bloc.stream.listen(seen.add);
+
+      bloc.add(const RecordingEvent.pausePressed());
+      await settle();
+      await settle();
+      await sub.cancel();
+      expect(
+        seen.where(
+          (s) => s.maybeWhen(
+            recording: (_, _, _, interrupted) => interrupted,
+            orElse: () => false,
+          ),
+        ),
+        isEmpty,
+      );
+      expect(
+        bloc.state,
+        const RecordingState.recording(
+          elapsedSeconds: 0,
+          filePath: path,
+          isPaused: true,
+        ),
+      );
+      await bloc.close();
+    });
+
+    test('the echo of our own Done is not an early stop', () async {
+      when(() => recording.stopRecording()).thenAnswer((_) async {
+        nativeStates.add(RecordState.stop);
+        await settle();
+      });
+      final bloc = await started();
+      stopwatch.now = const Duration(seconds: 5);
+      final seen = <RecordingState>[];
+      final sub = bloc.stream.listen(seen.add);
+
+      bloc.add(const RecordingEvent.stopPressed());
+      await settle();
+      await settle();
+      await sub.cancel();
+      expect(seen, [
+        const RecordingState.readyToSave(filePath: path, durationSeconds: 5),
+      ]);
+      expect(
+        bloc.state,
+        const RecordingState.readyToSave(filePath: path, durationSeconds: 5),
+      );
+      await bloc.close();
+    });
+
+    test('events outside recording are ignored', () async {
+      final bloc = await started();
+      bloc.add(const RecordingEvent.stopPressed());
+      await bloc.stream.firstWhere(
+        (s) =>
+            s.maybeWhen(readyToSave: (_, _, _, _) => true, orElse: () => false),
+      );
+
+      nativeStates
+        ..add(RecordState.pause)
+        ..add(RecordState.stop);
+      await settle();
+      expect(
+        bloc.state,
+        const RecordingState.readyToSave(filePath: path, durationSeconds: 1),
+      );
+      await bloc.close();
+    });
+
+    group('unexpected stop', () {
+      late Directory dir;
+      late String takePath;
+
+      setUp(() {
+        dir = Directory.systemTemp.createTempSync('recording_stop_test_');
+        takePath = '${dir.path}/take.m4a';
+        when(
+          () => recording.createRecordingPath(),
+        ).thenAnswer((_) async => takePath);
+      });
+
+      tearDown(() => dir.deleteSync(recursive: true));
+
+      test('offers the captured part for upload', () async {
+        File(takePath).writeAsStringSync('audio');
+        final bloc = await started();
+        stopwatch.now = const Duration(seconds: 125);
+
+        nativeStates.add(RecordState.stop);
+        await expectLater(
+          bloc.stream,
+          emits(
+            RecordingState.readyToSave(
+              filePath: takePath,
+              durationSeconds: 125,
+              stoppedEarly: true,
+            ),
+          ),
+        );
+        expect(stopwatch.isRunning, isFalse);
+        verifyNever(() => recording.stopRecording());
+        await bloc.close();
+      });
+
+      test('with no file on disk reports a failure', () async {
+        final bloc = await started();
+        nativeStates.add(RecordState.stop);
+        await expectLater(
+          bloc.stream,
+          emits(const RecordingState.failure(RecordingError.failed)),
+        );
+        await bloc.close();
+      });
+    });
+  });
+
+  group('POST_NOTIFICATIONS on Android', () {
+    late List<List<int>> requested;
+
+    void mockPermissions({required int notificationStatus}) {
+      requested = [];
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(permissionsChannel, (call) async {
+            if (call.method == 'checkPermissionStatus') {
+              return call.arguments == Permission.notification.value
+                  ? notificationStatus
+                  : 1; // granted
+            }
+            if (call.method == 'requestPermissions') {
+              final asked = (call.arguments as List).cast<int>();
+              requested.add(asked);
+              // The user refuses notifications.
+              return {for (final p in asked) p: 0};
+            }
+            return null;
+          });
+    }
+
+    test('asks before the first take; a refusal does not block it', () async {
+      mockPermissions(notificationStatus: 0); // denied, never asked
+      final bloc = buildBloc(askNotificationPermission: true)
+        ..add(const RecordingEvent.startPressed());
+      await bloc.stream.firstWhere(isRecordingState);
+      expect(requested, [
+        [Permission.notification.value],
+      ]);
+      verify(() => recording.startRecording(path)).called(1);
+      await bloc.close();
+    });
+
+    test('does not ask once Android stopped showing the dialog', () async {
+      mockPermissions(notificationStatus: 4); // permanentlyDenied
+      final bloc = buildBloc(askNotificationPermission: true)
+        ..add(const RecordingEvent.startPressed());
+      await bloc.stream.firstWhere(isRecordingState);
+      expect(requested, isEmpty);
+      await bloc.close();
+    });
+
+    test('is skipped off Android', () async {
+      mockPermissions(notificationStatus: 0);
+      final bloc = buildBloc()..add(const RecordingEvent.startPressed());
+      await bloc.stream.firstWhere(isRecordingState);
+      expect(requested, isEmpty);
+      await bloc.close();
+    });
+  });
 }
+
+bool isRecordingState(RecordingState s) =>
+    s.maybeWhen(recording: (_, _, _, _) => true, orElse: () => false);

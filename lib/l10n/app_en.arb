@@ -91,6 +91,11 @@
   "@recordMinutesLeft": {
     "placeholders": { "count": { "type": "int" } }
   },
+  "recordInterruptedBanner": "Recording paused by a call or another app. It resumes on its own, or tap to continue now.",
+  "recordStoppedEarly": "{count, plural, one{Recording stopped early: {count} min saved.} other{Recording stopped early: {count} min saved.}}",
+  "@recordStoppedEarly": {
+    "placeholders": { "count": { "type": "int" } }
+  },
   "note": "Note",
   "deleteNote": "Delete note?",
   "deleteNoteBody": "The file and record will be permanently deleted.",
