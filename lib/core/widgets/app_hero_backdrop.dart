@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:sample/core/theme/obsidian_ui_tokens.dart';
 
 /// Soft brand backdrop for hero surfaces — login, recording stage,
-/// empty states, founder card.
+/// empty states.
 ///
 /// Paints [AppTokens.heroBackdropGradient] (a radial indigo→violet→cyan
 /// blob) behind the child without intercepting hit-testing. Decorative
@@ -36,16 +36,4 @@ class AppHeroBackdrop extends StatelessWidget {
       ],
     );
   }
-}
-
-// ── Backwards-compatible alias ────────────────────────────────────────────
-
-/// Alias for [AppHeroBackdrop]. Prefer the new name in new code.
-class FounderBackdrop extends StatelessWidget {
-  const FounderBackdrop({super.key, required this.child});
-
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) => AppHeroBackdrop(child: child);
 }

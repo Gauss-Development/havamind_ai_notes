@@ -294,21 +294,3 @@ class ObsidianGradientButton extends StatelessWidget {
     isLoading: isLoading,
   );
 }
-
-/// Alias for [AppGradientFab].
-class ObsidianGradientFab extends StatelessWidget {
-  const ObsidianGradientFab({
-    super.key,
-    required this.onPressed,
-    required this.icon,
-    required this.label,
-  });
-
-  final VoidCallback onPressed;
-  final IconData icon;
-  final String label;
-
-  @override
-  Widget build(BuildContext context) =>
-      AppGradientFab(onPressed: onPressed, icon: icon, label: label);
-}
