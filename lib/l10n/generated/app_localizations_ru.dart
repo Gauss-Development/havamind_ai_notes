@@ -102,7 +102,7 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get searchNotes => 'Поиск заметок...';
+  String get searchNotes => 'Поиск встреч...';
 
   @override
   String get searchNotesSemantics => 'Поиск по названию или транскрипту';
@@ -118,7 +118,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String searchNNotesPlaceholder(int count) {
-    return 'Поиск по $count записям...';
+    return 'Поиск по встречам ($count)...';
   }
 
   @override
@@ -495,6 +495,22 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get notesFavoriteRemove => 'Убрать из избранного';
+
+  @override
+  String get notesScreenTitle => 'Встречи';
+
+  @override
+  String get notesFilterAll => 'Все';
+
+  @override
+  String get notesFilterEmptyTitle => 'Нет встреч по этим фильтрам';
+
+  @override
+  String get notesFilterEmptyHint =>
+      'Выберите другой тип или тег или покажите все.';
+
+  @override
+  String get notesFilterReset => 'Показать все';
 
   @override
   String get paywallTitle => 'Каждая встреча в короткой сводке';

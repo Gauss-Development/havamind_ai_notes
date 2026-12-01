@@ -35,12 +35,12 @@
       "count": { "type": "int" }
     }
   },
-  "searchNotes": "Search your notes...",
+  "searchNotes": "Search meetings...",
   "searchNotesSemantics": "Search notes by title or transcript",
   "clearSearch": "Clear search",
   "searchFailed": "Search failed",
   "searchMatchInTranscript": "In transcript",
-  "searchNNotesPlaceholder": "Search {count} notes...",
+  "searchNNotesPlaceholder": "Search meetings ({count})...",
   "@searchNNotesPlaceholder": {
     "placeholders": {
       "count": { "type": "int" }
@@ -182,6 +182,11 @@
   "addTag": "Add tag",
   "notesFavoriteAdd": "Add to favorites",
   "notesFavoriteRemove": "Remove from favorites",
+  "notesScreenTitle": "Meetings",
+  "notesFilterAll": "All",
+  "notesFilterEmptyTitle": "No meetings match these filters",
+  "notesFilterEmptyHint": "Try another type or tag, or show everything.",
+  "notesFilterReset": "Show all",
   "paywallTitle": "Every meeting, summed up",
   "paywallSubtitle": "Record the meeting. Right after it ends you get the summary, key takeaways and next steps, ready to share.",
   "paywallLimitReachedTitle": "You've used this month's minutes",

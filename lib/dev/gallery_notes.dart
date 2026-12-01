@@ -9,7 +9,11 @@ import 'package:sample/core/widgets/app_section_card.dart';
 import 'package:sample/core/widgets/app_state_view.dart';
 import 'package:sample/core/widgets/obsidian_note_list_tile.dart';
 import 'package:sample/features/audio_notes/domain/entities/audio_note_status.dart';
-import 'package:sample/features/audio_notes/presentation/utils/audio_note_status_ui.dart';
+import 'package:sample/features/audio_notes/domain/entities/meeting_summary.dart';
+import 'package:sample/features/audio_notes/presentation/bloc/notes_filter.dart';
+import 'package:sample/features/audio_notes/presentation/utils/meeting_share_formatter.dart';
+import 'package:sample/features/audio_notes/presentation/widgets/notes_filter_bar.dart';
+import 'package:sample/features/search/presentation/widgets/notes_search_field.dart';
 import 'package:sample/features/tags/domain/entities/note_tag.dart';
 import 'package:sample/features/tags/presentation/widgets/tag_chips.dart';
 import 'package:sample/l10n/generated/app_localizations.dart';
@@ -93,23 +97,58 @@ List<Widget> notesGallery(BuildContext context) {
     ),
     _entry(
       context,
-      'AppNoteListTile × status',
+      'AppNoteListTile: meetings',
       Column(
         children: [
-          for (final status in AudioNoteStatus.values)
+          for (final (type, title, summary, status) in [
+            (
+              MeetingType.workMeeting,
+              'Weekly sync with the design team',
+              'Agreed to ship the new onboarding on Friday.',
+              AudioNoteStatus.completed,
+            ),
+            (
+              null,
+              'Legacy pitch note without a meeting type',
+              'Founders pitch for a B2B scheduling tool.',
+              AudioNoteStatus.completed,
+            ),
+            (
+              MeetingType.clientMeeting,
+              'A very long meeting title that wraps onto a second line '
+                  'and then gets cut with an ellipsis',
+              'An equally long summary line that never wraps and ends with '
+                  'an ellipsis instead of pushing the tile taller',
+              AudioNoteStatus.completed,
+            ),
+            (null, 'Processing', null, AudioNoteStatus.processingAnalysis),
+            (null, 'Failed', null, AudioNoteStatus.failed),
+          ])
             Padding(
               padding: const EdgeInsets.only(bottom: AppSpacing.sm),
               child: AppNoteListTile(
                 index: 0,
-                title: 'Weekly sync with the design team',
-                subtitle:
-                    'Nov 29, 2026 14:05 · 12:34 · '
-                    '${audioNoteStatusLabel(l10n, status)}',
+                title: title,
+                typeLabel: type == null ? null : meetingTypeLabel(l10n, type),
+                summary: summary,
+                subtitle: 'Nov 29, 2026 14:05 · 12:34',
                 status: status,
                 trailing: const Icon(Icons.favorite_border_rounded),
                 onTap: () {},
               ),
             ),
+        ],
+      ),
+    ),
+    _entry(context, 'NotesFilterBar', _FilterBarDemo(tags: tags)),
+    _entry(
+      context,
+      'NotesSearchField',
+      Column(
+        children: [
+          NotesSearchField(onQueryChanged: (_) {}),
+          const SizedBox(height: AppSpacing.sm),
+          NotesSearchField(notesCount: 42, onQueryChanged: (_) {}),
         ],
       ),
     ),
@@ -137,3 +176,24 @@ Widget _entry(BuildContext context, String label, Widget child) => Padding(
     ],
   ),
 );
+
+/// Live filter row: taps update the selection.
+class _FilterBarDemo extends StatefulWidget {
+  const _FilterBarDemo({required this.tags});
+
+  final List<NoteTag> tags;
+
+  @override
+  State<_FilterBarDemo> createState() => _FilterBarDemoState();
+}
+
+class _FilterBarDemoState extends State<_FilterBarDemo> {
+  NotesFilter _filter = const NotesFilter();
+
+  @override
+  Widget build(BuildContext context) => NotesFilterBar(
+    filter: _filter,
+    tags: widget.tags,
+    onChanged: (f) => setState(() => _filter = f),
+  );
+}

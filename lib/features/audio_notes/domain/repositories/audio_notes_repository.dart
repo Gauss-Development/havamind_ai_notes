@@ -8,10 +8,13 @@ import 'package:sample/features/audio_notes/domain/entities/plan_version.dart';
 import 'package:sample/features/audio_notes/domain/entities/startup_analysis.dart';
 
 abstract class AudioNotesRepository {
+  /// Newest first. Filters combine with AND; [tagIds] match any tag.
   Future<Either<Failure, List<AudioNote>>> listNotes({
     int limit = 20,
     int offset = 0,
     List<String>? tagIds,
+    MeetingType? meetingType,
+    bool favoritesOnly = false,
   });
 
   Future<Either<Failure, List<AudioNote>>> searchNotesByTitle({

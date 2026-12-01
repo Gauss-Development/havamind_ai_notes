@@ -16,6 +16,7 @@ class AudioNote extends Equatable {
     this.templateId = RecordingTemplateIds.founderPitch,
     this.lastProcessingError,
     this.meetingType,
+    this.summaryPreview,
   });
 
   final String id;
@@ -42,6 +43,10 @@ class AudioNote extends Equatable {
   /// Null for legacy (startup-analysis) notes and before processing.
   final MeetingType? meetingType;
 
+  /// First line of the analysis summary, for list rows. Null until analysed
+  /// and on rows loaded without the `startup_analyses` embed.
+  final String? summaryPreview;
+
   @override
   List<Object?> get props => [
     id,
@@ -55,5 +60,6 @@ class AudioNote extends Equatable {
     templateId,
     lastProcessingError,
     meetingType,
+    summaryPreview,
   ];
 }

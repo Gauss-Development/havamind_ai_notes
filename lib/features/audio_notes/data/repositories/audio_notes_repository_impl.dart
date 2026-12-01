@@ -47,20 +47,30 @@ class AudioNotesRepositoryImpl implements AudioNotesRepository {
     int limit = 20,
     int offset = 0,
     List<String>? tagIds,
+    MeetingType? meetingType,
+    bool favoritesOnly = false,
   }) async {
+    // The offline cache holds the unfiltered first page only.
+    final cacheable =
+        offset == 0 &&
+        (tagIds?.isEmpty ?? true) &&
+        meetingType == null &&
+        !favoritesOnly;
     try {
       final list = await _remote.listForCurrentUser(
         limit: limit,
         offset: offset,
         tagIds: tagIds,
+        meetingType: meetingType,
+        favoritesOnly: favoritesOnly,
       );
-      if (offset == 0) {
+      if (cacheable) {
         _local?.cacheNotes(list);
       }
       return Right(list);
     } catch (e) {
       await _maybeHandleAuthError(e);
-      if (offset == 0) {
+      if (cacheable) {
         final cached = _local?.getCachedNotes();
         if (cached != null && cached.isNotEmpty) {
           return Right(cached);
