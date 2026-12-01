@@ -494,6 +494,18 @@ abstract class AppLocalizations {
   /// **'Delete and leave'**
   String get recordLeaveConfirm;
 
+  /// No description provided for @recordDiscardConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this recording? This can\'t be undone.'**
+  String get recordDiscardConfirm;
+
+  /// No description provided for @recordMinutesLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} min left, then recording stops} other{{count} min left, then recording stops}}'**
+  String recordMinutesLeft(int count);
+
   /// No description provided for @note.
   ///
   /// In en, this message translates to:

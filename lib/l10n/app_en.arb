@@ -86,6 +86,11 @@
   "recordLeaveTitle": "Recording not uploaded",
   "recordLeaveBody": "Delete it and leave?",
   "recordLeaveConfirm": "Delete and leave",
+  "recordDiscardConfirm": "Delete this recording? This can't be undone.",
+  "recordMinutesLeft": "{count, plural, one{{count} min left, then recording stops} other{{count} min left, then recording stops}}",
+  "@recordMinutesLeft": {
+    "placeholders": { "count": { "type": "int" } }
+  },
   "note": "Note",
   "deleteNote": "Delete note?",
   "deleteNoteBody": "The file and record will be permanently deleted.",

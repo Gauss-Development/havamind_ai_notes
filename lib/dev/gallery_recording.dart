@@ -7,6 +7,8 @@ import 'package:sample/core/widgets/app_list_row.dart';
 import 'package:sample/core/widgets/app_progress_ring.dart';
 import 'package:sample/core/widgets/app_sheet_scaffold.dart';
 import 'package:sample/core/widgets/app_status_pill.dart';
+import 'package:sample/features/audio_notes/presentation/widgets/recording/recording_mic_action_button.dart';
+import 'package:sample/features/audio_notes/presentation/widgets/recording/recording_waveform.dart';
 
 List<Widget> recordingGallery(BuildContext context) {
   final t = context.appTokens;
@@ -120,8 +122,73 @@ List<Widget> recordingGallery(BuildContext context) {
         ],
       ),
     ),
+    _entry(
+      context,
+      'RecordingWaveform (static history)',
+      Column(
+        children: [
+          for (final (name, levels) in _waveSamples) ...[
+            Align(alignment: Alignment.centerLeft, child: Text(name)),
+            RecordingWaveform(color: t.primary, initialLevels: levels),
+            const SizedBox(height: AppSpacing.sm),
+          ],
+        ],
+      ),
+    ),
+    _entry(
+      context,
+      'RecordingMicActionButton + progress ring',
+      Wrap(
+        spacing: AppSpacing.base,
+        runSpacing: AppSpacing.base,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        children: [
+          for (final (name, progress, icon, color) in [
+            ('Idle', 0.0, Icons.mic_rounded, t.primary),
+            ('Halfway', 0.5, Icons.pause_rounded, t.primary),
+            ('≤ 5 min left', 0.95, Icons.pause_rounded, t.warning),
+            ('Paused', 0.3, Icons.mic_rounded, t.primary),
+          ])
+            Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                RecordingMicActionButton(
+                  color: t.primary,
+                  iconColor: t.onPrimaryButton,
+                  icon: icon,
+                  semanticLabel: name,
+                  scale: RecordingMicScale.small,
+                  progress: progress,
+                  progressColor: color,
+                  onPressed: () {},
+                ),
+                Text(name),
+              ],
+            ),
+        ],
+      ),
+    ),
   ];
 }
+
+/// Fixed level histories (0..1, oldest first) for the static waveform.
+final _waveSamples = <(String, List<double>)>[
+  ('Silence', List.filled(RecordingWaveform.barCount, 0.0)),
+  (
+    'Speech',
+    [
+      for (var i = 0; i < RecordingWaveform.barCount; i++)
+        0.25 + 0.35 * ((i * 7) % 5) / 4,
+    ],
+  ),
+  (
+    'Loud',
+    [
+      for (var i = 0; i < RecordingWaveform.barCount; i++)
+        0.6 + 0.4 * ((i * 3) % 4) / 3,
+    ],
+  ),
+];
 
 void _showSheet(BuildContext context, {String? title}) {
   showModalBottomSheet<void>(

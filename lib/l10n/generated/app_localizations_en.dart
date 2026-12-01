@@ -230,6 +230,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get recordLeaveConfirm => 'Delete and leave';
 
   @override
+  String get recordDiscardConfirm =>
+      'Delete this recording? This can\'t be undone.';
+
+  @override
+  String recordMinutesLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count min left, then recording stops',
+      one: '$count min left, then recording stops',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get note => 'Note';
 
   @override

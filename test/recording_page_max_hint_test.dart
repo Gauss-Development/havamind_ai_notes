@@ -28,7 +28,13 @@ void main() {
   setUp(() {
     getCurrentUsage = _MockGetCurrentUsage();
     getIt
-      ..registerFactory<AudioRecordingService>(_MockRecordingService.new)
+      ..registerFactory<AudioRecordingService>(() {
+        final service = _MockRecordingService();
+        when(
+          () => service.amplitudeLevels(),
+        ).thenAnswer((_) => const Stream.empty());
+        return service;
+      })
       ..registerFactory<ProcessLocalAudioNoteUseCase>(
         _MockProcessLocalAudioNote.new,
       )
