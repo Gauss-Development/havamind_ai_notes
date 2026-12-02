@@ -1077,4 +1077,24 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get meetingTranscript => 'Расшифровка';
+
+  @override
+  String get onbDemoTitleHandwritten =>
+      'Больше не нужно писать и слушать одновременно';
+
+  @override
+  String get onbDemoTitlePhoneNotes =>
+      'Конспект соберётся сам, без набора текста';
+
+  @override
+  String get onbDemoTitleMemory => 'Решения и задачи не забудутся';
+
+  @override
+  String get onbDemoTitleDefault => 'Итоги каждой встречи в одном месте';
+
+  @override
+  String get onbDemoSample => 'Пример конспекта';
+
+  @override
+  String get onbDemoCta => 'Хочу так же';
 }

@@ -347,5 +347,11 @@
   "meetingSummary": "Кратко",
   "meetingTakeaways": "Выводы",
   "meetingTopics": "О чём говорили",
-  "meetingTranscript": "Расшифровка"
+  "meetingTranscript": "Расшифровка",
+  "onbDemoTitleHandwritten": "Больше не нужно писать и слушать одновременно",
+  "onbDemoTitlePhoneNotes": "Конспект соберётся сам, без набора текста",
+  "onbDemoTitleMemory": "Решения и задачи не забудутся",
+  "onbDemoTitleDefault": "Итоги каждой встречи в одном месте",
+  "onbDemoSample": "Пример конспекта",
+  "onbDemoCta": "Хочу так же"
 }

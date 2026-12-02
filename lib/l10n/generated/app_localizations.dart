@@ -1957,6 +1957,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Transcript'**
   String get meetingTranscript;
+
+  /// No description provided for @onbDemoTitleHandwritten.
+  ///
+  /// In en, this message translates to:
+  /// **'No more writing and listening at once'**
+  String get onbDemoTitleHandwritten;
+
+  /// No description provided for @onbDemoTitlePhoneNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes that write themselves'**
+  String get onbDemoTitlePhoneNotes;
+
+  /// No description provided for @onbDemoTitleMemory.
+  ///
+  /// In en, this message translates to:
+  /// **'Decisions and tasks won\'t slip your mind'**
+  String get onbDemoTitleMemory;
+
+  /// No description provided for @onbDemoTitleDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'Every meeting\'s outcome in one place'**
+  String get onbDemoTitleDefault;
+
+  /// No description provided for @onbDemoSample.
+  ///
+  /// In en, this message translates to:
+  /// **'Sample notes'**
+  String get onbDemoSample;
+
+  /// No description provided for @onbDemoCta.
+  ///
+  /// In en, this message translates to:
+  /// **'I want this'**
+  String get onbDemoCta;
 }
 
 class _AppLocalizationsDelegate
