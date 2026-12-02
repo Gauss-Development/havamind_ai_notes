@@ -246,6 +246,32 @@ class AppLocalizationsEn extends AppLocalizations {
       'Recording paused by a call or another app. It resumes on its own, or tap to continue now.';
 
   @override
+  String get onbRecTitle => 'Try it yourself';
+
+  @override
+  String get onbRecBody =>
+      'Take 30 seconds to say what\'s on today. We\'ll turn it into notes with tasks.';
+
+  @override
+  String get onbRecMic =>
+      'We\'ll ask for microphone access, used only for recording';
+
+  @override
+  String get onbRecScreenOff => 'Recording keeps going with the screen off';
+
+  @override
+  String get onbRecCall => 'A phone call pauses the recording';
+
+  @override
+  String get onbRecRecord => 'Record';
+
+  @override
+  String get onbRecLater => 'Later';
+
+  @override
+  String get onbRecHint => 'Say what\'s on today: meetings, tasks, deadlines';
+
+  @override
   String recordStoppedEarly(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,

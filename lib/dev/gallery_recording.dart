@@ -9,6 +9,8 @@ import 'package:sample/core/widgets/app_sheet_scaffold.dart';
 import 'package:sample/core/widgets/app_status_pill.dart';
 import 'package:sample/features/audio_notes/presentation/widgets/recording/recording_mic_action_button.dart';
 import 'package:sample/features/audio_notes/presentation/widgets/recording/recording_waveform.dart';
+import 'package:sample/features/onboarding/presentation/widgets/onboarding_first_recording_page.dart';
+import 'package:sample/l10n/generated/app_localizations.dart';
 
 List<Widget> recordingGallery(BuildContext context) {
   final t = context.appTokens;
@@ -166,6 +168,33 @@ List<Widget> recordingGallery(BuildContext context) {
               ],
             ),
         ],
+      ),
+    ),
+    _entry(
+      context,
+      'RecordingPage hint (onboarding, idle and recording only)',
+      AppBanner(
+        text: AppLocalizations.of(context)!.onbRecHint,
+        icon: Icons.tips_and_updates_outlined,
+      ),
+    ),
+    _entry(
+      context,
+      'OnboardingFirstRecordingPage (height 667)',
+      ClipRRect(
+        borderRadius: BorderRadius.circular(AppTokens.radiusXl),
+        child: SizedBox(
+          height: 667,
+          child: MediaQuery.removePadding(
+            context: context,
+            removeTop: true,
+            removeBottom: true,
+            child: OnboardingFirstRecordingPage(
+              onRecord: () {},
+              onLater: () {},
+            ),
+          ),
+        ),
       ),
     ),
   ];
