@@ -80,6 +80,7 @@ class OnboardingDemoPage extends StatelessWidget {
             ),
           ),
         ),
+        const SizedBox(height: AppSpacing.md),
         AppGradientButton(
           onPressed: onNext,
           label: l10n.onbDemoCta,

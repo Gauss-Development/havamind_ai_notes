@@ -1099,7 +1099,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get onbDemoCta => 'Хочу так же';
 
   @override
-  String get onbIntroTitle => 'Говорите. Конспект напишем мы';
+  String get onbIntroTitle => 'Говорите. Конспект напишем мы';
 
   @override
   String get onbIntroSubtitle =>
