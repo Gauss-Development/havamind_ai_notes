@@ -99,6 +99,10 @@
   "deleteNote": "Delete note?",
   "deleteNoteBody": "The file and record will be permanently deleted.",
   "delete": "Delete",
+  "onbProgress": "Step {current} of {total}",
+  "@onbProgress": {
+    "placeholders": { "current": { "type": "int" }, "total": { "type": "int" } }
+  },
   "summary": "Summary",
   "analysis": "Analysis",
   "transcript": "Transcript",

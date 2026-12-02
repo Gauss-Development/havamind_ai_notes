@@ -536,6 +536,12 @@ abstract class AppLocalizations {
   /// **'Delete'**
   String get delete;
 
+  /// No description provided for @onbProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {current} of {total}'**
+  String onbProgress(int current, int total);
+
   /// No description provided for @summary.
   ///
   /// In en, this message translates to:

@@ -274,6 +274,11 @@ class AppLocalizationsRu extends AppLocalizations {
   String get delete => 'Удалить';
 
   @override
+  String onbProgress(int current, int total) {
+    return 'Шаг $current из $total';
+  }
+
+  @override
   String get summary => 'Обзор';
 
   @override

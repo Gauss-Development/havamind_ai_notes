@@ -270,6 +270,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get delete => 'Delete';
 
   @override
+  String onbProgress(int current, int total) {
+    return 'Step $current of $total';
+  }
+
+  @override
   String get summary => 'Summary';
 
   @override

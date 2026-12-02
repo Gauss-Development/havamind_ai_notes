@@ -73,6 +73,7 @@
   "deleteNote": "Удалить заметку?",
   "deleteNoteBody": "Файл и запись будут удалены без восстановления.",
   "delete": "Удалить",
+  "onbProgress": "Шаг {current} из {total}",
   "summary": "Обзор",
   "analysis": "Анализ",
   "transcript": "Транскрипт",

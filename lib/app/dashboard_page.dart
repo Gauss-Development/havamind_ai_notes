@@ -10,6 +10,7 @@ import 'package:sample/features/favorites/presentation/bloc/favorites_bloc.dart'
 import 'package:sample/features/subscription/presentation/cubit/subscription_cubit.dart';
 import 'package:sample/features/tags/presentation/bloc/tags_cubit.dart';
 import 'package:sample/features/favorites/presentation/pages/favorites_page.dart';
+import 'package:sample/features/onboarding/presentation/widgets/first_recording_launcher.dart';
 import 'package:sample/features/profile/presentation/pages/profile_page.dart';
 import 'package:sample/l10n/generated/app_localizations.dart';
 
@@ -98,20 +99,23 @@ class _DashboardPageState extends State<DashboardPage> {
             orElse: () {},
           );
         },
-        child: Scaffold(
-          body: IndexedStack(
-            index: _currentIndex,
-            children: [
-              NotesListPage(profile: widget.profile),
-              const FavoritesPage(),
-              ProfilePage(profile: widget.profile),
-            ],
-          ),
-          extendBody: true,
-          bottomNavigationBar: AppFloatingNavBar(
-            items: _items(l10n),
-            currentIndex: _currentIndex,
-            onTap: (i) => setState(() => _currentIndex = i),
+        child: FirstRecordingLauncher(
+          storage: getIt(),
+          child: Scaffold(
+            body: IndexedStack(
+              index: _currentIndex,
+              children: [
+                NotesListPage(profile: widget.profile),
+                const FavoritesPage(),
+                ProfilePage(profile: widget.profile),
+              ],
+            ),
+            extendBody: true,
+            bottomNavigationBar: AppFloatingNavBar(
+              items: _items(l10n),
+              currentIndex: _currentIndex,
+              onTap: (i) => setState(() => _currentIndex = i),
+            ),
           ),
         ),
       ),

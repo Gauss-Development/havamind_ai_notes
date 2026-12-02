@@ -104,7 +104,7 @@ Ensure Xcode schemes match **Flavorizr** production configuration.
 
 - App record; privacy policy URL; encryption export compliance (typically exempt if HTTPS-only — confirm for your case).
 - **App Privacy** labels: consistent with Supabase, RevenueCat, audio, purchases.
-- **Review notes**: Google OAuth + `havamind://login-callback` (or your configured scheme); test account if required.
+- **Review notes**: Google OAuth + `havamind://login-callback` (or your configured scheme). Sign-in is required: recordings, AI processing and the meeting history are tied to the user's account, so the core features cannot be tried without one (guideline 5.1.1(v)). Give reviewers a test account (email + password) with a few processed meetings, and point to account deletion in Profile.
 - StoreKit products aligned with **RevenueCat** production iOS app.
 
 ---

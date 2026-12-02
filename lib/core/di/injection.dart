@@ -1,6 +1,7 @@
 import 'package:get_it/get_it.dart';
 import 'package:sample/core/config/environment_config.dart';
 import 'package:sample/core/theme/app_theme_cubit.dart';
+import 'package:sample/features/onboarding/data/onboarding_storage.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sample/features/auth/data/datasources/profile_remote_data_source.dart';
 import 'package:sample/features/auth/data/repositories/auth_repository_impl.dart';
@@ -70,6 +71,9 @@ Future<void> configureDependencies() async {
   getIt.registerSingleton<SharedPreferences>(prefs);
 
   getIt.registerLazySingleton<AppThemeCubit>(() => AppThemeCubit(getIt()));
+  getIt.registerLazySingleton<OnboardingStorage>(
+    () => OnboardingStorage(getIt()),
+  );
 
   getIt.registerLazySingleton<SupabaseClient>(() => Supabase.instance.client);
 
