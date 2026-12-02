@@ -1036,4 +1036,24 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get meetingTranscript => 'Transcript';
+
+  @override
+  String get onbDemoTitleHandwritten => 'No more writing and listening at once';
+
+  @override
+  String get onbDemoTitlePhoneNotes => 'Notes that write themselves';
+
+  @override
+  String get onbDemoTitleMemory => 'Decisions and tasks won\'t slip your mind';
+
+  @override
+  String get onbDemoTitleDefault => 'Every meeting\'s outcome in one place';
+
+  @override
+  String onbDemoSample(String type) {
+    return 'Sample: $type';
+  }
+
+  @override
+  String get onbDemoCta => 'I want this';
 }

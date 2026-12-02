@@ -18,17 +18,31 @@ import 'package:sample/l10n/generated/app_localizations.dart';
 /// `blocks` are rendered generically — no per-type code besides the label.
 /// With [summary] null (analysis missing) it is a fallback: no type chip,
 /// a "summary unavailable" card and the transcript, open.
+///
+/// [readOnly] drops tags, rename and type change, so no NoteDetailBloc or
+/// TagsCubit is needed (onboarding sample). [header] scrolls above the note.
 class MeetingNoteView extends StatelessWidget {
   const MeetingNoteView({
     super.key,
     required this.note,
     required this.summary,
     this.transcript,
+    this.readOnly = false,
+    this.header,
+    this.padding = const EdgeInsets.fromLTRB(
+      AppSpacing.lg,
+      AppSpacing.base,
+      AppSpacing.lg,
+      AppSpacing.xxxl,
+    ),
   });
 
   final AudioNote note;
   final MeetingSummary? summary;
   final AudioNoteTranscript? transcript;
+  final bool readOnly;
+  final Widget? header;
+  final EdgeInsetsGeometry padding;
 
   @override
   Widget build(BuildContext context) {
@@ -44,13 +58,9 @@ class MeetingNoteView extends StatelessWidget {
     );
 
     return ListView(
-      padding: const EdgeInsets.fromLTRB(
-        AppSpacing.lg,
-        AppSpacing.base,
-        AppSpacing.lg,
-        AppSpacing.xxxl,
-      ),
+      padding: padding,
       children: [
+        ?header,
         Row(
           children: [
             if (summary != null) ...[
@@ -68,9 +78,13 @@ class MeetingNoteView extends StatelessWidget {
           ],
         ),
         const SizedBox(height: AppSpacing.sm),
-        _EditableTitle(note: note),
-        const SizedBox(height: AppSpacing.base),
-        NoteTagsSection(noteId: note.id),
+        if (readOnly)
+          Text(note.title, style: theme.textTheme.headlineLarge)
+        else ...[
+          _EditableTitle(note: note),
+          const SizedBox(height: AppSpacing.base),
+          NoteTagsSection(noteId: note.id),
+        ],
         if (summary == null)
           _section(l10n.meetingSummary, [
             Text(l10n.notesSummaryUnavailable, style: bodyStyle),
@@ -130,12 +144,23 @@ class MeetingNoteView extends StatelessWidget {
 
   Widget _typeChip(BuildContext context, MeetingType type) {
     final t = context.appTokens;
+    final label = Text(meetingTypeLabel(AppLocalizations.of(context)!, type));
+    final labelStyle = Theme.of(
+      context,
+    ).textTheme.labelMedium?.copyWith(color: t.primary);
+    if (readOnly) {
+      return Chip(
+        label: label,
+        labelStyle: labelStyle,
+        backgroundColor: t.surfaceContainer,
+        side: BorderSide.none,
+        shape: const StadiumBorder(),
+      );
+    }
     return ActionChip(
       avatar: Icon(Icons.swap_horiz_rounded, size: 16, color: t.primary),
-      label: Text(meetingTypeLabel(AppLocalizations.of(context)!, type)),
-      labelStyle: Theme.of(
-        context,
-      ).textTheme.labelMedium?.copyWith(color: t.primary),
+      label: label,
+      labelStyle: labelStyle,
       backgroundColor: t.surfaceContainer,
       side: BorderSide.none,
       shape: const StadiumBorder(),

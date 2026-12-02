@@ -398,5 +398,16 @@
   "meetingSummary": "Summary",
   "meetingTakeaways": "Takeaways",
   "meetingTopics": "What was discussed",
-  "meetingTranscript": "Transcript"
+  "meetingTranscript": "Transcript",
+  "onbDemoTitleHandwritten": "No more writing and listening at once",
+  "onbDemoTitlePhoneNotes": "Notes that write themselves",
+  "onbDemoTitleMemory": "Decisions and tasks won't slip your mind",
+  "onbDemoTitleDefault": "Every meeting's outcome in one place",
+  "onbDemoSample": "Sample: {type}",
+  "@onbDemoSample": {
+    "placeholders": {
+      "type": { "type": "String" }
+    }
+  },
+  "onbDemoCta": "I want this"
 }
