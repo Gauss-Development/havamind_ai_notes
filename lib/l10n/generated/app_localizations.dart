@@ -1993,6 +1993,126 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'I want this'**
   String get onbDemoCta;
+
+  /// No description provided for @onbIntroTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You talk. We\'ll write the notes.'**
+  String get onbIntroTitle;
+
+  /// No description provided for @onbIntroSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Record a meeting and get the summary, decisions and tasks right after it.'**
+  String get onbIntroSubtitle;
+
+  /// No description provided for @onbIntroStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Get started'**
+  String get onbIntroStart;
+
+  /// No description provided for @onbIntroSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Already have an account? Sign in'**
+  String get onbIntroSignIn;
+
+  /// No description provided for @onbIntroCardDecisions.
+  ///
+  /// In en, this message translates to:
+  /// **'Decisions'**
+  String get onbIntroCardDecisions;
+
+  /// No description provided for @onbIntroCardTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks'**
+  String get onbIntroCardTasks;
+
+  /// No description provided for @onbIntroCardNextSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'Next steps'**
+  String get onbIntroCardNextSteps;
+
+  /// No description provided for @onbQuizKindsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What meetings do you have?'**
+  String get onbQuizKindsTitle;
+
+  /// No description provided for @onbQuizKindsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick all that apply'**
+  String get onbQuizKindsHint;
+
+  /// No description provided for @onbQuizKindStandups.
+  ///
+  /// In en, this message translates to:
+  /// **'Stand-ups and calls'**
+  String get onbQuizKindStandups;
+
+  /// No description provided for @onbQuizKindOneOnOne.
+  ///
+  /// In en, this message translates to:
+  /// **'One-on-ones'**
+  String get onbQuizKindOneOnOne;
+
+  /// No description provided for @onbQuizKindClients.
+  ///
+  /// In en, this message translates to:
+  /// **'Client meetings'**
+  String get onbQuizKindClients;
+
+  /// No description provided for @onbQuizKindPitches.
+  ///
+  /// In en, this message translates to:
+  /// **'Pitches and investor meetings'**
+  String get onbQuizKindPitches;
+
+  /// No description provided for @onbQuizKindOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Lectures and other'**
+  String get onbQuizKindOther;
+
+  /// No description provided for @onbQuizContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get onbQuizContinue;
+
+  /// No description provided for @onbQuizHabitTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How do you keep meeting outcomes now?'**
+  String get onbQuizHabitTitle;
+
+  /// No description provided for @onbQuizHabitHandwritten.
+  ///
+  /// In en, this message translates to:
+  /// **'Handwritten notes'**
+  String get onbQuizHabitHandwritten;
+
+  /// No description provided for @onbQuizHabitPhoneNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'In a notes app'**
+  String get onbQuizHabitPhoneNotes;
+
+  /// No description provided for @onbQuizHabitMemory.
+  ///
+  /// In en, this message translates to:
+  /// **'In my head'**
+  String get onbQuizHabitMemory;
+
+  /// No description provided for @onbQuizHabitNone.
+  ///
+  /// In en, this message translates to:
+  /// **'I don\'t'**
+  String get onbQuizHabitNone;
 }
 
 class _AppLocalizationsDelegate
