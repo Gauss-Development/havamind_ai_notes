@@ -15,20 +15,37 @@ import 'package:sample/features/subscription/presentation/widgets/paywall_sheet.
 import 'package:sample/l10n/generated/app_localizations.dart';
 
 class RecordingPage extends StatelessWidget {
-  const RecordingPage({super.key, this.initialTemplateId});
+  const RecordingPage({
+    super.key,
+    this.initialTemplateId,
+    this.hint,
+    this.autoStart = false,
+  });
 
   final String? initialTemplateId;
+
+  /// What to talk about, shown until the take is stopped.
+  final String? hint;
+
+  /// Starts recording on open; the bloc asks for the microphone (and
+  /// notifications on Android 13+) first, so the system prompt shows up
+  /// right after the screen that explained it.
+  final bool autoStart;
 
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (_) => RecordingBloc(
-        recordingService: getIt(),
-        processLocalAudioNote: getIt(),
-        getCurrentUsage: getIt(),
-        initialTemplateId: initialTemplateId,
-      )..add(const RecordingEvent.opened()),
-      child: const _RecordingView(),
+      create: (_) {
+        final bloc = RecordingBloc(
+          recordingService: getIt(),
+          processLocalAudioNote: getIt(),
+          getCurrentUsage: getIt(),
+          initialTemplateId: initialTemplateId,
+        )..add(const RecordingEvent.opened());
+        if (autoStart) bloc.add(const RecordingEvent.startPressed());
+        return bloc;
+      },
+      child: _RecordingView(hint: hint),
     );
   }
 }
@@ -46,7 +63,9 @@ int? recordingWarningMinutes(int elapsedSeconds, int maxSeconds) {
 }
 
 class _RecordingView extends StatelessWidget {
-  const _RecordingView();
+  const _RecordingView({this.hint});
+
+  final String? hint;
 
   RecordingMicScale _micScaleForHeight(double height) {
     if (height < 560) return RecordingMicScale.small;
@@ -102,6 +121,12 @@ class _RecordingView extends StatelessWidget {
         final warnMinutes = isRecording
             ? recordingWarningMinutes(elapsed, maxSeconds)
             : null;
+        // Nothing left to say once the take is stopped.
+        final hintText = state.maybeWhen(
+          idle: (_, _) => hint,
+          recording: (_, _, _, _) => hint,
+          orElse: () => null,
+        );
 
         return PopScope(
           canPop: !hasUnsavedTake,
@@ -152,6 +177,17 @@ class _RecordingView extends StatelessWidget {
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.stretch,
                                 children: [
+                                  if (hintText != null) ...[
+                                    SizedBox(
+                                      height: compact
+                                          ? AppSpacing.sm
+                                          : AppSpacing.lg,
+                                    ),
+                                    AppBanner(
+                                      text: hintText,
+                                      icon: Icons.tips_and_updates_outlined,
+                                    ),
+                                  ],
                                   SizedBox(
                                     height: compact
                                         ? AppSpacing.sm

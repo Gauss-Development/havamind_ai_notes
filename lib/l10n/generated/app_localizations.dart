@@ -506,6 +506,54 @@ abstract class AppLocalizations {
   /// **'Recording paused by a call or another app. It resumes on its own, or tap to continue now.'**
   String get recordInterruptedBanner;
 
+  /// No description provided for @onbRecTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Try it yourself'**
+  String get onbRecTitle;
+
+  /// No description provided for @onbRecBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Take 30 seconds to say what\'s on today. We\'ll turn it into notes with tasks.'**
+  String get onbRecBody;
+
+  /// No description provided for @onbRecMic.
+  ///
+  /// In en, this message translates to:
+  /// **'We\'ll ask for microphone access, used only for recording'**
+  String get onbRecMic;
+
+  /// No description provided for @onbRecScreenOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Recording keeps going with the screen off'**
+  String get onbRecScreenOff;
+
+  /// No description provided for @onbRecCall.
+  ///
+  /// In en, this message translates to:
+  /// **'A phone call pauses the recording'**
+  String get onbRecCall;
+
+  /// No description provided for @onbRecRecord.
+  ///
+  /// In en, this message translates to:
+  /// **'Record'**
+  String get onbRecRecord;
+
+  /// No description provided for @onbRecLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Later'**
+  String get onbRecLater;
+
+  /// No description provided for @onbRecHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Say what\'s on today: meetings, tasks, deadlines'**
+  String get onbRecHint;
+
   /// No description provided for @recordStoppedEarly.
   ///
   /// In en, this message translates to:

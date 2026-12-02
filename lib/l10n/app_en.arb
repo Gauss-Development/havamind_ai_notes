@@ -91,6 +91,14 @@
     "placeholders": { "count": { "type": "int" } }
   },
   "recordInterruptedBanner": "Recording paused by a call or another app. It resumes on its own, or tap to continue now.",
+  "onbRecTitle": "Try it yourself",
+  "onbRecBody": "Take 30 seconds to say what's on today. We'll turn it into notes with tasks.",
+  "onbRecMic": "We'll ask for microphone access, used only for recording",
+  "onbRecScreenOff": "Recording keeps going with the screen off",
+  "onbRecCall": "A phone call pauses the recording",
+  "onbRecRecord": "Record",
+  "onbRecLater": "Later",
+  "onbRecHint": "Say what's on today: meetings, tasks, deadlines",
   "recordStoppedEarly": "{count, plural, one{Recording stopped early: {count} min saved.} other{Recording stopped early: {count} min saved.}}",
   "@recordStoppedEarly": {
     "placeholders": { "count": { "type": "int" } }

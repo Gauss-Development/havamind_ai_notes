@@ -248,6 +248,33 @@ class AppLocalizationsRu extends AppLocalizations {
       'Запись на паузе: звонок или другое приложение. Продолжится сама, или нажмите, чтобы продолжить сейчас.';
 
   @override
+  String get onbRecTitle => 'Попробуйте на себе';
+
+  @override
+  String get onbRecBody =>
+      'Расскажите за 30 секунд, что у вас сегодня по плану. Мы превратим это в конспект с задачами.';
+
+  @override
+  String get onbRecMic =>
+      'Попросим доступ к микрофону, он нужен только для записи';
+
+  @override
+  String get onbRecScreenOff => 'Запись идёт и с выключенным экраном';
+
+  @override
+  String get onbRecCall => 'Звонок ставит запись на паузу';
+
+  @override
+  String get onbRecRecord => 'Записать';
+
+  @override
+  String get onbRecLater => 'Позже';
+
+  @override
+  String get onbRecHint =>
+      'Расскажите, что сегодня по плану: встречи, задачи, сроки';
+
+  @override
   String recordStoppedEarly(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
