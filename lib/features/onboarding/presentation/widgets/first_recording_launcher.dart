@@ -4,6 +4,7 @@ import 'package:sample/features/audio_notes/presentation/utils/open_note_detail.
 import 'package:sample/features/audio_notes/presentation/utils/recording_flow.dart';
 import 'package:sample/features/onboarding/data/onboarding_storage.dart';
 import 'package:sample/features/onboarding/presentation/widgets/onboarding_first_recording_page.dart';
+import 'package:sample/l10n/generated/app_localizations.dart';
 
 /// Offers the trial recording once, right after a sign-in that followed the
 /// onboarding demo: prep screen → recording → the meeting page, where the
@@ -45,7 +46,11 @@ class _FirstRecordingLauncherState extends State<FirstRecordingLauncher> {
       ),
     );
     if (record != true || !mounted) return;
-    final note = await openRecordingFlow(context);
+    final note = await openRecordingFlow(
+      context,
+      hint: AppLocalizations.of(context)!.onbRecHint,
+      autoStart: true,
+    );
     if (note is! AudioNote || !mounted) return;
     await openNoteDetail(context, note.id);
   }
