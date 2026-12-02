@@ -1045,4 +1045,65 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get meetingTranscript => 'Расшифровка';
+
+  @override
+  String get onbIntroTitle => 'Говорите. Конспект напишем мы';
+
+  @override
+  String get onbIntroSubtitle =>
+      'Запишите встречу и сразу после неё получите итоги, решения и задачи';
+
+  @override
+  String get onbIntroStart => 'Начать';
+
+  @override
+  String get onbIntroSignIn => 'Уже есть аккаунт? Войти';
+
+  @override
+  String get onbIntroCardDecisions => 'Решения';
+
+  @override
+  String get onbIntroCardTasks => 'Задачи';
+
+  @override
+  String get onbIntroCardNextSteps => 'Следующие шаги';
+
+  @override
+  String get onbQuizKindsTitle => 'Какие встречи у вас бывают?';
+
+  @override
+  String get onbQuizKindsHint => 'Можно выбрать несколько';
+
+  @override
+  String get onbQuizKindStandups => 'Планёрки и созвоны';
+
+  @override
+  String get onbQuizKindOneOnOne => 'Встречи один на один';
+
+  @override
+  String get onbQuizKindClients => 'Встречи с клиентами';
+
+  @override
+  String get onbQuizKindPitches => 'Питчи и встречи с инвесторами';
+
+  @override
+  String get onbQuizKindOther => 'Лекции и другое';
+
+  @override
+  String get onbQuizContinue => 'Дальше';
+
+  @override
+  String get onbQuizHabitTitle => 'Как сейчас сохраняете итоги встреч?';
+
+  @override
+  String get onbQuizHabitHandwritten => 'Пишу от руки';
+
+  @override
+  String get onbQuizHabitPhoneNotes => 'В заметках телефона';
+
+  @override
+  String get onbQuizHabitMemory => 'Держу в голове';
+
+  @override
+  String get onbQuizHabitNone => 'Никак';
 }

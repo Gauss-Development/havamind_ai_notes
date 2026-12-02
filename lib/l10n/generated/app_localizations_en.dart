@@ -1036,4 +1036,65 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get meetingTranscript => 'Transcript';
+
+  @override
+  String get onbIntroTitle => 'You talk. We\'ll write the notes.';
+
+  @override
+  String get onbIntroSubtitle =>
+      'Record a meeting and get the summary, decisions and tasks right after it.';
+
+  @override
+  String get onbIntroStart => 'Get started';
+
+  @override
+  String get onbIntroSignIn => 'Already have an account? Sign in';
+
+  @override
+  String get onbIntroCardDecisions => 'Decisions';
+
+  @override
+  String get onbIntroCardTasks => 'Tasks';
+
+  @override
+  String get onbIntroCardNextSteps => 'Next steps';
+
+  @override
+  String get onbQuizKindsTitle => 'What meetings do you have?';
+
+  @override
+  String get onbQuizKindsHint => 'Pick all that apply';
+
+  @override
+  String get onbQuizKindStandups => 'Stand-ups and calls';
+
+  @override
+  String get onbQuizKindOneOnOne => 'One-on-ones';
+
+  @override
+  String get onbQuizKindClients => 'Client meetings';
+
+  @override
+  String get onbQuizKindPitches => 'Pitches and investor meetings';
+
+  @override
+  String get onbQuizKindOther => 'Lectures and other';
+
+  @override
+  String get onbQuizContinue => 'Continue';
+
+  @override
+  String get onbQuizHabitTitle => 'How do you keep meeting outcomes now?';
+
+  @override
+  String get onbQuizHabitHandwritten => 'Handwritten notes';
+
+  @override
+  String get onbQuizHabitPhoneNotes => 'In a notes app';
+
+  @override
+  String get onbQuizHabitMemory => 'In my head';
+
+  @override
+  String get onbQuizHabitNone => 'I don\'t';
 }
