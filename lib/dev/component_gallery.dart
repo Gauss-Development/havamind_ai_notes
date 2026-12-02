@@ -8,6 +8,8 @@ import 'package:flutter/material.dart';
 import 'package:sample/core/theme/app_theme.dart';
 import 'package:sample/dev/gallery_foundation.dart';
 import 'package:sample/dev/gallery_notes.dart';
+import 'package:sample/dev/gallery_onboarding_demo.dart';
+import 'package:sample/dev/gallery_onboarding_quiz.dart';
 import 'package:sample/dev/gallery_recording.dart';
 import 'package:sample/dev/gallery_subscription.dart';
 import 'package:sample/l10n/generated/app_localizations.dart';
@@ -65,6 +67,8 @@ class _ComponentGalleryState extends State<ComponentGallery> {
               ...notesGallery(context),
               ...recordingGallery(context),
               ...subscriptionGallery(context),
+              ...onboardingQuizGallery(context),
+              ...onboardingDemoGallery(context),
             ],
           ),
         ),
