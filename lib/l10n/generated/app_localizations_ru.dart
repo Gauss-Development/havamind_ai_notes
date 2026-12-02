@@ -1061,9 +1061,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get onbDemoTitleDefault => 'Итоги каждой встречи в одном месте';
 
   @override
-  String onbDemoSample(String type) {
-    return 'Пример: $type';
-  }
+  String get onbDemoSample => 'Пример конспекта';
 
   @override
   String get onbDemoCta => 'Хочу так же';

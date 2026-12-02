@@ -1931,8 +1931,8 @@ abstract class AppLocalizations {
   /// No description provided for @onbDemoSample.
   ///
   /// In en, this message translates to:
-  /// **'Sample: {type}'**
-  String onbDemoSample(String type);
+  /// **'Sample notes'**
+  String get onbDemoSample;
 
   /// No description provided for @onbDemoCta.
   ///

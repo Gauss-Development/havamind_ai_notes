@@ -81,21 +81,23 @@ void main() {
     tester,
   ) async {
     await pump(tester, type: MeetingType.clientMeeting);
-    expect(find.text('Sample: Client meeting'), findsOneWidget);
+    expect(find.text('Sample notes'), findsOneWidget);
+    expect(find.text('Client meeting'), findsOneWidget);
     expect(find.text('Discovery call: delivery tracking'), findsOneWidget);
 
     await pump(tester, type: MeetingType.pitch);
-    expect(find.text('Sample: Pitch'), findsOneWidget);
+    expect(find.text('Pitch'), findsOneWidget);
     expect(find.text('Seed pitch to an angel investor'), findsOneWidget);
 
     await pump(tester, type: MeetingType.other);
-    expect(find.text('Sample: Work meeting'), findsOneWidget);
+    expect(find.text('Work meeting'), findsOneWidget);
     expect(find.text('Weekly product sync'), findsOneWidget);
   });
 
   testWidgets('ru: Russian sample and labels', (tester) async {
     await pump(tester, locale: 'ru');
-    expect(find.text('Пример: Рабочая встреча'), findsOneWidget);
+    expect(find.text('Пример конспекта'), findsOneWidget);
+    expect(find.text('Рабочая встреча'), findsOneWidget);
     expect(find.text('Еженедельная планёрка по продукту'), findsOneWidget);
     expect(find.text('Хочу так же'), findsOneWidget);
   });

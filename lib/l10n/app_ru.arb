@@ -343,6 +343,6 @@
   "onbDemoTitlePhoneNotes": "Конспект соберётся сам, без набора текста",
   "onbDemoTitleMemory": "Решения и задачи не забудутся",
   "onbDemoTitleDefault": "Итоги каждой встречи в одном месте",
-  "onbDemoSample": "Пример: {type}",
+  "onbDemoSample": "Пример конспекта",
   "onbDemoCta": "Хочу так же"
 }

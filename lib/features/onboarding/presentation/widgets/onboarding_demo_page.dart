@@ -68,10 +68,6 @@ class OnboardingDemoPage extends StatelessWidget {
             ),
             header: _Header(
               title: _title(l10n),
-              typeLabel: meetingTypeLabel(
-                l10n,
-                effectiveMeetingType(note, summary),
-              ),
               onShare: () => SharePlus.instance.share(
                 ShareParams(
                   text: MeetingShareFormatter.format(
@@ -102,14 +98,9 @@ class OnboardingDemoPage extends StatelessWidget {
 }
 
 class _Header extends StatelessWidget {
-  const _Header({
-    required this.title,
-    required this.typeLabel,
-    required this.onShare,
-  });
+  const _Header({required this.title, required this.onShare});
 
   final String title;
-  final String typeLabel;
   final VoidCallback onShare;
 
   @override
@@ -129,7 +120,7 @@ class _Header extends StatelessWidget {
             children: [
               Expanded(
                 child: Text(
-                  l10n.onbDemoSample(typeLabel),
+                  l10n.onbDemoSample,
                   style: theme.textTheme.bodyMedium?.copyWith(
                     color: t.onSurfaceVariant,
                   ),

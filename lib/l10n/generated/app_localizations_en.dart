@@ -1050,9 +1050,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get onbDemoTitleDefault => 'Every meeting\'s outcome in one place';
 
   @override
-  String onbDemoSample(String type) {
-    return 'Sample: $type';
-  }
+  String get onbDemoSample => 'Sample notes';
 
   @override
   String get onbDemoCta => 'I want this';

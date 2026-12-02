@@ -403,11 +403,6 @@
   "onbDemoTitlePhoneNotes": "Notes that write themselves",
   "onbDemoTitleMemory": "Decisions and tasks won't slip your mind",
   "onbDemoTitleDefault": "Every meeting's outcome in one place",
-  "onbDemoSample": "Sample: {type}",
-  "@onbDemoSample": {
-    "placeholders": {
-      "type": { "type": "String" }
-    }
-  },
+  "onbDemoSample": "Sample notes",
   "onbDemoCta": "I want this"
 }

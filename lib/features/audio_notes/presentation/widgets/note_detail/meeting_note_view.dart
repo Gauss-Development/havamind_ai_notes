@@ -79,7 +79,8 @@ class MeetingNoteView extends StatelessWidget {
         ),
         const SizedBox(height: AppSpacing.sm),
         if (readOnly)
-          Text(note.title, style: theme.textTheme.headlineLarge)
+          // Sits under the host page's headlineMedium.
+          Text(note.title, style: theme.textTheme.headlineSmall)
         else ...[
           _EditableTitle(note: note),
           const SizedBox(height: AppSpacing.base),
