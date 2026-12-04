@@ -34,36 +34,27 @@ class AudioNotesRemoteDataSource {
       throw Exception('Not signed in');
     }
 
-    // `favorites!inner` keeps only notes with a favorites row; RLS limits
-    // that row to the current user.
+    final hasTags = tagIds != null && tagIds.isNotEmpty;
+    // `!inner` embeds drop notes without a matching row: `favorites` (RLS
+    // limits it to the current user) and `note_tags` filtered to the picked
+    // tags, so a note with any of them stays (OR). Parent rows are not
+    // duplicated, so paging stays exact.
+    final columns = [
+      _listColumns,
+      if (favoritesOnly) 'favorites!inner(audio_note_id)',
+      if (hasTags) 'note_tags!inner(tag_id)',
+    ].join(', ');
     var query = _client
         .from('audio_notes')
-        .select(
-          favoritesOnly
-              ? '$_listColumns, favorites!inner(audio_note_id)'
-              : _listColumns,
-        )
+        .select(columns)
         .eq('user_id', userId);
 
     if (meetingType != null) {
       query = query.eq('meeting_type', meetingType.id);
     }
 
-    if (tagIds != null && tagIds.isNotEmpty) {
-      // Notes carrying at least one of the selected tags (OR).
-      // ponytail: ids go into the URL, ~200 tagged notes max; move to a
-      // `note_tags!inner` embed if tags grow past that.
-      final tagRows = await _client
-          .from('note_tags')
-          .select('audio_note_id')
-          .eq('user_id', userId)
-          .inFilter('tag_id', tagIds);
-      final matchingIds = {
-        for (final row in tagRows as List<dynamic>)
-          (row as Map)['audio_note_id'] as String,
-      }.toList();
-      if (matchingIds.isEmpty) return [];
-      query = query.inFilter('id', matchingIds);
+    if (hasTags) {
+      query = query.inFilter('note_tags.tag_id', tagIds);
     }
 
     final rows = await query
