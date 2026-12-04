@@ -59,6 +59,13 @@ class FavoritesBloc extends Bloc<FavoritesEvent, FavoritesState> {
   Future<void> _onToggled(_Toggled event, Emitter<FavoritesState> emit) async {
     final noteId = event.noteId;
 
+    // Hearts show empty until favorites load, and the server flips whatever
+    // it has: a tap now could unfavorite blindly. Reload instead.
+    if (!state.maybeMap(loaded: (_) => true, orElse: () => false)) {
+      add(const FavoritesEvent.refreshed());
+      return;
+    }
+
     // Optimistic update: flip the ID in/out of the set immediately.
     state.maybeWhen(
       loaded: (notes, favoriteIds) {
@@ -90,10 +97,18 @@ class FavoritesBloc extends Bloc<FavoritesEvent, FavoritesState> {
     final idsResult = await _getFavoriteIds(const NoParams());
     final notesResult = await _listFavorites(const NoParams());
 
-    final ids = idsResult.fold((_) => <String>{}, (ids) => ids);
     notesResult.fold(
       (f) => emit(FavoritesState.failure(f.message)),
-      (notes) => emit(FavoritesState.loaded(notes: notes, favoriteIds: ids)),
+      (notes) => emit(
+        FavoritesState.loaded(
+          notes: notes,
+          // The favorites list is complete, so its ids are the same set.
+          favoriteIds: idsResult.fold(
+            (_) => {for (final n in notes) n.id},
+            (ids) => ids,
+          ),
+        ),
+      ),
     );
   }
 }
