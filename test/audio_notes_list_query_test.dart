@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:sample/features/audio_notes/data/datasources/audio_notes_remote_data_source.dart';
+import 'package:sample/features/audio_notes/domain/entities/meeting_summary.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 /// Unsigned JWT: the client only decodes it locally, nothing verifies it.
@@ -58,6 +59,7 @@ void main() {
         },
       }),
     );
+    addTearDown(client.dispose);
     source = AudioNotesRemoteDataSource(client);
   });
 
@@ -85,11 +87,19 @@ void main() {
     expect(q.containsKey('note_tags.tag_id'), isFalse);
   });
 
-  test('favorites and tags combine', () async {
-    await source.listForCurrentUser(tagIds: ['t1'], favoritesOnly: true);
+  test('favorites, tags, type and paging combine on audio_notes', () async {
+    await source.listForCurrentUser(
+      tagIds: ['t1'],
+      favoritesOnly: true,
+      meetingType: MeetingType.pitch,
+      offset: 20,
+    );
 
-    final select = listRequest().queryParameters['select']!;
-    expect(select, contains('favorites!inner(audio_note_id)'));
-    expect(select, contains('note_tags!inner(tag_id)'));
+    final q = listRequest().queryParameters;
+    expect(q['select'], contains('favorites!inner(audio_note_id)'));
+    expect(q['select'], contains('note_tags!inner(tag_id)'));
+    expect(q['meeting_type'], 'eq.pitch');
+    expect(q['offset'], '20');
+    expect(q['limit'], '20');
   });
 }
