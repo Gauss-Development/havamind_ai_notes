@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:sample/core/utils/share_text.dart';
 import 'package:sample/l10n/generated/app_localizations.dart';
-import 'package:share_plus/share_plus.dart';
 
 /// An optional extra share action shown on top of copy / share.
 typedef NoteShareExtra = ({String label, IconData icon, VoidCallback onTap});
@@ -44,7 +44,7 @@ class NoteShareMenu extends StatelessWidget {
               ).showSnackBar(SnackBar(content: Text(l10n.copiedToClipboard)));
             }
           case 'share':
-            await SharePlus.instance.share(ShareParams(text: text()));
+            await shareText(context, text());
         }
       },
       itemBuilder: (_) => [

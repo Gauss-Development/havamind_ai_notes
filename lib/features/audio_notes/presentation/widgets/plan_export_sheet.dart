@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:sample/core/theme/app_spacing.dart';
 import 'package:sample/core/theme/app_tokens.dart';
+import 'package:sample/core/utils/share_text.dart';
 import 'package:sample/features/audio_notes/domain/entities/startup_analysis.dart';
 import 'package:sample/features/audio_notes/presentation/utils/plan_export_formatter.dart';
 import 'package:sample/l10n/generated/app_localizations.dart';
-import 'package:share_plus/share_plus.dart';
 
 enum _PlanExportFormat { onePager, pitchBullets, emailIntro }
 
@@ -71,10 +71,6 @@ class _PlanExportSheet extends StatelessWidget {
     }
   }
 
-  Future<void> _share(_PlanExportFormat format) async {
-    await SharePlus.instance.share(ShareParams(text: _textFor(format)));
-  }
-
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
@@ -128,7 +124,7 @@ class _PlanExportSheet extends StatelessWidget {
               title: _titleFor(l10n, format),
               subtitle: _subtitleFor(l10n, format),
               onCopy: () => _copy(context, format),
-              onShare: () => _share(format),
+              onShare: (anchor) => shareText(anchor, _textFor(format)),
               copyLabel: l10n.copyToClipboard,
               shareLabel: l10n.share,
             ),
@@ -154,7 +150,9 @@ class _ExportFormatRow extends StatelessWidget {
   final String title;
   final String subtitle;
   final VoidCallback onCopy;
-  final VoidCallback onShare;
+
+  /// Gets the share button's context, the iPad popover anchor.
+  final ValueChanged<BuildContext> onShare;
   final String copyLabel;
   final String shareLabel;
 
@@ -198,10 +196,12 @@ class _ExportFormatRow extends StatelessWidget {
             onPressed: onCopy,
             icon: const Icon(Icons.copy_rounded, size: 20),
           ),
-          IconButton(
-            tooltip: shareLabel,
-            onPressed: onShare,
-            icon: const Icon(Icons.share_rounded, size: 20),
+          Builder(
+            builder: (anchor) => IconButton(
+              tooltip: shareLabel,
+              onPressed: () => onShare(anchor),
+              icon: const Icon(Icons.share_rounded, size: 20),
+            ),
           ),
         ],
       ),
