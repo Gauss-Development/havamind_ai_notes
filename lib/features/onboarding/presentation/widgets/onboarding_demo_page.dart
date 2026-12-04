@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:sample/core/theme/app_spacing.dart';
 import 'package:sample/core/theme/app_tokens.dart';
+import 'package:sample/core/utils/share_text.dart';
 import 'package:sample/core/widgets/app_gradient_button.dart';
 import 'package:sample/features/audio_notes/domain/entities/audio_note.dart';
 import 'package:sample/features/audio_notes/domain/entities/audio_note_status.dart';
@@ -10,7 +11,6 @@ import 'package:sample/features/audio_notes/presentation/widgets/note_detail/mee
 import 'package:sample/features/onboarding/domain/onboarding_answers.dart';
 import 'package:sample/features/onboarding/presentation/widgets/onboarding_demo_samples.dart';
 import 'package:sample/l10n/generated/app_localizations.dart';
-import 'package:share_plus/share_plus.dart';
 
 /// Onboarding step 4: a sample meeting note for [type] (`other` shows a work
 /// meeting), headed by a line that answers [habit]. Share works for real;
@@ -68,13 +68,12 @@ class OnboardingDemoPage extends StatelessWidget {
             ),
             header: _Header(
               title: _title(l10n),
-              onShare: () => SharePlus.instance.share(
-                ShareParams(
-                  text: MeetingShareFormatter.format(
-                    note: note,
-                    summary: summary,
-                    l10n: l10n,
-                  ),
+              onShare: (anchor) => shareText(
+                anchor,
+                MeetingShareFormatter.format(
+                  note: note,
+                  summary: summary,
+                  l10n: l10n,
                 ),
               ),
             ),
@@ -102,7 +101,9 @@ class _Header extends StatelessWidget {
   const _Header({required this.title, required this.onShare});
 
   final String title;
-  final VoidCallback onShare;
+
+  /// Gets the share button's context, the iPad popover anchor.
+  final ValueChanged<BuildContext> onShare;
 
   @override
   Widget build(BuildContext context) {
@@ -127,10 +128,12 @@ class _Header extends StatelessWidget {
                   ),
                 ),
               ),
-              TextButton.icon(
-                onPressed: onShare,
-                icon: const Icon(Icons.ios_share_rounded, size: 18),
-                label: Text(l10n.share),
+              Builder(
+                builder: (anchor) => TextButton.icon(
+                  onPressed: () => onShare(anchor),
+                  icon: const Icon(Icons.ios_share_rounded, size: 18),
+                  label: Text(l10n.share),
+                ),
               ),
             ],
           ),

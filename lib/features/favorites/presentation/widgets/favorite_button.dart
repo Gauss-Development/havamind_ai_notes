@@ -11,9 +11,6 @@ class FavoriteButton extends StatelessWidget {
   final String noteId;
   final double size;
 
-  // TODO(T-11): token favorite.
-  static const _favoriteColor = Color(0xFFEF4444);
-
   @override
   Widget build(BuildContext context) {
     final t = context.appTokens;
@@ -47,7 +44,7 @@ class FavoriteButton extends StatelessWidget {
               key: ValueKey(isFavorite),
               size: size,
               color: isFavorite
-                  ? _favoriteColor
+                  ? t.favorite
                   : t.onSurfaceVariant.withValues(alpha: 0.6),
             ),
           ),
