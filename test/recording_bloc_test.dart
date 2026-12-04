@@ -655,6 +655,76 @@ void main() {
       },
     );
 
+    group('a manual pause outlives a call', () {
+      // No tick ran, so the paused state still shows 0 s.
+      const pausedByUser = RecordingState.recording(
+        elapsedSeconds: 0,
+        filePath: path,
+        isPaused: true,
+      );
+
+      Future<RecordingBloc> pausedTake() async {
+        final bloc = await started();
+        stopwatch.now = const Duration(seconds: 10);
+        bloc.add(const RecordingEvent.pausePressed());
+        await bloc.stream.firstWhere((s) => s == pausedByUser);
+        clearInteractions(recording);
+        return bloc;
+      }
+
+      test('the plugin resuming it is paused again, clock stays', () async {
+        // record_android resumes on AUDIOFOCUS_GAIN, user pause or not.
+        final bloc = await pausedTake();
+        stopwatch.now = const Duration(seconds: 70);
+        nativeStates.add(RecordState.record);
+        await settle();
+        verify(() => recording.pauseRecording()).called(1);
+        expect(bloc.state, pausedByUser);
+        expect(stopwatch.isRunning, isFalse);
+        await bloc.close();
+      });
+
+      test('the echo of that re-pause is not an interruption', () async {
+        final bloc = await pausedTake();
+        when(() => recording.pauseRecording()).thenAnswer((_) async {
+          nativeStates.add(RecordState.pause);
+          await settle();
+        });
+        nativeStates.add(RecordState.record);
+        await settle();
+        await settle();
+        expect(bloc.state, pausedByUser);
+        await bloc.close();
+      });
+
+      test('a call during the pause changes nothing', () async {
+        // Patched record_ios: no events at all for a take the user paused.
+        final bloc = await pausedTake();
+        nativeStates.add(RecordState.pause);
+        await settle();
+        expect(bloc.state, pausedByUser);
+        verifyNever(() => recording.pauseRecording());
+        verifyNever(() => recording.resumeRecording());
+        await bloc.close();
+      });
+
+      test('if the re-pause fails, the screen shows recording', () async {
+        final bloc = await pausedTake();
+        when(
+          () => recording.pauseRecording(),
+        ).thenThrow(Exception('recorder busy'));
+        nativeStates.add(RecordState.record);
+        await expectLater(
+          bloc.stream,
+          emits(
+            const RecordingState.recording(elapsedSeconds: 10, filePath: path),
+          ),
+        );
+        expect(stopwatch.isRunning, isTrue);
+        await bloc.close();
+      });
+    });
+
     test('tapping resume during an interruption clears it', () async {
       final bloc = await started();
       nativeStates.add(RecordState.pause);

@@ -384,10 +384,13 @@ class RecordingBloc extends Bloc<RecordingEvent, RecordingState> {
 
   /// Reconciles the bloc with what the recorder actually does. Only acts
   /// while recording and never on the echo of the bloc's own calls.
-  void _onNativeState(_NativeStateChanged event, Emitter<RecordingState> emit) {
+  Future<void> _onNativeState(
+    _NativeStateChanged event,
+    Emitter<RecordingState> emit,
+  ) async {
     if (_ownCall) return;
-    state.maybeWhen(
-      recording: (elapsedSeconds, filePath, isPaused, _) {
+    await state.maybeWhen(
+      recording: (elapsedSeconds, filePath, isPaused, interrupted) async {
         switch (event.state) {
           case RecordState.pause when !isPaused:
             // A call or another app took the mic: stop the clock so the
@@ -402,16 +405,16 @@ class RecordingBloc extends Bloc<RecordingEvent, RecordingState> {
                 interrupted: true,
               ),
             );
+          case RecordState.record when isPaused && !interrupted:
+            // The user paused, yet the plugin resumed after a call
+            // (record_android does on AUDIOFOCUS_GAIN): pause it again. The
+            // clock never started, so timer and quota skip the blip.
+            if (await _repause()) return;
+            // Still recording: show it rather than a pause that isn't.
+            _resumeClock(emit, filePath);
           case RecordState.record when isPaused:
             // The plugin resumed after the interruption (pauseResume).
-            _stopwatch.start();
-            emit(
-              RecordingState.recording(
-                elapsedSeconds: _stopwatch.elapsed.inSeconds,
-                filePath: filePath,
-              ),
-            );
-            _startTimer();
+            _resumeClock(emit, filePath);
           case RecordState.stop:
             // The recorder died on its own (e.g. a failure on Android, a
             // failed resume on iOS). The file is finalized up to here, so
@@ -435,8 +438,34 @@ class RecordingBloc extends Bloc<RecordingEvent, RecordingState> {
             break;
         }
       },
-      orElse: () {},
+      orElse: () async {},
     );
+  }
+
+  /// Pauses a take the plugin resumed behind the user's pause. False when
+  /// the recorder refused, i.e. it is still recording.
+  Future<bool> _repause() async {
+    _ownCall = true;
+    try {
+      await _recording.pauseRecording();
+      return true;
+    } catch (e) {
+      debugPrint('Recording re-pause failed: $e');
+      return false;
+    } finally {
+      _ownCall = false;
+    }
+  }
+
+  void _resumeClock(Emitter<RecordingState> emit, String filePath) {
+    _stopwatch.start();
+    emit(
+      RecordingState.recording(
+        elapsedSeconds: _stopwatch.elapsed.inSeconds,
+        filePath: filePath,
+      ),
+    );
+    _startTimer();
   }
 
   Future<void> _onCancel(

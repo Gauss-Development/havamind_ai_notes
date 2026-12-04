@@ -49,39 +49,8 @@ extension AudioRecordingDelegate {
     } catch {
       throw RecorderError.error(message: "Failed to start recording", details: "setInput: \(error.localizedDescription)")
     }
-    
-    NotificationCenter.default.addObserver(
-      forName: AVAudioSession.interruptionNotification,
-      object: nil,
-      queue: nil,
-      using: onAudioSessionInterruption)
-  }
-
-  private func onAudioSessionInterruption(notification: Notification) -> Void {
-    guard let userInfo = notification.userInfo,
-          let typeValue = userInfo[AVAudioSessionInterruptionTypeKey] as? UInt,
-          let type = AVAudioSession.InterruptionType(rawValue: typeValue) else {
-      return
-    }
-    
-    guard let config = self.config else {
-      return
-    }
-  
-    if type == AVAudioSession.InterruptionType.began {
-      if config.audioInterruption != AudioInterruptionMode.none {
-        pause()
-      }
-    } else if type == AVAudioSession.InterruptionType.ended {
-      if config.audioInterruption == AudioInterruptionMode.pauseResume {
-        do {
-          try AVAudioSession.sharedInstance().setActive(true)
-          try resume()
-        } catch {
-          stop { path in }
-        }
-      }
-    }
+    // havamind patch: interruptions are handled once per recorder in
+    // Recorder.onAudioSessionInterruption (no observer per start).
   }
 
   private func setInput(_ config: RecordConfig) throws {

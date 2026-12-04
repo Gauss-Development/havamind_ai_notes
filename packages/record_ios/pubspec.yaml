@@ -1,13 +1,11 @@
 name: record_ios
 description: iOS implementation for record package called by record_platform_interface.
-version: 1.2.0
+version: 1.2.0+havamind.1
 homepage: https://github.com/llfbandit/record/tree/master/record_ios
 
 environment:
   sdk: ^3.5.0
   flutter: ">=3.24.0"
-
-resolution: workspace
 
 dependencies:
   flutter:

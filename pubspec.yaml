@@ -43,6 +43,12 @@ dev_dependencies:
   flutter_flavorizr: ^2.4.2
   flutter_launcher_icons: ^0.14.4
 
+# record_ios 1.2.0 with the call-interruption fix: see
+# packages/record_ios/README.md before upgrading `record`.
+dependency_overrides:
+  record_ios:
+    path: packages/record_ios
+
 flutter:
   generate: true
   uses-material-design: true
