@@ -2113,6 +2113,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'I don\'t'**
   String get onbQuizHabitNone;
+
+  /// No description provided for @orphanPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Recording from {date} ({duration}) wasn\'t uploaded.'**
+  String orphanPending(Object date, Object duration);
+
+  /// No description provided for @orphanMore.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{One more is waiting.} other{{count} more are waiting.}}'**
+  String orphanMore(num count);
+
+  /// No description provided for @orphanDamaged.
+  ///
+  /// In en, this message translates to:
+  /// **'Recording from {date} was cut off when the app closed and can\'t be recovered.'**
+  String orphanDamaged(Object date);
+
+  /// No description provided for @orphanUpload.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload'**
+  String get orphanUpload;
+
+  /// No description provided for @orphanUploadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t upload. Check the connection and try again.'**
+  String get orphanUploadFailed;
 }
 
 class _AppLocalizationsDelegate

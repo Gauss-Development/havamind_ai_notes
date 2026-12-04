@@ -11,6 +11,7 @@ import 'package:sample/core/constants/audio_notes_constants.dart';
 import 'package:sample/core/error/failure.dart';
 import 'package:sample/core/usecases/usecase.dart';
 import 'package:sample/features/audio_notes/data/services/audio_recording_service.dart';
+import 'package:sample/features/audio_notes/data/datasources/pending_recordings_local_data_source.dart';
 import 'package:sample/features/audio_notes/domain/entities/audio_note.dart';
 import 'package:sample/features/audio_notes/domain/entities/audio_note_status.dart';
 import 'package:sample/features/audio_notes/domain/usecases/process_local_audio_note_usecase.dart';
@@ -40,6 +41,7 @@ void main() {
   late _MockGetCurrentUsage getCurrentUsage;
   late _MockProcessLocalAudioNote processLocalAudioNote;
   late StreamController<RecordState> nativeStates;
+  late PendingRecordingsLocalDataSource pending;
 
   const path = '/tmp/test_recording.m4a';
 
@@ -69,6 +71,10 @@ void main() {
     processLocalAudioNote = _MockProcessLocalAudioNote();
     stopwatch = _FakeStopwatch();
     nativeStates = StreamController<RecordState>.broadcast();
+    pending = PendingRecordingsLocalDataSource(
+      recordingsDir: () async => Directory.systemTemp,
+      currentUserId: () => null,
+    );
 
     TestWidgetsFlutterBinding.ensureInitialized();
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
@@ -99,6 +105,7 @@ void main() {
   RecordingBloc buildBloc({bool askNotificationPermission = false}) =>
       RecordingBloc(
         recordingService: recording,
+        pendingRecordings: pending,
         processLocalAudioNote: processLocalAudioNote,
         getCurrentUsage: getCurrentUsage,
         stopwatch: stopwatch,
@@ -506,6 +513,75 @@ void main() {
         await bloc.close();
       },
     );
+  });
+
+  group('pending-recording label', () {
+    late Directory dir;
+    late String takePath;
+
+    setUp(() {
+      dir = Directory.systemTemp.createTempSync('recording_bloc_label_');
+      takePath = '${dir.path}/take.m4a';
+      pending = PendingRecordingsLocalDataSource(
+        recordingsDir: () async => dir,
+        currentUserId: () => 'u1',
+      );
+      when(() => recording.createRecordingPath()).thenAnswer((_) async {
+        File(takePath).writeAsStringSync('audio');
+        return takePath;
+      });
+    });
+
+    tearDown(() => dir.deleteSync(recursive: true));
+
+    String labelPath() => PendingRecordingsLocalDataSource.labelPath(takePath);
+
+    Future<RecordingBloc> started() async {
+      final bloc = buildBloc()..add(const RecordingEvent.startPressed());
+      await bloc.stream.firstWhere(
+        (s) =>
+            s.maybeWhen(recording: (_, _, _, _) => true, orElse: () => false),
+      );
+      return bloc;
+    }
+
+    test('a recording take is labelled but not offered', () async {
+      final bloc = await started();
+      expect(File(labelPath()).existsSync(), isTrue);
+      expect(await pending.list(), isEmpty);
+      await bloc.close();
+    });
+
+    test('cancel deletes the take with its label', () async {
+      final bloc = await started();
+      bloc.add(const RecordingEvent.cancelPressed());
+      await bloc.stream.firstWhere(
+        (s) => s.maybeWhen(idle: (_, _) => true, orElse: () => false),
+      );
+      expect(File(takePath).existsSync(), isFalse);
+      expect(File(labelPath()).existsSync(), isFalse);
+      await bloc.close();
+    });
+
+    test('leaving mid-upload keeps the take for the banner', () async {
+      final upload = Completer<Either<Failure, AudioNote>>();
+      when(() => processLocalAudioNote(any())).thenAnswer((_) => upload.future);
+      final bloc = await started();
+      bloc.add(const RecordingEvent.stopPressed());
+      await bloc.stream.firstWhere(
+        (s) =>
+            s.maybeWhen(readyToSave: (_, _, _, _) => true, orElse: () => false),
+      );
+      bloc.add(const RecordingEvent.savePressed());
+      await bloc.stream.firstWhere(
+        (s) => s.maybeWhen(uploading: () => true, orElse: () => false),
+      );
+      await bloc.close();
+      // The real repository holds the path until the upload ends; here the
+      // use case is a mock, so the released take is listed at once.
+      expect((await pending.list()).map((r) => r.path), [takePath]);
+      upload.complete(const Left(ServerFailure('offline')));
+    });
   });
 
   test('amplitudeLevels passes the service levels through', () async {

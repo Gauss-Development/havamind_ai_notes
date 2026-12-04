@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:dartz/dartz.dart';
@@ -7,6 +8,7 @@ import 'package:sample/core/error/failure.dart';
 import 'package:sample/features/audio_notes/data/datasources/audio_notes_remote_data_source.dart';
 import 'package:sample/features/audio_notes/data/datasources/audio_storage_data_source.dart';
 import 'package:sample/features/audio_notes/data/repositories/audio_notes_repository_impl.dart';
+import 'package:sample/features/audio_notes/data/datasources/pending_recordings_local_data_source.dart';
 import 'package:sample/features/audio_notes/domain/entities/audio_note.dart';
 import 'package:sample/features/audio_notes/domain/entities/audio_note_status.dart';
 import 'package:sample/features/audio_notes/domain/entities/meeting_summary.dart';
@@ -62,6 +64,10 @@ void main() {
       remote: remote,
       storage: storage,
       client: client,
+      pending: PendingRecordingsLocalDataSource(
+        recordingsDir: () async => Directory.systemTemp,
+        currentUserId: () => null,
+      ),
     );
   });
 
@@ -70,6 +76,7 @@ void main() {
       when(() => auth.currentUser).thenReturn(testUser);
       final dir = Directory.systemTemp.createTempSync('audio_notes_test_');
       final file = File('${dir.path}/rec.m4a')..writeAsStringSync('x');
+      final label = File('${dir.path}/rec.json')..writeAsStringSync('{}');
 
       when(
         () => storage.uploadObject(
@@ -112,6 +119,7 @@ void main() {
 
       expect(result.isRight(), true);
       expect(await file.exists(), false);
+      expect(await label.exists(), false);
       verify(
         () => storage.uploadObject(
           objectPath: any(named: 'objectPath'),
@@ -122,6 +130,55 @@ void main() {
 
       await dir.delete(recursive: true);
     });
+
+    test(
+      'holds the take while uploading, keeps it when upload fails',
+      () async {
+        when(() => auth.currentUser).thenReturn(testUser);
+        final dir = Directory.systemTemp.createTempSync('audio_notes_pending_');
+        addTearDown(() => dir.deleteSync(recursive: true));
+        final pending = PendingRecordingsLocalDataSource(
+          recordingsDir: () async => dir,
+          currentUserId: () => testUser.id,
+        );
+        final repo = AudioNotesRepositoryImpl(
+          remote: remote,
+          storage: storage,
+          client: client,
+          pending: pending,
+        );
+        final path = '${dir.path}/rec.m4a';
+        await pending.register(path, templateId: 'founder_pitch');
+        File(path).writeAsStringSync('x');
+        // The recording page closed mid-upload and let go of the take.
+        pending.release(path);
+
+        final started = Completer<void>();
+        final finish = Completer<void>();
+        when(
+          () => storage.uploadObject(
+            objectPath: any(named: 'objectPath'),
+            file: any(named: 'file'),
+          ),
+        ).thenAnswer((_) async {
+          started.complete();
+          await finish.future;
+          throw Exception('offline');
+        });
+
+        final result = repo.processLocalAudioNote(
+          localFilePath: path,
+          durationSeconds: 10,
+          templateId: 'founder_pitch',
+        );
+        await started.future;
+        expect(await pending.list(), isEmpty);
+
+        finish.complete();
+        expect((await result).isLeft(), true);
+        expect((await pending.list()).single.path, path);
+      },
+    );
 
     test('marks failed when edge function throws', () async {
       when(() => auth.currentUser).thenReturn(testUser);

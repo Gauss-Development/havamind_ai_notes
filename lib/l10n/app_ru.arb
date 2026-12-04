@@ -373,5 +373,10 @@
   "onbQuizHabitHandwritten": "Пишу от руки",
   "onbQuizHabitPhoneNotes": "В заметках телефона",
   "onbQuizHabitMemory": "Держу в голове",
-  "onbQuizHabitNone": "Никак"
+  "onbQuizHabitNone": "Никак",
+  "orphanPending": "Запись от {date} ({duration}) не загружена.",
+  "orphanMore": "{count, plural, one{Ещё {count} ждёт загрузки.} few{Ещё {count} ждут загрузки.} many{Ещё {count} ждут загрузки.} other{Ещё {count} ждут загрузки.}}",
+  "orphanDamaged": "Запись от {date} оборвалась при закрытии приложения, восстановить её нельзя.",
+  "orphanUpload": "Загрузить",
+  "orphanUploadFailed": "Не удалось загрузить. Проверьте сеть и попробуйте ещё раз."
 }

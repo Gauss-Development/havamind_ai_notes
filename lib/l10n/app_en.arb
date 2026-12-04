@@ -436,5 +436,10 @@
   "onbQuizHabitHandwritten": "Handwritten notes",
   "onbQuizHabitPhoneNotes": "In a notes app",
   "onbQuizHabitMemory": "In my head",
-  "onbQuizHabitNone": "I don't"
+  "onbQuizHabitNone": "I don't",
+  "orphanPending": "Recording from {date} ({duration}) wasn't uploaded.",
+  "orphanMore": "{count, plural, one{One more is waiting.} other{{count} more are waiting.}}",
+  "orphanDamaged": "Recording from {date} was cut off when the app closed and can't be recovered.",
+  "orphanUpload": "Upload",
+  "orphanUploadFailed": "Couldn't upload. Check the connection and try again."
 }

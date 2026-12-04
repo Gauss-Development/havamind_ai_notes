@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:dartz/dartz.dart';
 import 'package:flutter/material.dart';
@@ -12,6 +13,7 @@ import 'package:sample/core/error/failure.dart';
 import 'package:sample/core/theme/app_theme.dart';
 import 'package:sample/core/usecases/usecase.dart';
 import 'package:sample/core/widgets/app_banner.dart';
+import 'package:sample/features/audio_notes/data/datasources/pending_recordings_local_data_source.dart';
 import 'package:sample/features/audio_notes/data/services/audio_recording_service.dart';
 import 'package:sample/features/audio_notes/domain/entities/audio_note.dart';
 import 'package:sample/features/audio_notes/domain/usecases/process_local_audio_note_usecase.dart';
@@ -81,7 +83,13 @@ void main() {
       ..registerFactory<ProcessLocalAudioNoteUseCase>(
         () => processLocalAudioNote,
       )
-      ..registerFactory<GetCurrentUsageUseCase>(() => getCurrentUsage);
+      ..registerFactory<GetCurrentUsageUseCase>(() => getCurrentUsage)
+      ..registerSingleton(
+        PendingRecordingsLocalDataSource(
+          recordingsDir: () async => Directory.systemTemp,
+          currentUserId: () => null,
+        ),
+      );
   });
 
   tearDown(() {

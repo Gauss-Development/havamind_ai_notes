@@ -12,12 +12,14 @@ import 'package:sample/features/audio_notes/domain/entities/note_search_hit.dart
 import 'package:sample/features/audio_notes/domain/usecases/search_notes_usecase.dart';
 import 'package:sample/features/audio_notes/presentation/bloc/audio_notes_list_bloc.dart';
 import 'package:sample/features/audio_notes/presentation/cubit/notes_count_cubit.dart';
+import 'package:sample/features/audio_notes/presentation/cubit/pending_recordings_cubit.dart';
 import 'package:sample/features/audio_notes/presentation/utils/group_notes_by_day.dart';
 import 'package:sample/features/audio_notes/presentation/utils/meeting_share_formatter.dart';
 import 'package:sample/features/audio_notes/presentation/utils/note_meta_format.dart';
 import 'package:sample/features/audio_notes/presentation/utils/open_note_detail.dart';
 import 'package:sample/features/audio_notes/presentation/utils/recording_flow.dart';
 import 'package:sample/features/audio_notes/presentation/widgets/notes_filter_bar.dart';
+import 'package:sample/features/audio_notes/presentation/widgets/pending_recording_banner.dart';
 import 'package:sample/features/auth/domain/entities/user_profile.dart';
 import 'package:sample/features/favorites/presentation/widgets/favorite_button.dart';
 import 'package:sample/features/search/presentation/cubit/notes_search_cubit.dart';
@@ -36,8 +38,13 @@ class NotesListPage extends StatelessWidget {
   final UserProfile profile;
 
   @override
-  Widget build(BuildContext context) => BlocProvider(
-    create: (_) => NotesSearchCubit(getIt<SearchNotesUseCase>()),
+  Widget build(BuildContext context) => MultiBlocProvider(
+    providers: [
+      BlocProvider(
+        create: (_) => NotesSearchCubit(getIt<SearchNotesUseCase>()),
+      ),
+      BlocProvider(create: (_) => getIt<PendingRecordingsCubit>()..scan()),
+    ],
     child: const _NotesListView(),
   );
 }
@@ -87,6 +94,14 @@ class _NotesListViewState extends State<_NotesListView> {
                 onQueryChanged: context.read<NotesSearchCubit>().search,
               ),
             ),
+          ),
+          PendingRecordingBanner(
+            onUploaded: () {
+              if (!context.mounted) return;
+              context.read<AudioNotesListBloc>().add(
+                const AudioNotesListEvent.refreshed(),
+              );
+            },
           ),
           Expanded(
             child: BlocBuilder<NotesSearchCubit, NotesSearchState>(
@@ -235,6 +250,7 @@ class _NotesListViewState extends State<_NotesListView> {
         context.read<AudioNotesListBloc>().add(
           const AudioNotesListEvent.refreshed(),
         );
+        context.read<PendingRecordingsCubit>().scan();
         await Future<void>.delayed(const Duration(milliseconds: 350));
       },
       child: NotificationListener<ScrollNotification>(
@@ -293,6 +309,8 @@ class _NotesListViewState extends State<_NotesListView> {
 
   Future<void> _openRecording(BuildContext context) async {
     final added = await openRecordingFlow(context);
+    // A take whose upload failed before the page closed is pending now.
+    if (context.mounted) context.read<PendingRecordingsCubit>().scan();
     if (context.mounted && added != null && added != false) {
       context.read<AudioNotesListBloc>().add(
         const AudioNotesListEvent.refreshed(),
