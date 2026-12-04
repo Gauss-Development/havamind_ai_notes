@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:sample/core/di/injection.dart';
-import 'package:sample/core/widgets/obsidian_floating_nav_bar.dart';
+import 'package:sample/core/widgets/app_floating_nav_bar.dart';
 import 'package:sample/features/audio_notes/presentation/bloc/audio_notes_list_bloc.dart';
 import 'package:sample/features/audio_notes/presentation/cubit/notes_count_cubit.dart';
 import 'package:sample/features/audio_notes/presentation/pages/notes_list_page.dart';
@@ -10,6 +10,7 @@ import 'package:sample/features/favorites/presentation/bloc/favorites_bloc.dart'
 import 'package:sample/features/subscription/presentation/cubit/subscription_cubit.dart';
 import 'package:sample/features/tags/presentation/bloc/tags_cubit.dart';
 import 'package:sample/features/favorites/presentation/pages/favorites_page.dart';
+import 'package:sample/features/onboarding/presentation/widgets/first_recording_launcher.dart';
 import 'package:sample/features/profile/presentation/pages/profile_page.dart';
 import 'package:sample/l10n/generated/app_localizations.dart';
 
@@ -55,18 +56,18 @@ class _DashboardPageState extends State<DashboardPage> {
     super.dispose();
   }
 
-  List<ObsidianNavItem> _items(AppLocalizations l10n) => [
-    ObsidianNavItem(
+  List<AppNavItem> _items(AppLocalizations l10n) => [
+    AppNavItem(
       icon: Icons.description_outlined,
       activeIcon: Icons.description_rounded,
-      label: l10n.notes,
+      label: l10n.navMeetings,
     ),
-    ObsidianNavItem(
+    AppNavItem(
       icon: Icons.favorite_border_rounded,
       activeIcon: Icons.favorite_rounded,
       label: l10n.favorites,
     ),
-    ObsidianNavItem(
+    AppNavItem(
       icon: Icons.person_outline_rounded,
       activeIcon: Icons.person_rounded,
       label: l10n.profile,
@@ -98,20 +99,23 @@ class _DashboardPageState extends State<DashboardPage> {
             orElse: () {},
           );
         },
-        child: Scaffold(
-          body: IndexedStack(
-            index: _currentIndex,
-            children: [
-              NotesListPage(profile: widget.profile),
-              const FavoritesPage(),
-              ProfilePage(profile: widget.profile),
-            ],
-          ),
-          extendBody: true,
-          bottomNavigationBar: ObsidianFloatingNavBar(
-            items: _items(l10n),
-            currentIndex: _currentIndex,
-            onTap: (i) => setState(() => _currentIndex = i),
+        child: FirstRecordingLauncher(
+          storage: getIt(),
+          child: Scaffold(
+            body: IndexedStack(
+              index: _currentIndex,
+              children: [
+                NotesListPage(profile: widget.profile),
+                const FavoritesPage(),
+                ProfilePage(profile: widget.profile),
+              ],
+            ),
+            extendBody: true,
+            bottomNavigationBar: AppFloatingNavBar(
+              items: _items(l10n),
+              currentIndex: _currentIndex,
+              onTap: (i) => setState(() => _currentIndex = i),
+            ),
           ),
         ),
       ),

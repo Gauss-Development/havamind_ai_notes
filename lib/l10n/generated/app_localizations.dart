@@ -101,14 +101,8 @@ abstract class AppLocalizations {
   /// No description provided for @appTitle.
   ///
   /// In en, this message translates to:
-  /// **'Audio Notes'**
+  /// **'Hava Mind'**
   String get appTitle;
-
-  /// No description provided for @signIn.
-  ///
-  /// In en, this message translates to:
-  /// **'Sign in with Google'**
-  String get signIn;
 
   /// No description provided for @signInWithGoogle.
   ///
@@ -137,7 +131,7 @@ abstract class AppLocalizations {
   /// No description provided for @signInSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Sign in to save your notes and analysis.'**
+  /// **'Record your meetings. Summaries, decisions and action items write themselves.'**
   String get signInSubtitle;
 
   /// No description provided for @email.
@@ -200,18 +194,6 @@ abstract class AppLocalizations {
   /// **'Hide password'**
   String get hidePassword;
 
-  /// No description provided for @alreadyHaveAccount.
-  ///
-  /// In en, this message translates to:
-  /// **'Already have an account? Sign in'**
-  String get alreadyHaveAccount;
-
-  /// No description provided for @dontHaveAccount.
-  ///
-  /// In en, this message translates to:
-  /// **'Don\'t have an account? Create one'**
-  String get dontHaveAccount;
-
   /// No description provided for @home.
   ///
   /// In en, this message translates to:
@@ -223,6 +205,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Notes'**
   String get notes;
+
+  /// No description provided for @navMeetings.
+  ///
+  /// In en, this message translates to:
+  /// **'Meetings'**
+  String get navMeetings;
 
   /// No description provided for @favorites.
   ///
@@ -236,41 +224,11 @@ abstract class AppLocalizations {
   /// **'Profile'**
   String get profile;
 
-  /// No description provided for @newNote.
-  ///
-  /// In en, this message translates to:
-  /// **'New Note'**
-  String get newNote;
-
   /// No description provided for @record.
   ///
   /// In en, this message translates to:
   /// **'Record'**
   String get record;
-
-  /// No description provided for @noNotesYet.
-  ///
-  /// In en, this message translates to:
-  /// **'No notes yet'**
-  String get noNotesYet;
-
-  /// No description provided for @noNotesHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Record a voice note and it will appear here.'**
-  String get noNotesHint;
-
-  /// No description provided for @recordFirstNote.
-  ///
-  /// In en, this message translates to:
-  /// **'Record your first note'**
-  String get recordFirstNote;
-
-  /// No description provided for @recentNotes.
-  ///
-  /// In en, this message translates to:
-  /// **'Recent Notes'**
-  String get recentNotes;
 
   /// No description provided for @notesCount.
   ///
@@ -281,14 +239,8 @@ abstract class AppLocalizations {
   /// No description provided for @searchNotes.
   ///
   /// In en, this message translates to:
-  /// **'Search your notes...'**
+  /// **'Search meetings...'**
   String get searchNotes;
-
-  /// No description provided for @searchNotesSemantics.
-  ///
-  /// In en, this message translates to:
-  /// **'Search notes by title or transcript'**
-  String get searchNotesSemantics;
 
   /// No description provided for @clearSearch.
   ///
@@ -311,7 +263,7 @@ abstract class AppLocalizations {
   /// No description provided for @searchNNotesPlaceholder.
   ///
   /// In en, this message translates to:
-  /// **'Search {count} notes...'**
+  /// **'Search meetings ({count})...'**
   String searchNNotesPlaceholder(int count);
 
   /// No description provided for @results.
@@ -337,12 +289,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Try a shorter phrase or check spelling.'**
   String get noMatchesHint;
-
-  /// No description provided for @voiceMemo.
-  ///
-  /// In en, this message translates to:
-  /// **'Voice Memo'**
-  String get voiceMemo;
 
   /// No description provided for @readyToCapture.
   ///
@@ -374,6 +320,12 @@ abstract class AppLocalizations {
   /// **'Save'**
   String get save;
 
+  /// No description provided for @editSheetHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter text'**
+  String get editSheetHint;
+
   /// No description provided for @cancelRecording.
   ///
   /// In en, this message translates to:
@@ -397,12 +349,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Done'**
   String get finishRecording;
-
-  /// No description provided for @submitForAnalysis.
-  ///
-  /// In en, this message translates to:
-  /// **'Submit for analysis'**
-  String get submitForAnalysis;
 
   /// No description provided for @transcribingAndAnalyzing.
   ///
@@ -461,14 +407,158 @@ abstract class AppLocalizations {
   /// No description provided for @maxMinutes.
   ///
   /// In en, this message translates to:
-  /// **'Max {count} minutes'**
+  /// **'{count, plural, one{Max {count} minute} other{Max {count} minutes}}'**
   String maxMinutes(int count);
 
-  /// No description provided for @debriefAboutMinutes.
+  /// No description provided for @recordNotificationTitle.
   ///
   /// In en, this message translates to:
-  /// **'About {count} minutes is enough'**
-  String debriefAboutMinutes(int count);
+  /// **'Recording a meeting'**
+  String get recordNotificationTitle;
+
+  /// No description provided for @recordNotificationContent.
+  ///
+  /// In en, this message translates to:
+  /// **'Recording continues while the screen is off.'**
+  String get recordNotificationContent;
+
+  /// No description provided for @recordErrorMicDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Hava Mind needs microphone access to record.'**
+  String get recordErrorMicDenied;
+
+  /// No description provided for @recordErrorMicBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Microphone access is off. Turn it on in Settings → Hava Mind → Microphone.'**
+  String get recordErrorMicBlocked;
+
+  /// No description provided for @recordErrorMicBusy.
+  ///
+  /// In en, this message translates to:
+  /// **'The microphone is busy with another recording. Finish it first.'**
+  String get recordErrorMicBusy;
+
+  /// No description provided for @recordErrorFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong with the recording. Try again.'**
+  String get recordErrorFailed;
+
+  /// No description provided for @recordErrorUploadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t upload the recording. It\'s saved on this device: check your connection and retry.'**
+  String get recordErrorUploadFailed;
+
+  /// No description provided for @recordErrorProcessingFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The recording is uploaded, but something went wrong. Check it in your meetings list.'**
+  String get recordErrorProcessingFailed;
+
+  /// No description provided for @recordRetryUpload.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry upload'**
+  String get recordRetryUpload;
+
+  /// No description provided for @recordDiscard.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete recording'**
+  String get recordDiscard;
+
+  /// No description provided for @recordLeaveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Recording not uploaded'**
+  String get recordLeaveTitle;
+
+  /// No description provided for @recordLeaveBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete it and leave?'**
+  String get recordLeaveBody;
+
+  /// No description provided for @recordLeaveConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete and leave'**
+  String get recordLeaveConfirm;
+
+  /// No description provided for @recordDiscardConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this recording? This can\'t be undone.'**
+  String get recordDiscardConfirm;
+
+  /// No description provided for @recordMinutesLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} min left, then recording stops} other{{count} min left, then recording stops}}'**
+  String recordMinutesLeft(int count);
+
+  /// No description provided for @recordInterruptedBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Recording paused by a call or another app. It resumes on its own, or tap to continue now.'**
+  String get recordInterruptedBanner;
+
+  /// No description provided for @onbRecTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Try it yourself'**
+  String get onbRecTitle;
+
+  /// No description provided for @onbRecBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Take 30 seconds to say what\'s on today. We\'ll turn it into notes with tasks.'**
+  String get onbRecBody;
+
+  /// No description provided for @onbRecMic.
+  ///
+  /// In en, this message translates to:
+  /// **'We\'ll ask for microphone access, used only for recording'**
+  String get onbRecMic;
+
+  /// No description provided for @onbRecScreenOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Recording keeps going with the screen off'**
+  String get onbRecScreenOff;
+
+  /// No description provided for @onbRecCall.
+  ///
+  /// In en, this message translates to:
+  /// **'A phone call pauses the recording'**
+  String get onbRecCall;
+
+  /// No description provided for @onbRecRecord.
+  ///
+  /// In en, this message translates to:
+  /// **'Record'**
+  String get onbRecRecord;
+
+  /// No description provided for @onbRecLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Later'**
+  String get onbRecLater;
+
+  /// No description provided for @onbRecHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Say what\'s on today: meetings, tasks, deadlines'**
+  String get onbRecHint;
+
+  /// No description provided for @recordStoppedEarly.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Recording stopped early: {count} min saved.} other{Recording stopped early: {count} min saved.}}'**
+  String recordStoppedEarly(int count);
 
   /// No description provided for @note.
   ///
@@ -494,23 +584,11 @@ abstract class AppLocalizations {
   /// **'Delete'**
   String get delete;
 
-  /// No description provided for @deleteLocalFile.
+  /// No description provided for @onbProgress.
   ///
   /// In en, this message translates to:
-  /// **'Delete local file?'**
-  String get deleteLocalFile;
-
-  /// No description provided for @deleteLocalFileBody.
-  ///
-  /// In en, this message translates to:
-  /// **'The audio will be removed from this device. The analysis will remain.'**
-  String get deleteLocalFileBody;
-
-  /// No description provided for @deleteFile.
-  ///
-  /// In en, this message translates to:
-  /// **'Delete file'**
-  String get deleteFile;
+  /// **'Step {current} of {total}'**
+  String onbProgress(int current, int total);
 
   /// No description provided for @summary.
   ///
@@ -577,24 +655,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Technical Complexity'**
   String get technicalComplexity;
-
-  /// No description provided for @localAudioSaved.
-  ///
-  /// In en, this message translates to:
-  /// **'Local audio file saved on device'**
-  String get localAudioSaved;
-
-  /// No description provided for @audioNotAvailable.
-  ///
-  /// In en, this message translates to:
-  /// **'Audio file not available'**
-  String get audioNotAvailable;
-
-  /// No description provided for @playbackError.
-  ///
-  /// In en, this message translates to:
-  /// **'Playback error'**
-  String get playbackError;
 
   /// No description provided for @copyToClipboard.
   ///
@@ -740,17 +800,11 @@ abstract class AppLocalizations {
   /// **'Dark'**
   String get dark;
 
-  /// No description provided for @notifications.
+  /// No description provided for @themeModeSystem.
   ///
   /// In en, this message translates to:
-  /// **'Notifications'**
-  String get notifications;
-
-  /// No description provided for @smartAlertsOnly.
-  ///
-  /// In en, this message translates to:
-  /// **'Smart alerts only'**
-  String get smartAlertsOnly;
+  /// **'System'**
+  String get themeModeSystem;
 
   /// No description provided for @disabled.
   ///
@@ -763,12 +817,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Language'**
   String get language;
-
-  /// No description provided for @englishUs.
-  ///
-  /// In en, this message translates to:
-  /// **'English (US)'**
-  String get englishUs;
 
   /// No description provided for @logOut.
   ///
@@ -878,24 +926,6 @@ abstract class AppLocalizations {
   /// **'EARLIER'**
   String get earlier;
 
-  /// No description provided for @goodMorning.
-  ///
-  /// In en, this message translates to:
-  /// **'Good morning'**
-  String get goodMorning;
-
-  /// No description provided for @goodAfternoon.
-  ///
-  /// In en, this message translates to:
-  /// **'Good afternoon'**
-  String get goodAfternoon;
-
-  /// No description provided for @goodEvening.
-  ///
-  /// In en, this message translates to:
-  /// **'Good evening'**
-  String get goodEvening;
-
   /// No description provided for @total.
   ///
   /// In en, this message translates to:
@@ -956,28 +986,82 @@ abstract class AppLocalizations {
   /// **'Add tag'**
   String get addTag;
 
+  /// No description provided for @notesFavoriteAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to favorites'**
+  String get notesFavoriteAdd;
+
+  /// No description provided for @notesFavoriteRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from favorites'**
+  String get notesFavoriteRemove;
+
+  /// No description provided for @notesScreenTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Meetings'**
+  String get notesScreenTitle;
+
+  /// No description provided for @notesFilterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get notesFilterAll;
+
+  /// No description provided for @notesFilterEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No meetings match these filters'**
+  String get notesFilterEmptyTitle;
+
+  /// No description provided for @notesFilterEmptyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Try another type or tag, or show everything.'**
+  String get notesFilterEmptyHint;
+
+  /// No description provided for @notesFilterReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Show all'**
+  String get notesFilterReset;
+
+  /// No description provided for @notesSummaryUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Summary unavailable for this meeting.'**
+  String get notesSummaryUnavailable;
+
+  /// No description provided for @notesBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get notesBack;
+
   /// No description provided for @paywallTitle.
   ///
   /// In en, this message translates to:
-  /// **'A living thesis, not another note'**
+  /// **'Every meeting, summed up'**
   String get paywallTitle;
 
   /// No description provided for @paywallSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Debrief the call you just finished. See what changed, what is still a bet, and who to talk to next.'**
+  /// **'Record the meeting. Right after it ends you get the summary, key takeaways and next steps, ready to share.'**
   String get paywallSubtitle;
 
   /// No description provided for @paywallLimitReachedTitle.
   ///
   /// In en, this message translates to:
-  /// **'You\'ve used all your minutes'**
+  /// **'You\'ve used this month\'s minutes'**
   String get paywallLimitReachedTitle;
 
   /// No description provided for @paywallLimitReachedSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Upgrade to keep debriefing conversations this month — not to score another note.'**
+  /// **'Upgrade to keep recording meetings. Your summaries stay with you.'**
   String get paywallLimitReachedSubtitle;
 
   /// No description provided for @paywallEverythingYouGet.
@@ -1007,19 +1091,19 @@ abstract class AppLocalizations {
   /// No description provided for @paywallTagFree.
   ///
   /// In en, this message translates to:
-  /// **'One short week-one loop.'**
+  /// **'Try it on a couple of meetings.'**
   String get paywallTagFree;
 
   /// No description provided for @paywallTagBasic.
   ///
   /// In en, this message translates to:
-  /// **'Thesis plus the week\'s debriefs.'**
+  /// **'For a few meetings a week.'**
   String get paywallTagBasic;
 
   /// No description provided for @paywallTagPro.
   ///
   /// In en, this message translates to:
-  /// **'Full week loop — versions, artifact, next conversation.'**
+  /// **'For a busy calendar.'**
   String get paywallTagPro;
 
   /// No description provided for @paywallBillingMonthly.
@@ -1100,83 +1184,107 @@ abstract class AppLocalizations {
   /// **'No active purchases to restore.'**
   String get paywallNoActivePurchases;
 
-  /// No description provided for @paywallMinutesPerMonth.
+  /// No description provided for @paywallBadge.
   ///
   /// In en, this message translates to:
-  /// **'{count} minutes of recordings / month'**
-  String paywallMinutesPerMonth(int count);
+  /// **'HAVA MIND PRO'**
+  String get paywallBadge;
 
-  /// No description provided for @paywallValueThesisTitle.
+  /// No description provided for @paywallPriceFree.
   ///
   /// In en, this message translates to:
-  /// **'Living thesis'**
-  String get paywallValueThesisTitle;
+  /// **'Free'**
+  String get paywallPriceFree;
 
-  /// No description provided for @paywallValueThesisBody.
+  /// No description provided for @paywallPurchaseFailed.
   ///
   /// In en, this message translates to:
-  /// **'One thesis that gets sharper after every conversation — not a new analysis of every note.'**
-  String get paywallValueThesisBody;
+  /// **'Couldn\'t complete the purchase. Try again.'**
+  String get paywallPurchaseFailed;
 
-  /// No description provided for @paywallValueDebriefTitle.
+  /// No description provided for @paywallPaymentPending.
   ///
   /// In en, this message translates to:
-  /// **'Debrief after the call'**
-  String get paywallValueDebriefTitle;
+  /// **'Payment is pending approval. Your plan unlocks once it goes through.'**
+  String get paywallPaymentPending;
 
-  /// No description provided for @paywallValueDebriefBody.
+  /// No description provided for @paywallPurchaseNotAllowed.
   ///
   /// In en, this message translates to:
-  /// **'Two-minute voice notes after a real conversation. What died, what held, what is still unbacked.'**
-  String get paywallValueDebriefBody;
+  /// **'Purchases aren\'t allowed on this device.'**
+  String get paywallPurchaseNotAllowed;
 
-  /// No description provided for @paywallValueNextTitle.
+  /// No description provided for @paywallHoursPerMonth.
   ///
   /// In en, this message translates to:
-  /// **'Next conversation'**
-  String get paywallValueNextTitle;
+  /// **'{count, plural, one{{count} hour of meetings a month} other{{count} hours of meetings a month}}'**
+  String paywallHoursPerMonth(int count);
 
-  /// No description provided for @paywallValueNextBody.
+  /// No description provided for @paywallValueSummaryTitle.
   ///
   /// In en, this message translates to:
-  /// **'Who to talk to next, and what not to ask.'**
-  String get paywallValueNextBody;
+  /// **'Summary right after the meeting'**
+  String get paywallValueSummaryTitle;
 
-  /// No description provided for @paywallValueArtifactTitle.
+  /// No description provided for @paywallValueSummaryBody.
   ///
   /// In en, this message translates to:
-  /// **'Weekly artifact'**
-  String get paywallValueArtifactTitle;
+  /// **'Who, what and how it ended, plus the main takeaways.'**
+  String get paywallValueSummaryBody;
 
-  /// No description provided for @paywallValueArtifactBody.
+  /// No description provided for @paywallValueActionsTitle.
   ///
   /// In en, this message translates to:
-  /// **'Highlights, metrics, and an ask from the week\'s corpus — ready to send.'**
-  String get paywallValueArtifactBody;
+  /// **'Decisions and next steps'**
+  String get paywallValueActionsTitle;
 
-  /// No description provided for @paywallFeatureThesisDebriefs.
+  /// No description provided for @paywallValueActionsBody.
   ///
   /// In en, this message translates to:
-  /// **'Living thesis + debriefs'**
-  String get paywallFeatureThesisDebriefs;
+  /// **'Tasks, open questions and objections, depending on the meeting type.'**
+  String get paywallValueActionsBody;
 
-  /// No description provided for @paywallFeatureWeeklyArtifact.
+  /// No description provided for @paywallValueLongTitle.
   ///
   /// In en, this message translates to:
-  /// **'Weekly artifact you can send'**
-  String get paywallFeatureWeeklyArtifact;
+  /// **'{count, plural, one{Up to {count} minute} other{Up to {count} minutes}}'**
+  String paywallValueLongTitle(int count);
 
-  /// No description provided for @paywallFeatureThesisFromDebriefs.
+  /// No description provided for @paywallValueLongBody.
   ///
   /// In en, this message translates to:
-  /// **'Living thesis that updates from debriefs'**
-  String get paywallFeatureThesisFromDebriefs;
+  /// **'Keeps recording with the screen off or the app in the background.'**
+  String get paywallValueLongBody;
 
-  /// No description provided for @paywallFeatureSearchTags.
+  /// No description provided for @paywallValueShareTitle.
   ///
   /// In en, this message translates to:
-  /// **'Search, tags & favorites'**
-  String get paywallFeatureSearchTags;
+  /// **'Share in one tap'**
+  String get paywallValueShareTitle;
+
+  /// No description provided for @paywallValueShareBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Send the summary to your team as text: chat, email, notes.'**
+  String get paywallValueShareBody;
+
+  /// No description provided for @paywallFeatureSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Summary, takeaways and next steps'**
+  String get paywallFeatureSummary;
+
+  /// No description provided for @paywallFeatureShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Share as text'**
+  String get paywallFeatureShare;
+
+  /// No description provided for @paywallFeatureEverythingFree.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything in Free'**
+  String get paywallFeatureEverythingFree;
 
   /// No description provided for @paywallFeatureEverythingBasic.
   ///
@@ -1184,17 +1292,269 @@ abstract class AppLocalizations {
   /// **'Everything in Basic'**
   String get paywallFeatureEverythingBasic;
 
-  /// No description provided for @paywallFeatureThesisVersions.
+  /// No description provided for @subscriptionStatusActive.
   ///
   /// In en, this message translates to:
-  /// **'Thesis versions without a 5-round cap'**
-  String get paywallFeatureThesisVersions;
+  /// **'Active'**
+  String get subscriptionStatusActive;
 
-  /// No description provided for @paywallFeatureArtifactAndScript.
+  /// No description provided for @subscriptionStatusTrial.
   ///
   /// In en, this message translates to:
-  /// **'Weekly artifact + next-conversation script'**
-  String get paywallFeatureArtifactAndScript;
+  /// **'Trial'**
+  String get subscriptionStatusTrial;
+
+  /// No description provided for @subscriptionStatusCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get subscriptionStatusCancelled;
+
+  /// No description provided for @subscriptionStatusBillingIssue.
+  ///
+  /// In en, this message translates to:
+  /// **'Billing issue'**
+  String get subscriptionStatusBillingIssue;
+
+  /// No description provided for @subscriptionBilledMonthly.
+  ///
+  /// In en, this message translates to:
+  /// **'Billed monthly'**
+  String get subscriptionBilledMonthly;
+
+  /// No description provided for @subscriptionBilledYearly.
+  ///
+  /// In en, this message translates to:
+  /// **'Billed yearly'**
+  String get subscriptionBilledYearly;
+
+  /// No description provided for @subscriptionLifetime.
+  ///
+  /// In en, this message translates to:
+  /// **'Lifetime access'**
+  String get subscriptionLifetime;
+
+  /// No description provided for @subscriptionBannerBillingIssue.
+  ///
+  /// In en, this message translates to:
+  /// **'There\'s a problem with your payment. Update your payment method to keep your plan.'**
+  String get subscriptionBannerBillingIssue;
+
+  /// No description provided for @subscriptionBannerAccessUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscription cancelled. Access until {date}.'**
+  String subscriptionBannerAccessUntil(String date);
+
+  /// No description provided for @subscriptionBannerCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscription cancelled.'**
+  String get subscriptionBannerCancelled;
+
+  /// No description provided for @subscriptionBannerTrialEnds.
+  ///
+  /// In en, this message translates to:
+  /// **'Free trial ends {date}.'**
+  String subscriptionBannerTrialEnds(String date);
+
+  /// No description provided for @subscriptionBannerTrialActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Free trial is active.'**
+  String get subscriptionBannerTrialActive;
+
+  /// No description provided for @subscriptionManage.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage subscription'**
+  String get subscriptionManage;
+
+  /// No description provided for @subscriptionFreeSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Upgrade for more recording time'**
+  String get subscriptionFreeSubtitle;
+
+  /// No description provided for @subscriptionUpgrade.
+  ///
+  /// In en, this message translates to:
+  /// **'Upgrade to Pro'**
+  String get subscriptionUpgrade;
+
+  /// No description provided for @subscriptionLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load your subscription.'**
+  String get subscriptionLoadError;
+
+  /// No description provided for @subscriptionYourAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account'**
+  String get subscriptionYourAccount;
+
+  /// No description provided for @subscriptionMemberSince.
+  ///
+  /// In en, this message translates to:
+  /// **'Member since {date}'**
+  String subscriptionMemberSince(String date);
+
+  /// No description provided for @subscriptionQuotaTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Recording quota'**
+  String get subscriptionQuotaTitle;
+
+  /// No description provided for @subscriptionUsageOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{used} of {limit} min'**
+  String subscriptionUsageOf(int used, int limit);
+
+  /// No description provided for @subscriptionMinutesLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} min left'**
+  String subscriptionMinutesLeft(int count);
+
+  /// No description provided for @subscriptionRingMinLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'min left'**
+  String get subscriptionRingMinLeft;
+
+  /// No description provided for @subscriptionQuotaPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Counts transcribed audio for the current billing period ({range}).'**
+  String subscriptionQuotaPeriod(String range);
+
+  /// No description provided for @subscriptionQuotaExhausted.
+  ///
+  /// In en, this message translates to:
+  /// **'Quota used for this period. Upgrade for more recording time.'**
+  String get subscriptionQuotaExhausted;
+
+  /// No description provided for @subscriptionChangePlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Change plan'**
+  String get subscriptionChangePlan;
+
+  /// No description provided for @subscriptionManageSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel, update payment, or get help'**
+  String get subscriptionManageSubtitle;
+
+  /// No description provided for @subscriptionManageSubtitleCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Resubscribe or update payment'**
+  String get subscriptionManageSubtitleCancelled;
+
+  /// No description provided for @subscriptionSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscription'**
+  String get subscriptionSection;
+
+  /// No description provided for @subscriptionNextRenewal.
+  ///
+  /// In en, this message translates to:
+  /// **'Next renewal'**
+  String get subscriptionNextRenewal;
+
+  /// No description provided for @subscriptionExpires.
+  ///
+  /// In en, this message translates to:
+  /// **'Expires'**
+  String get subscriptionExpires;
+
+  /// No description provided for @subscriptionDuration.
+  ///
+  /// In en, this message translates to:
+  /// **'Duration'**
+  String get subscriptionDuration;
+
+  /// No description provided for @subscriptionForever.
+  ///
+  /// In en, this message translates to:
+  /// **'Forever'**
+  String get subscriptionForever;
+
+  /// No description provided for @subscriptionSince.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscribed since'**
+  String get subscriptionSince;
+
+  /// No description provided for @subscriptionPurchasedVia.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchased via'**
+  String get subscriptionPurchasedVia;
+
+  /// No description provided for @subscriptionStoreWeb.
+  ///
+  /// In en, this message translates to:
+  /// **'Web'**
+  String get subscriptionStoreWeb;
+
+  /// No description provided for @subscriptionStorePromotional.
+  ///
+  /// In en, this message translates to:
+  /// **'Promotional'**
+  String get subscriptionStorePromotional;
+
+  /// No description provided for @subscriptionPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Period'**
+  String get subscriptionPeriod;
+
+  /// No description provided for @subscriptionFreeTrial.
+  ///
+  /// In en, this message translates to:
+  /// **'Free trial'**
+  String get subscriptionFreeTrial;
+
+  /// No description provided for @subscriptionIntroOffer.
+  ///
+  /// In en, this message translates to:
+  /// **'Introductory offer'**
+  String get subscriptionIntroOffer;
+
+  /// No description provided for @subscriptionEnvironment.
+  ///
+  /// In en, this message translates to:
+  /// **'Environment'**
+  String get subscriptionEnvironment;
+
+  /// No description provided for @subscriptionSandbox.
+  ///
+  /// In en, this message translates to:
+  /// **'Sandbox (testing)'**
+  String get subscriptionSandbox;
+
+  /// No description provided for @subscriptionCenterTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscription & billing'**
+  String get subscriptionCenterTitle;
+
+  /// No description provided for @subscriptionCenterSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Plans, payments, and renewals'**
+  String get subscriptionCenterSubtitle;
+
+  /// No description provided for @subscriptionCenterIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage your plan, fix payment issues, or get help. Some changes go through the App Store or Google Play and may take a few minutes.'**
+  String get subscriptionCenterIntro;
 
   /// No description provided for @planGapsTitle.
   ///
@@ -1237,24 +1597,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Record short follow-ups to strengthen weak sections.'**
   String get planReadinessHint;
-
-  /// No description provided for @planReadinessHomeTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'STRENGTHEN YOUR PLAN'**
-  String get planReadinessHomeTitle;
-
-  /// No description provided for @planReadinessHomeBody.
-  ///
-  /// In en, this message translates to:
-  /// **'{title} is {percent}% complete — {count, plural, =1{1 section} other{{count} sections}} still need detail.'**
-  String planReadinessHomeBody(String title, int percent, int count);
-
-  /// No description provided for @planReadinessUntitledNote.
-  ///
-  /// In en, this message translates to:
-  /// **'Untitled note'**
-  String get planReadinessUntitledNote;
 
   /// No description provided for @answerByVoice.
   ///
@@ -1321,294 +1663,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Continue recording'**
   String get continueRecording;
-
-  /// No description provided for @founderPitchGuideTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Founder pitch guide'**
-  String get founderPitchGuideTitle;
-
-  /// No description provided for @founderPitchGuideSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Speak freely — hit these points and we will turn your memo into a structured plan.'**
-  String get founderPitchGuideSubtitle;
-
-  /// No description provided for @hideGuide.
-  ///
-  /// In en, this message translates to:
-  /// **'Hide guide'**
-  String get hideGuide;
-
-  /// No description provided for @recordingGuideShowAllTopics.
-  ///
-  /// In en, this message translates to:
-  /// **'Show all topics'**
-  String get recordingGuideShowAllTopics;
-
-  /// No description provided for @recordingGuideShowLess.
-  ///
-  /// In en, this message translates to:
-  /// **'Show less'**
-  String get recordingGuideShowLess;
-
-  /// No description provided for @tryCoveringTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Try covering: {title}'**
-  String tryCoveringTitle(String title);
-
-  /// No description provided for @founderPromptProblemTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Problem'**
-  String get founderPromptProblemTitle;
-
-  /// No description provided for @founderPromptProblemHint.
-  ///
-  /// In en, this message translates to:
-  /// **'What pain are you solving, and for whom?'**
-  String get founderPromptProblemHint;
-
-  /// No description provided for @founderPromptAudienceTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Audience'**
-  String get founderPromptAudienceTitle;
-
-  /// No description provided for @founderPromptAudienceHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Who is your ideal customer or early adopter?'**
-  String get founderPromptAudienceHint;
-
-  /// No description provided for @founderPromptSolutionTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Solution'**
-  String get founderPromptSolutionTitle;
-
-  /// No description provided for @founderPromptSolutionHint.
-  ///
-  /// In en, this message translates to:
-  /// **'How does your product solve it differently?'**
-  String get founderPromptSolutionHint;
-
-  /// No description provided for @founderPromptMonetizationTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Monetization'**
-  String get founderPromptMonetizationTitle;
-
-  /// No description provided for @founderPromptMonetizationHint.
-  ///
-  /// In en, this message translates to:
-  /// **'How will you make money — pricing or model?'**
-  String get founderPromptMonetizationHint;
-
-  /// No description provided for @founderPromptTractionTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Traction & next steps'**
-  String get founderPromptTractionTitle;
-
-  /// No description provided for @founderPromptTractionHint.
-  ///
-  /// In en, this message translates to:
-  /// **'What have you tried, and what is the immediate next move?'**
-  String get founderPromptTractionHint;
-
-  /// No description provided for @recordingTemplateFounderPitch.
-  ///
-  /// In en, this message translates to:
-  /// **'Founder pitch'**
-  String get recordingTemplateFounderPitch;
-
-  /// No description provided for @recordingTemplateCustomerDiscovery.
-  ///
-  /// In en, this message translates to:
-  /// **'Customer discovery'**
-  String get recordingTemplateCustomerDiscovery;
-
-  /// No description provided for @recordingTemplateInvestorUpdate.
-  ///
-  /// In en, this message translates to:
-  /// **'Investor update'**
-  String get recordingTemplateInvestorUpdate;
-
-  /// No description provided for @recordingOnboardingTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Before you record'**
-  String get recordingOnboardingTitle;
-
-  /// No description provided for @recordingOnboardingSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Pick a template and skim the prompts so your note lands with the right structure.'**
-  String get recordingOnboardingSubtitle;
-
-  /// No description provided for @recordingOnboardingTemplateLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Recording type'**
-  String get recordingOnboardingTemplateLabel;
-
-  /// No description provided for @recordingOnboardingContinue.
-  ///
-  /// In en, this message translates to:
-  /// **'Continue to recording'**
-  String get recordingOnboardingContinue;
-
-  /// No description provided for @recordingOnboardingSkip.
-  ///
-  /// In en, this message translates to:
-  /// **'Skip'**
-  String get recordingOnboardingSkip;
-
-  /// No description provided for @customerDiscoveryGuideTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Customer discovery guide'**
-  String get customerDiscoveryGuideTitle;
-
-  /// No description provided for @customerDiscoveryGuideSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Debrief the call you just finished — about two minutes is enough. We will update what changed and who to talk to next.'**
-  String get customerDiscoveryGuideSubtitle;
-
-  /// No description provided for @customerDiscoveryPromptWorkflowTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Interview flow'**
-  String get customerDiscoveryPromptWorkflowTitle;
-
-  /// No description provided for @customerDiscoveryPromptWorkflowHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Who did you talk to and what did you ask?'**
-  String get customerDiscoveryPromptWorkflowHint;
-
-  /// No description provided for @customerDiscoveryPromptPainTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Pain & urgency'**
-  String get customerDiscoveryPromptPainTitle;
-
-  /// No description provided for @customerDiscoveryPromptPainHint.
-  ///
-  /// In en, this message translates to:
-  /// **'What problem came up, and how painful is it today?'**
-  String get customerDiscoveryPromptPainHint;
-
-  /// No description provided for @customerDiscoveryPromptSubjectTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Who you spoke with'**
-  String get customerDiscoveryPromptSubjectTitle;
-
-  /// No description provided for @customerDiscoveryPromptSubjectHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Role, segment, or company type of the interviewee.'**
-  String get customerDiscoveryPromptSubjectHint;
-
-  /// No description provided for @customerDiscoveryPromptInsightTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Key insight'**
-  String get customerDiscoveryPromptInsightTitle;
-
-  /// No description provided for @customerDiscoveryPromptInsightHint.
-  ///
-  /// In en, this message translates to:
-  /// **'What surprised you or changed your thinking?'**
-  String get customerDiscoveryPromptInsightHint;
-
-  /// No description provided for @customerDiscoveryPromptNextTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Next interviews'**
-  String get customerDiscoveryPromptNextTitle;
-
-  /// No description provided for @customerDiscoveryPromptNextHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Who else should you talk to, and what will you validate next?'**
-  String get customerDiscoveryPromptNextHint;
-
-  /// No description provided for @investorUpdateGuideTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Investor update guide'**
-  String get investorUpdateGuideTitle;
-
-  /// No description provided for @investorUpdateGuideSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Share progress honestly — we will turn your memo into a crisp update with metrics and asks.'**
-  String get investorUpdateGuideSubtitle;
-
-  /// No description provided for @investorUpdatePromptHighlightsTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Highlights'**
-  String get investorUpdatePromptHighlightsTitle;
-
-  /// No description provided for @investorUpdatePromptHighlightsHint.
-  ///
-  /// In en, this message translates to:
-  /// **'What shipped, closed, or moved the needle this period?'**
-  String get investorUpdatePromptHighlightsHint;
-
-  /// No description provided for @investorUpdatePromptMetricsTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Metrics'**
-  String get investorUpdatePromptMetricsTitle;
-
-  /// No description provided for @investorUpdatePromptMetricsHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Revenue, users, growth, burn — numbers you can share.'**
-  String get investorUpdatePromptMetricsHint;
-
-  /// No description provided for @investorUpdatePromptProductTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Product'**
-  String get investorUpdatePromptProductTitle;
-
-  /// No description provided for @investorUpdatePromptProductHint.
-  ///
-  /// In en, this message translates to:
-  /// **'What changed in the product or roadmap?'**
-  String get investorUpdatePromptProductHint;
-
-  /// No description provided for @investorUpdatePromptChallengesTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Challenges'**
-  String get investorUpdatePromptChallengesTitle;
-
-  /// No description provided for @investorUpdatePromptChallengesHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Blockers, misses, or risks investors should know.'**
-  String get investorUpdatePromptChallengesHint;
-
-  /// No description provided for @investorUpdatePromptAskTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'The ask'**
-  String get investorUpdatePromptAskTitle;
-
-  /// No description provided for @investorUpdatePromptAskHint.
-  ///
-  /// In en, this message translates to:
-  /// **'What help, intro, or decision do you need from investors?'**
-  String get investorUpdatePromptAskHint;
 
   /// No description provided for @exportPlan.
   ///
@@ -1694,12 +1748,6 @@ abstract class AppLocalizations {
   /// **'What changed'**
   String get versionChangesTitle;
 
-  /// No description provided for @versionFieldUpdated.
-  ///
-  /// In en, this message translates to:
-  /// **'Updated'**
-  String get versionFieldUpdated;
-
   /// No description provided for @versionFieldNew.
   ///
   /// In en, this message translates to:
@@ -1759,318 +1807,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'SUMMARY'**
   String get planFieldSummary;
-
-  /// No description provided for @homeGreetingMorning.
-  ///
-  /// In en, this message translates to:
-  /// **'Good morning'**
-  String get homeGreetingMorning;
-
-  /// No description provided for @homeGreetingAfternoon.
-  ///
-  /// In en, this message translates to:
-  /// **'Good afternoon'**
-  String get homeGreetingAfternoon;
-
-  /// No description provided for @homeGreetingEvening.
-  ///
-  /// In en, this message translates to:
-  /// **'Good evening'**
-  String get homeGreetingEvening;
-
-  /// No description provided for @homeGreetingFallback.
-  ///
-  /// In en, this message translates to:
-  /// **'there'**
-  String get homeGreetingFallback;
-
-  /// No description provided for @thesisLivingEyebrow.
-  ///
-  /// In en, this message translates to:
-  /// **'LIVING THESIS'**
-  String get thesisLivingEyebrow;
-
-  /// No description provided for @thesisLivingSlogan.
-  ///
-  /// In en, this message translates to:
-  /// **'Living thesis. Not a note.'**
-  String get thesisLivingSlogan;
-
-  /// No description provided for @thesisUntitled.
-  ///
-  /// In en, this message translates to:
-  /// **'Your thesis'**
-  String get thesisUntitled;
-
-  /// No description provided for @thesisReadinessTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'THESIS READINESS'**
-  String get thesisReadinessTitle;
-
-  /// No description provided for @thesisReadinessComplete.
-  ///
-  /// In en, this message translates to:
-  /// **'Every core stake is filled in.'**
-  String get thesisReadinessComplete;
-
-  /// No description provided for @thesisUnbackedGapsLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'STILL UNBACKED'**
-  String get thesisUnbackedGapsLabel;
-
-  /// No description provided for @thesisDebriefCta.
-  ///
-  /// In en, this message translates to:
-  /// **'Debrief the pitch you just gave'**
-  String get thesisDebriefCta;
-
-  /// No description provided for @thesisDebriefBody.
-  ///
-  /// In en, this message translates to:
-  /// **'Who heard it? We rewrite the speech, and keep the one they already heard.'**
-  String get thesisDebriefBody;
-
-  /// No description provided for @thesisDebriefAction.
-  ///
-  /// In en, this message translates to:
-  /// **'Pitch debrief'**
-  String get thesisDebriefAction;
-
-  /// No description provided for @thesisDebriefFab.
-  ///
-  /// In en, this message translates to:
-  /// **'Pitch debrief'**
-  String get thesisDebriefFab;
-
-  /// No description provided for @thesisColdPitchCta.
-  ///
-  /// In en, this message translates to:
-  /// **'Tell the idea for two minutes'**
-  String get thesisColdPitchCta;
-
-  /// No description provided for @thesisColdPitchBody.
-  ///
-  /// In en, this message translates to:
-  /// **'A speech nobody has heard yet. It replaces the concept without a hearer.'**
-  String get thesisColdPitchBody;
-
-  /// No description provided for @thesisCurrentSpeechEyebrow.
-  ///
-  /// In en, this message translates to:
-  /// **'SPEECH'**
-  String get thesisCurrentSpeechEyebrow;
-
-  /// No description provided for @thesisCurrentSpeechTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'What you\'ll say next'**
-  String get thesisCurrentSpeechTitle;
-
-  /// No description provided for @thesisHeardVersionsEyebrow.
-  ///
-  /// In en, this message translates to:
-  /// **'ALREADY HEARD'**
-  String get thesisHeardVersionsEyebrow;
-
-  /// No description provided for @thesisHeardVersionsTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Who heard it'**
-  String get thesisHeardVersionsTitle;
-
-  /// No description provided for @thesisHeardBy.
-  ///
-  /// In en, this message translates to:
-  /// **'This version was heard by: {label}'**
-  String thesisHeardBy(String label);
-
-  /// No description provided for @thesisHearerPrompt.
-  ///
-  /// In en, this message translates to:
-  /// **'Who heard this pitch?'**
-  String get thesisHearerPrompt;
-
-  /// No description provided for @thesisHearerHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Name, as you would say it'**
-  String get thesisHearerHint;
-
-  /// No description provided for @thesisConfirmHearer.
-  ///
-  /// In en, this message translates to:
-  /// **'This is who heard it'**
-  String get thesisConfirmHearer;
-
-  /// No description provided for @thesisRewriteSpeech.
-  ///
-  /// In en, this message translates to:
-  /// **'Rewrite the speech'**
-  String get thesisRewriteSpeech;
-
-  /// No description provided for @thesisColdPitchAction.
-  ///
-  /// In en, this message translates to:
-  /// **'Cold pitch'**
-  String get thesisColdPitchAction;
-
-  /// No description provided for @thesisCollectWeekAction.
-  ///
-  /// In en, this message translates to:
-  /// **'Collect the week'**
-  String get thesisCollectWeekAction;
-
-  /// No description provided for @thesisCollectWeekSoon.
-  ///
-  /// In en, this message translates to:
-  /// **'Weekly export is next — not ready yet.'**
-  String get thesisCollectWeekSoon;
-
-  /// No description provided for @thesisCollectWeekTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Collect the week'**
-  String get thesisCollectWeekTitle;
-
-  /// No description provided for @thesisCollectWeekSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'The speech you\'ll say next, and who already heard a version this week. Copy or send.'**
-  String get thesisCollectWeekSubtitle;
-
-  /// No description provided for @thesisCollectWeekNoHeard.
-  ///
-  /// In en, this message translates to:
-  /// **'No one heard a version this week.'**
-  String get thesisCollectWeekNoHeard;
-
-  /// No description provided for @thesisCollectWeekEmpty.
-  ///
-  /// In en, this message translates to:
-  /// **'No debriefs this week'**
-  String get thesisCollectWeekEmpty;
-
-  /// No description provided for @thesisCollectWeekEmptyHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Nothing honest to send yet. Debrief a conversation first — this letter is the week’s corpus, not last month’s card.'**
-  String get thesisCollectWeekEmptyHint;
-
-  /// No description provided for @thesisCollectWeekNoMetrics.
-  ///
-  /// In en, this message translates to:
-  /// **'No metrics captured this week.'**
-  String get thesisCollectWeekNoMetrics;
-
-  /// No description provided for @thesisCollectWeekNoAsk.
-  ///
-  /// In en, this message translates to:
-  /// **'No ask yet — the next conversation is still open.'**
-  String get thesisCollectWeekNoAsk;
-
-  /// No description provided for @thesisCollectWeekDebriefCount.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, one{{count} debrief this week} other{{count} debriefs this week}}'**
-  String thesisCollectWeekDebriefCount(int count);
-
-  /// No description provided for @thesisCollectWeekRange.
-  ///
-  /// In en, this message translates to:
-  /// **'Week of {range}'**
-  String thesisCollectWeekRange(String range);
-
-  /// No description provided for @thesisLastDebriefEyebrow.
-  ///
-  /// In en, this message translates to:
-  /// **'LATEST'**
-  String get thesisLastDebriefEyebrow;
-
-  /// No description provided for @thesisLastDebriefTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Last pitch'**
-  String get thesisLastDebriefTitle;
-
-  /// No description provided for @thesisLoadError.
-  ///
-  /// In en, this message translates to:
-  /// **'Couldn’t load your thesis'**
-  String get thesisLoadError;
-
-  /// No description provided for @thesisRetry.
-  ///
-  /// In en, this message translates to:
-  /// **'Try again'**
-  String get thesisRetry;
-
-  /// No description provided for @thesisResultTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'The speech'**
-  String get thesisResultTitle;
-
-  /// No description provided for @thesisResultProcessing.
-  ///
-  /// In en, this message translates to:
-  /// **'Still processing this debrief…'**
-  String get thesisResultProcessing;
-
-  /// No description provided for @thesisResultProcessingHint.
-  ///
-  /// In en, this message translates to:
-  /// **'We’ll show the speech as soon as the note completes.'**
-  String get thesisResultProcessingHint;
-
-  /// No description provided for @thesisResultApplying.
-  ///
-  /// In en, this message translates to:
-  /// **'Rewriting the speech…'**
-  String get thesisResultApplying;
-
-  /// No description provided for @thesisResultApplyingHint.
-  ///
-  /// In en, this message translates to:
-  /// **'The speech they heard stays marked with their name.'**
-  String get thesisResultApplyingHint;
-
-  /// No description provided for @thesisResultFailed.
-  ///
-  /// In en, this message translates to:
-  /// **'This debrief didn’t process'**
-  String get thesisResultFailed;
-
-  /// No description provided for @thesisResultFailedHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Retry processing. The note is still here.'**
-  String get thesisResultFailedHint;
-
-  /// No description provided for @thesisSeeTranscript.
-  ///
-  /// In en, this message translates to:
-  /// **'Open the note transcript'**
-  String get thesisSeeTranscript;
-
-  /// No description provided for @thesisResultDone.
-  ///
-  /// In en, this message translates to:
-  /// **'Back to Home'**
-  String get thesisResultDone;
-
-  /// No description provided for @thesisApplyPending.
-  ///
-  /// In en, this message translates to:
-  /// **'The thesis is still catching up with this debrief.'**
-  String get thesisApplyPending;
-
-  /// No description provided for @thesisVoicePromptEyebrow.
-  ///
-  /// In en, this message translates to:
-  /// **'ANSWER THIS'**
-  String get thesisVoicePromptEyebrow;
 
   /// No description provided for @flowRecordingTitle.
   ///
@@ -2221,6 +1957,192 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Transcript'**
   String get meetingTranscript;
+
+  /// No description provided for @onbDemoTitleHandwritten.
+  ///
+  /// In en, this message translates to:
+  /// **'No more writing and listening at once'**
+  String get onbDemoTitleHandwritten;
+
+  /// No description provided for @onbDemoTitlePhoneNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes that write themselves'**
+  String get onbDemoTitlePhoneNotes;
+
+  /// No description provided for @onbDemoTitleMemory.
+  ///
+  /// In en, this message translates to:
+  /// **'Decisions and tasks won\'t slip your mind'**
+  String get onbDemoTitleMemory;
+
+  /// No description provided for @onbDemoTitleDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'Every meeting\'s outcome in one place'**
+  String get onbDemoTitleDefault;
+
+  /// No description provided for @onbDemoSample.
+  ///
+  /// In en, this message translates to:
+  /// **'Sample notes'**
+  String get onbDemoSample;
+
+  /// No description provided for @onbDemoCta.
+  ///
+  /// In en, this message translates to:
+  /// **'I want this'**
+  String get onbDemoCta;
+
+  /// No description provided for @onbIntroTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You talk. We\'ll write the notes.'**
+  String get onbIntroTitle;
+
+  /// No description provided for @onbIntroSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Record a meeting and get the summary, decisions and tasks right after it.'**
+  String get onbIntroSubtitle;
+
+  /// No description provided for @onbIntroStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Get started'**
+  String get onbIntroStart;
+
+  /// No description provided for @onbIntroSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Already have an account? Sign in'**
+  String get onbIntroSignIn;
+
+  /// No description provided for @onbIntroCardDecisions.
+  ///
+  /// In en, this message translates to:
+  /// **'Decisions'**
+  String get onbIntroCardDecisions;
+
+  /// No description provided for @onbIntroCardTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks'**
+  String get onbIntroCardTasks;
+
+  /// No description provided for @onbIntroCardNextSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'Next steps'**
+  String get onbIntroCardNextSteps;
+
+  /// No description provided for @onbQuizKindsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What meetings do you have?'**
+  String get onbQuizKindsTitle;
+
+  /// No description provided for @onbQuizKindsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick all that apply'**
+  String get onbQuizKindsHint;
+
+  /// No description provided for @onbQuizKindStandups.
+  ///
+  /// In en, this message translates to:
+  /// **'Stand-ups and calls'**
+  String get onbQuizKindStandups;
+
+  /// No description provided for @onbQuizKindOneOnOne.
+  ///
+  /// In en, this message translates to:
+  /// **'One-on-ones'**
+  String get onbQuizKindOneOnOne;
+
+  /// No description provided for @onbQuizKindClients.
+  ///
+  /// In en, this message translates to:
+  /// **'Client meetings'**
+  String get onbQuizKindClients;
+
+  /// No description provided for @onbQuizKindPitches.
+  ///
+  /// In en, this message translates to:
+  /// **'Pitches and investor meetings'**
+  String get onbQuizKindPitches;
+
+  /// No description provided for @onbQuizKindOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Lectures and other'**
+  String get onbQuizKindOther;
+
+  /// No description provided for @onbQuizContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get onbQuizContinue;
+
+  /// No description provided for @onbQuizHabitTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How do you keep meeting outcomes now?'**
+  String get onbQuizHabitTitle;
+
+  /// No description provided for @onbQuizHabitHandwritten.
+  ///
+  /// In en, this message translates to:
+  /// **'Handwritten notes'**
+  String get onbQuizHabitHandwritten;
+
+  /// No description provided for @onbQuizHabitPhoneNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'In a notes app'**
+  String get onbQuizHabitPhoneNotes;
+
+  /// No description provided for @onbQuizHabitMemory.
+  ///
+  /// In en, this message translates to:
+  /// **'In my head'**
+  String get onbQuizHabitMemory;
+
+  /// No description provided for @onbQuizHabitNone.
+  ///
+  /// In en, this message translates to:
+  /// **'I don\'t'**
+  String get onbQuizHabitNone;
+
+  /// No description provided for @orphanPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Recording from {date} ({duration}) wasn\'t uploaded.'**
+  String orphanPending(Object date, Object duration);
+
+  /// No description provided for @orphanMore.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{One more is waiting.} other{{count} more are waiting.}}'**
+  String orphanMore(num count);
+
+  /// No description provided for @orphanDamaged.
+  ///
+  /// In en, this message translates to:
+  /// **'Recording from {date} was cut off when the app closed and can\'t be recovered.'**
+  String orphanDamaged(Object date);
+
+  /// No description provided for @orphanUpload.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload'**
+  String get orphanUpload;
+
+  /// No description provided for @orphanUploadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t upload. Check the connection and try again.'**
+  String get orphanUploadFailed;
 }
 
 class _AppLocalizationsDelegate

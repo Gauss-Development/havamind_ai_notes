@@ -9,6 +9,7 @@ import 'package:sample/features/audio_notes/domain/entities/audio_note.dart';
 import 'package:sample/features/audio_notes/domain/entities/note_search_hit.dart';
 import 'package:sample/features/search/domain/utils/transcript_excerpt.dart';
 import 'package:sample/features/audio_notes/domain/entities/audio_note_status.dart';
+import 'package:sample/features/audio_notes/domain/entities/meeting_summary.dart';
 import 'package:sample/features/audio_notes/domain/entities/audio_note_transcript.dart';
 import 'package:sample/features/audio_notes/domain/entities/startup_analysis.dart';
 
@@ -17,62 +18,54 @@ class AudioNotesRemoteDataSource {
 
   final SupabaseClient _client;
 
+  /// Columns for list rows: the note plus the first line of its summary
+  /// (`startup_analyses` is one-to-one via `unique (audio_note_id)`).
+  static const _listColumns = '*, startup_analyses(short_summary)';
+
   Future<List<AudioNote>> listForCurrentUser({
     int limit = 20,
     int offset = 0,
     List<String>? tagIds,
+    MeetingType? meetingType,
+    bool favoritesOnly = false,
   }) async {
     final userId = _client.auth.currentUser?.id;
     if (userId == null) {
       throw Exception('Not signed in');
     }
 
-    if (tagIds != null && tagIds.isNotEmpty) {
-      // Join through note_tags to filter by tags.
-      // Fetch note IDs that have ALL of the selected tags, then load notes.
-      final tagRows = await _client
-          .from('note_tags')
-          .select('audio_note_id')
-          .eq('user_id', userId)
-          .inFilter('tag_id', tagIds);
+    final hasTags = tagIds != null && tagIds.isNotEmpty;
+    // `!inner` embeds drop notes without a matching row: `favorites` (RLS
+    // limits it to the current user) and `note_tags` filtered to the picked
+    // tags, so a note with any of them stays (OR). Parent rows are not
+    // duplicated, so paging stays exact.
+    final columns = [
+      _listColumns,
+      if (favoritesOnly) 'favorites!inner(audio_note_id)',
+      if (hasTags) 'note_tags!inner(tag_id)',
+    ].join(', ');
+    var query = _client
+        .from('audio_notes')
+        .select(columns)
+        .eq('user_id', userId);
 
-      // Count how many of the requested tags each note matches.
-      final counts = <String, int>{};
-      for (final row in tagRows as List<dynamic>) {
-        final noteId = (row as Map)['audio_note_id'] as String;
-        counts[noteId] = (counts[noteId] ?? 0) + 1;
-      }
-      // Keep notes matching at least one selected tag (OR filter).
-      final matchingIds = counts.keys.toList();
-
-      if (matchingIds.isEmpty) return [];
-
-      final rows = await _client
-          .from('audio_notes')
-          .select()
-          .eq('user_id', userId)
-          .inFilter('id', matchingIds)
-          .order('created_at', ascending: false)
-          .range(offset, offset + limit - 1);
-      return (rows as List<dynamic>)
-          .map(
-            (e) => AudioNoteMapper.fromRow(Map<String, dynamic>.from(e as Map)),
-          )
-          .toList();
+    if (meetingType != null) {
+      query = query.eq('meeting_type', meetingType.id);
     }
 
-    final rows = await _client
-        .from('audio_notes')
-        .select()
-        .eq('user_id', userId)
+    if (hasTags) {
+      query = query.inFilter('note_tags.tag_id', tagIds);
+    }
+
+    final rows = await query
         .order('created_at', ascending: false)
         .range(offset, offset + limit - 1);
-    return (rows as List<dynamic>)
-        .map(
-          (e) => AudioNoteMapper.fromRow(Map<String, dynamic>.from(e as Map)),
-        )
-        .toList();
+    return _mapNotes(rows);
   }
+
+  List<AudioNote> _mapNotes(Object? rows) => (rows as List<dynamic>)
+      .map((e) => AudioNoteMapper.fromRow(Map<String, dynamic>.from(e as Map)))
+      .toList();
 
   /// Server-side title search. Uses Postgres `ILIKE` with escaped wildcards.
   Future<List<AudioNote>> searchByTitle({
@@ -117,10 +110,25 @@ class AudioNotesRemoteDataSource {
       'search_audio_notes',
       params: {'p_query': trimmed, 'p_limit': limit},
     );
+    final rows = [
+      for (final e in response as List<dynamic>)
+        Map<String, dynamic>.from(e as Map),
+    ];
+    if (rows.isEmpty) return const [];
 
-    return (response as List<dynamic>)
-        .map((e) => _mapSearchHit(Map<String, dynamic>.from(e as Map)))
-        .toList();
+    // The RPC predates meeting notes: fetch type + summary for the hits.
+    final extras = await _client
+        .from('audio_notes')
+        .select('id, meeting_type, startup_analyses(short_summary)')
+        .inFilter('id', [for (final r in rows) r['id']]);
+    final extraById = {
+      for (final e in extras as List<dynamic>)
+        (e as Map)['id'] as String: Map<String, dynamic>.from(e),
+    };
+
+    return [
+      for (final row in rows) _mapSearchHit({...row, ...?extraById[row['id']]}),
+    ];
   }
 
   NoteSearchHit _mapSearchHit(Map<String, dynamic> row) {

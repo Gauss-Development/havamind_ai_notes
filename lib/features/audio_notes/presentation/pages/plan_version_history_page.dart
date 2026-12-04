@@ -3,7 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
 import 'package:sample/core/di/injection.dart';
 import 'package:sample/core/theme/app_spacing.dart';
-import 'package:sample/core/theme/obsidian_ui_tokens.dart';
+import 'package:sample/core/theme/app_tokens.dart';
 import 'package:sample/features/audio_notes/domain/entities/plan_version.dart';
 import 'package:sample/features/audio_notes/presentation/bloc/plan_version_history_cubit.dart';
 import 'package:sample/features/audio_notes/presentation/pages/plan_version_preview_page.dart';
@@ -38,7 +38,7 @@ class _VersionHistoryView extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
-    final t = context.obsidian;
+    final t = context.appTokens;
 
     return Scaffold(
       appBar: AppBar(
@@ -147,7 +147,7 @@ class _VersionTimelineItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final t = context.obsidian;
+    final t = context.appTokens;
     final theme = Theme.of(context);
     final dateFmt = DateFormat('MMM d, h:mm a');
 
@@ -199,9 +199,7 @@ class _VersionTimelineItem extends StatelessWidget {
                   padding: const EdgeInsets.all(AppSpacing.base),
                   decoration: BoxDecoration(
                     color: t.surfaceContainerLowest,
-                    borderRadius: BorderRadius.circular(
-                      ObsidianUiTokens.radiusMd,
-                    ),
+                    borderRadius: BorderRadius.circular(AppTokens.radiusMd),
                     border: Border.all(
                       color: isLatest
                           ? t.primary.withValues(alpha: 0.3)
@@ -230,7 +228,7 @@ class _VersionTimelineItem extends StatelessWidget {
                               decoration: BoxDecoration(
                                 color: t.primary.withValues(alpha: 0.12),
                                 borderRadius: BorderRadius.circular(
-                                  ObsidianUiTokens.radiusXs,
+                                  AppTokens.radiusXs,
                                 ),
                               ),
                               child: Text(

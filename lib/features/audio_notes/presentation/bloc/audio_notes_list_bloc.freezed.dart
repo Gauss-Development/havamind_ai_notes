@@ -22,21 +22,21 @@ mixin _$AudioNotesListEvent {
     required TResult Function() started,
     required TResult Function() refreshed,
     required TResult Function() loadMore,
-    required TResult Function(List<String> tagIds) tagFilterChanged,
+    required TResult Function(NotesFilter filter) filterChanged,
   }) => throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? started,
     TResult? Function()? refreshed,
     TResult? Function()? loadMore,
-    TResult? Function(List<String> tagIds)? tagFilterChanged,
+    TResult? Function(NotesFilter filter)? filterChanged,
   }) => throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? started,
     TResult Function()? refreshed,
     TResult Function()? loadMore,
-    TResult Function(List<String> tagIds)? tagFilterChanged,
+    TResult Function(NotesFilter filter)? filterChanged,
     required TResult orElse(),
   }) => throw _privateConstructorUsedError;
   @optionalTypeArgs
@@ -44,21 +44,21 @@ mixin _$AudioNotesListEvent {
     required TResult Function(_ListStarted value) started,
     required TResult Function(_ListRefreshed value) refreshed,
     required TResult Function(_ListLoadMore value) loadMore,
-    required TResult Function(_TagFilterChanged value) tagFilterChanged,
+    required TResult Function(_FilterChanged value) filterChanged,
   }) => throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
     TResult? Function(_ListStarted value)? started,
     TResult? Function(_ListRefreshed value)? refreshed,
     TResult? Function(_ListLoadMore value)? loadMore,
-    TResult? Function(_TagFilterChanged value)? tagFilterChanged,
+    TResult? Function(_FilterChanged value)? filterChanged,
   }) => throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
     TResult Function(_ListStarted value)? started,
     TResult Function(_ListRefreshed value)? refreshed,
     TResult Function(_ListLoadMore value)? loadMore,
-    TResult Function(_TagFilterChanged value)? tagFilterChanged,
+    TResult Function(_FilterChanged value)? filterChanged,
     required TResult orElse(),
   }) => throw _privateConstructorUsedError;
 }
@@ -131,7 +131,7 @@ class _$ListStartedImpl implements _ListStarted {
     required TResult Function() started,
     required TResult Function() refreshed,
     required TResult Function() loadMore,
-    required TResult Function(List<String> tagIds) tagFilterChanged,
+    required TResult Function(NotesFilter filter) filterChanged,
   }) {
     return started();
   }
@@ -142,7 +142,7 @@ class _$ListStartedImpl implements _ListStarted {
     TResult? Function()? started,
     TResult? Function()? refreshed,
     TResult? Function()? loadMore,
-    TResult? Function(List<String> tagIds)? tagFilterChanged,
+    TResult? Function(NotesFilter filter)? filterChanged,
   }) {
     return started?.call();
   }
@@ -153,7 +153,7 @@ class _$ListStartedImpl implements _ListStarted {
     TResult Function()? started,
     TResult Function()? refreshed,
     TResult Function()? loadMore,
-    TResult Function(List<String> tagIds)? tagFilterChanged,
+    TResult Function(NotesFilter filter)? filterChanged,
     required TResult orElse(),
   }) {
     if (started != null) {
@@ -168,7 +168,7 @@ class _$ListStartedImpl implements _ListStarted {
     required TResult Function(_ListStarted value) started,
     required TResult Function(_ListRefreshed value) refreshed,
     required TResult Function(_ListLoadMore value) loadMore,
-    required TResult Function(_TagFilterChanged value) tagFilterChanged,
+    required TResult Function(_FilterChanged value) filterChanged,
   }) {
     return started(this);
   }
@@ -179,7 +179,7 @@ class _$ListStartedImpl implements _ListStarted {
     TResult? Function(_ListStarted value)? started,
     TResult? Function(_ListRefreshed value)? refreshed,
     TResult? Function(_ListLoadMore value)? loadMore,
-    TResult? Function(_TagFilterChanged value)? tagFilterChanged,
+    TResult? Function(_FilterChanged value)? filterChanged,
   }) {
     return started?.call(this);
   }
@@ -190,7 +190,7 @@ class _$ListStartedImpl implements _ListStarted {
     TResult Function(_ListStarted value)? started,
     TResult Function(_ListRefreshed value)? refreshed,
     TResult Function(_ListLoadMore value)? loadMore,
-    TResult Function(_TagFilterChanged value)? tagFilterChanged,
+    TResult Function(_FilterChanged value)? filterChanged,
     required TResult orElse(),
   }) {
     if (started != null) {
@@ -250,7 +250,7 @@ class _$ListRefreshedImpl implements _ListRefreshed {
     required TResult Function() started,
     required TResult Function() refreshed,
     required TResult Function() loadMore,
-    required TResult Function(List<String> tagIds) tagFilterChanged,
+    required TResult Function(NotesFilter filter) filterChanged,
   }) {
     return refreshed();
   }
@@ -261,7 +261,7 @@ class _$ListRefreshedImpl implements _ListRefreshed {
     TResult? Function()? started,
     TResult? Function()? refreshed,
     TResult? Function()? loadMore,
-    TResult? Function(List<String> tagIds)? tagFilterChanged,
+    TResult? Function(NotesFilter filter)? filterChanged,
   }) {
     return refreshed?.call();
   }
@@ -272,7 +272,7 @@ class _$ListRefreshedImpl implements _ListRefreshed {
     TResult Function()? started,
     TResult Function()? refreshed,
     TResult Function()? loadMore,
-    TResult Function(List<String> tagIds)? tagFilterChanged,
+    TResult Function(NotesFilter filter)? filterChanged,
     required TResult orElse(),
   }) {
     if (refreshed != null) {
@@ -287,7 +287,7 @@ class _$ListRefreshedImpl implements _ListRefreshed {
     required TResult Function(_ListStarted value) started,
     required TResult Function(_ListRefreshed value) refreshed,
     required TResult Function(_ListLoadMore value) loadMore,
-    required TResult Function(_TagFilterChanged value) tagFilterChanged,
+    required TResult Function(_FilterChanged value) filterChanged,
   }) {
     return refreshed(this);
   }
@@ -298,7 +298,7 @@ class _$ListRefreshedImpl implements _ListRefreshed {
     TResult? Function(_ListStarted value)? started,
     TResult? Function(_ListRefreshed value)? refreshed,
     TResult? Function(_ListLoadMore value)? loadMore,
-    TResult? Function(_TagFilterChanged value)? tagFilterChanged,
+    TResult? Function(_FilterChanged value)? filterChanged,
   }) {
     return refreshed?.call(this);
   }
@@ -309,7 +309,7 @@ class _$ListRefreshedImpl implements _ListRefreshed {
     TResult Function(_ListStarted value)? started,
     TResult Function(_ListRefreshed value)? refreshed,
     TResult Function(_ListLoadMore value)? loadMore,
-    TResult Function(_TagFilterChanged value)? tagFilterChanged,
+    TResult Function(_FilterChanged value)? filterChanged,
     required TResult orElse(),
   }) {
     if (refreshed != null) {
@@ -369,7 +369,7 @@ class _$ListLoadMoreImpl implements _ListLoadMore {
     required TResult Function() started,
     required TResult Function() refreshed,
     required TResult Function() loadMore,
-    required TResult Function(List<String> tagIds) tagFilterChanged,
+    required TResult Function(NotesFilter filter) filterChanged,
   }) {
     return loadMore();
   }
@@ -380,7 +380,7 @@ class _$ListLoadMoreImpl implements _ListLoadMore {
     TResult? Function()? started,
     TResult? Function()? refreshed,
     TResult? Function()? loadMore,
-    TResult? Function(List<String> tagIds)? tagFilterChanged,
+    TResult? Function(NotesFilter filter)? filterChanged,
   }) {
     return loadMore?.call();
   }
@@ -391,7 +391,7 @@ class _$ListLoadMoreImpl implements _ListLoadMore {
     TResult Function()? started,
     TResult Function()? refreshed,
     TResult Function()? loadMore,
-    TResult Function(List<String> tagIds)? tagFilterChanged,
+    TResult Function(NotesFilter filter)? filterChanged,
     required TResult orElse(),
   }) {
     if (loadMore != null) {
@@ -406,7 +406,7 @@ class _$ListLoadMoreImpl implements _ListLoadMore {
     required TResult Function(_ListStarted value) started,
     required TResult Function(_ListRefreshed value) refreshed,
     required TResult Function(_ListLoadMore value) loadMore,
-    required TResult Function(_TagFilterChanged value) tagFilterChanged,
+    required TResult Function(_FilterChanged value) filterChanged,
   }) {
     return loadMore(this);
   }
@@ -417,7 +417,7 @@ class _$ListLoadMoreImpl implements _ListLoadMore {
     TResult? Function(_ListStarted value)? started,
     TResult? Function(_ListRefreshed value)? refreshed,
     TResult? Function(_ListLoadMore value)? loadMore,
-    TResult? Function(_TagFilterChanged value)? tagFilterChanged,
+    TResult? Function(_FilterChanged value)? filterChanged,
   }) {
     return loadMore?.call(this);
   }
@@ -428,7 +428,7 @@ class _$ListLoadMoreImpl implements _ListLoadMore {
     TResult Function(_ListStarted value)? started,
     TResult Function(_ListRefreshed value)? refreshed,
     TResult Function(_ListLoadMore value)? loadMore,
-    TResult Function(_TagFilterChanged value)? tagFilterChanged,
+    TResult Function(_FilterChanged value)? filterChanged,
     required TResult orElse(),
   }) {
     if (loadMore != null) {
@@ -443,35 +443,35 @@ abstract class _ListLoadMore implements AudioNotesListEvent {
 }
 
 /// @nodoc
-abstract class _$$TagFilterChangedImplCopyWith<$Res> {
-  factory _$$TagFilterChangedImplCopyWith(
-    _$TagFilterChangedImpl value,
-    $Res Function(_$TagFilterChangedImpl) then,
-  ) = __$$TagFilterChangedImplCopyWithImpl<$Res>;
+abstract class _$$FilterChangedImplCopyWith<$Res> {
+  factory _$$FilterChangedImplCopyWith(
+    _$FilterChangedImpl value,
+    $Res Function(_$FilterChangedImpl) then,
+  ) = __$$FilterChangedImplCopyWithImpl<$Res>;
   @useResult
-  $Res call({List<String> tagIds});
+  $Res call({NotesFilter filter});
 }
 
 /// @nodoc
-class __$$TagFilterChangedImplCopyWithImpl<$Res>
-    extends _$AudioNotesListEventCopyWithImpl<$Res, _$TagFilterChangedImpl>
-    implements _$$TagFilterChangedImplCopyWith<$Res> {
-  __$$TagFilterChangedImplCopyWithImpl(
-    _$TagFilterChangedImpl _value,
-    $Res Function(_$TagFilterChangedImpl) _then,
+class __$$FilterChangedImplCopyWithImpl<$Res>
+    extends _$AudioNotesListEventCopyWithImpl<$Res, _$FilterChangedImpl>
+    implements _$$FilterChangedImplCopyWith<$Res> {
+  __$$FilterChangedImplCopyWithImpl(
+    _$FilterChangedImpl _value,
+    $Res Function(_$FilterChangedImpl) _then,
   ) : super(_value, _then);
 
   /// Create a copy of AudioNotesListEvent
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
-  $Res call({Object? tagIds = null}) {
+  $Res call({Object? filter = null}) {
     return _then(
-      _$TagFilterChangedImpl(
-        null == tagIds
-            ? _value._tagIds
-            : tagIds // ignore: cast_nullable_to_non_nullable
-                  as List<String>,
+      _$FilterChangedImpl(
+        null == filter
+            ? _value.filter
+            : filter // ignore: cast_nullable_to_non_nullable
+                  as NotesFilter,
       ),
     );
   }
@@ -479,44 +479,35 @@ class __$$TagFilterChangedImplCopyWithImpl<$Res>
 
 /// @nodoc
 
-class _$TagFilterChangedImpl implements _TagFilterChanged {
-  const _$TagFilterChangedImpl(final List<String> tagIds) : _tagIds = tagIds;
+class _$FilterChangedImpl implements _FilterChanged {
+  const _$FilterChangedImpl(this.filter);
 
-  final List<String> _tagIds;
   @override
-  List<String> get tagIds {
-    if (_tagIds is EqualUnmodifiableListView) return _tagIds;
-    // ignore: implicit_dynamic_type
-    return EqualUnmodifiableListView(_tagIds);
-  }
+  final NotesFilter filter;
 
   @override
   String toString() {
-    return 'AudioNotesListEvent.tagFilterChanged(tagIds: $tagIds)';
+    return 'AudioNotesListEvent.filterChanged(filter: $filter)';
   }
 
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
-            other is _$TagFilterChangedImpl &&
-            const DeepCollectionEquality().equals(other._tagIds, _tagIds));
+            other is _$FilterChangedImpl &&
+            (identical(other.filter, filter) || other.filter == filter));
   }
 
   @override
-  int get hashCode =>
-      Object.hash(runtimeType, const DeepCollectionEquality().hash(_tagIds));
+  int get hashCode => Object.hash(runtimeType, filter);
 
   /// Create a copy of AudioNotesListEvent
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
   @pragma('vm:prefer-inline')
-  _$$TagFilterChangedImplCopyWith<_$TagFilterChangedImpl> get copyWith =>
-      __$$TagFilterChangedImplCopyWithImpl<_$TagFilterChangedImpl>(
-        this,
-        _$identity,
-      );
+  _$$FilterChangedImplCopyWith<_$FilterChangedImpl> get copyWith =>
+      __$$FilterChangedImplCopyWithImpl<_$FilterChangedImpl>(this, _$identity);
 
   @override
   @optionalTypeArgs
@@ -524,9 +515,9 @@ class _$TagFilterChangedImpl implements _TagFilterChanged {
     required TResult Function() started,
     required TResult Function() refreshed,
     required TResult Function() loadMore,
-    required TResult Function(List<String> tagIds) tagFilterChanged,
+    required TResult Function(NotesFilter filter) filterChanged,
   }) {
-    return tagFilterChanged(tagIds);
+    return filterChanged(filter);
   }
 
   @override
@@ -535,9 +526,9 @@ class _$TagFilterChangedImpl implements _TagFilterChanged {
     TResult? Function()? started,
     TResult? Function()? refreshed,
     TResult? Function()? loadMore,
-    TResult? Function(List<String> tagIds)? tagFilterChanged,
+    TResult? Function(NotesFilter filter)? filterChanged,
   }) {
-    return tagFilterChanged?.call(tagIds);
+    return filterChanged?.call(filter);
   }
 
   @override
@@ -546,11 +537,11 @@ class _$TagFilterChangedImpl implements _TagFilterChanged {
     TResult Function()? started,
     TResult Function()? refreshed,
     TResult Function()? loadMore,
-    TResult Function(List<String> tagIds)? tagFilterChanged,
+    TResult Function(NotesFilter filter)? filterChanged,
     required TResult orElse(),
   }) {
-    if (tagFilterChanged != null) {
-      return tagFilterChanged(tagIds);
+    if (filterChanged != null) {
+      return filterChanged(filter);
     }
     return orElse();
   }
@@ -561,9 +552,9 @@ class _$TagFilterChangedImpl implements _TagFilterChanged {
     required TResult Function(_ListStarted value) started,
     required TResult Function(_ListRefreshed value) refreshed,
     required TResult Function(_ListLoadMore value) loadMore,
-    required TResult Function(_TagFilterChanged value) tagFilterChanged,
+    required TResult Function(_FilterChanged value) filterChanged,
   }) {
-    return tagFilterChanged(this);
+    return filterChanged(this);
   }
 
   @override
@@ -572,9 +563,9 @@ class _$TagFilterChangedImpl implements _TagFilterChanged {
     TResult? Function(_ListStarted value)? started,
     TResult? Function(_ListRefreshed value)? refreshed,
     TResult? Function(_ListLoadMore value)? loadMore,
-    TResult? Function(_TagFilterChanged value)? tagFilterChanged,
+    TResult? Function(_FilterChanged value)? filterChanged,
   }) {
-    return tagFilterChanged?.call(this);
+    return filterChanged?.call(this);
   }
 
   @override
@@ -583,26 +574,25 @@ class _$TagFilterChangedImpl implements _TagFilterChanged {
     TResult Function(_ListStarted value)? started,
     TResult Function(_ListRefreshed value)? refreshed,
     TResult Function(_ListLoadMore value)? loadMore,
-    TResult Function(_TagFilterChanged value)? tagFilterChanged,
+    TResult Function(_FilterChanged value)? filterChanged,
     required TResult orElse(),
   }) {
-    if (tagFilterChanged != null) {
-      return tagFilterChanged(this);
+    if (filterChanged != null) {
+      return filterChanged(this);
     }
     return orElse();
   }
 }
 
-abstract class _TagFilterChanged implements AudioNotesListEvent {
-  const factory _TagFilterChanged(final List<String> tagIds) =
-      _$TagFilterChangedImpl;
+abstract class _FilterChanged implements AudioNotesListEvent {
+  const factory _FilterChanged(final NotesFilter filter) = _$FilterChangedImpl;
 
-  List<String> get tagIds;
+  NotesFilter get filter;
 
   /// Create a copy of AudioNotesListEvent
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$TagFilterChangedImplCopyWith<_$TagFilterChangedImpl> get copyWith =>
+  _$$FilterChangedImplCopyWith<_$FilterChangedImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }
 

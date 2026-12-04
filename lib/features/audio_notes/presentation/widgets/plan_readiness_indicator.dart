@@ -2,7 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:sample/core/theme/app_spacing.dart';
-import 'package:sample/core/theme/obsidian_ui_tokens.dart';
+import 'package:sample/core/theme/app_tokens.dart';
 import 'package:sample/features/audio_notes/domain/utils/analysis_plan_gaps.dart';
 import 'package:sample/l10n/generated/app_localizations.dart';
 
@@ -31,7 +31,7 @@ class PlanReadinessIndicator extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final t = context.obsidian;
+    final t = context.appTokens;
     final theme = Theme.of(context);
     final ringSize = compact ? _compactRingSize : _ringSize;
     final progressColor = _progressColor(
@@ -111,11 +111,7 @@ class PlanReadinessIndicator extends StatelessWidget {
     );
   }
 
-  Color _progressColor(
-    ObsidianUiTokens t,
-    ColorScheme colorScheme,
-    int percent,
-  ) {
+  Color _progressColor(AppTokens t, ColorScheme colorScheme, int percent) {
     if (percent >= 100) return t.secondary;
     if (percent >= 75) return t.primary;
     if (percent >= 50) return t.warning;

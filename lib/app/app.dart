@@ -4,9 +4,10 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:sample/app/dashboard_page.dart';
 import 'package:sample/core/di/injection.dart';
 import 'package:sample/core/theme/app_theme_cubit.dart';
-import 'package:sample/core/theme/obsidian_theme.dart';
+import 'package:sample/core/theme/app_theme.dart';
 import 'package:sample/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:sample/features/auth/presentation/pages/login_page.dart';
+import 'package:sample/features/onboarding/presentation/pages/onboarding_flow_page.dart';
 import 'package:sample/features/subscription/domain/repositories/subscription_repository.dart';
 import 'package:sample/flavors.dart';
 import 'package:sample/l10n/generated/app_localizations.dart';
@@ -28,8 +29,8 @@ class SampleApp extends StatelessWidget {
           return MaterialApp(
             title: F.title,
             debugShowCheckedModeBanner: false,
-            theme: buildObsidianLightTheme(),
-            darkTheme: buildObsidianTheme(),
+            theme: buildAppLightTheme(),
+            darkTheme: buildAppTheme(),
             themeMode: themeMode,
             localizationsDelegates: const [
               AppLocalizations.delegate,
@@ -95,10 +96,13 @@ class _AuthGate extends StatelessWidget {
             ),
             unauthenticated:
                 (errorMessage, emailConfirmationSent, isSubmitting) =>
-                    LoginPage(
-                      errorMessage: errorMessage,
-                      emailConfirmationSent: emailConfirmationSent,
-                      isSubmitting: isSubmitting,
+                    OnboardingFlowPage(
+                      storage: getIt(),
+                      loginPage: LoginPage(
+                        errorMessage: errorMessage,
+                        emailConfirmationSent: emailConfirmationSent,
+                        isSubmitting: isSubmitting,
+                      ),
                     ),
             authenticated: (profile) => DashboardPage(profile: profile),
           );

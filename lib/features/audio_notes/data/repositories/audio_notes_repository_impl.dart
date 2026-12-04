@@ -10,6 +10,7 @@ import 'package:sample/core/error/failure.dart';
 import 'package:sample/features/audio_notes/data/datasources/audio_notes_local_data_source.dart';
 import 'package:sample/features/audio_notes/data/datasources/audio_notes_remote_data_source.dart';
 import 'package:sample/features/audio_notes/data/datasources/audio_storage_data_source.dart';
+import 'package:sample/features/audio_notes/data/datasources/pending_recordings_local_data_source.dart';
 import 'package:sample/features/audio_notes/domain/entities/audio_note.dart';
 import 'package:sample/features/audio_notes/domain/entities/meeting_summary.dart';
 import 'package:sample/features/audio_notes/domain/entities/audio_note_status.dart';
@@ -26,15 +27,18 @@ class AudioNotesRepositoryImpl implements AudioNotesRepository {
     required AudioNotesRemoteDataSource remote,
     required AudioStorageDataSource storage,
     required SupabaseClient client,
+    required PendingRecordingsLocalDataSource pending,
     AudioNotesLocalDataSource? local,
   }) : _remote = remote,
        _storage = storage,
        _client = client,
+       _pending = pending,
        _local = local;
 
   final AudioNotesRemoteDataSource _remote;
   final AudioStorageDataSource _storage;
   final SupabaseClient _client;
+  final PendingRecordingsLocalDataSource _pending;
   final AudioNotesLocalDataSource? _local;
 
   String _defaultTitle() {
@@ -47,20 +51,30 @@ class AudioNotesRepositoryImpl implements AudioNotesRepository {
     int limit = 20,
     int offset = 0,
     List<String>? tagIds,
+    MeetingType? meetingType,
+    bool favoritesOnly = false,
   }) async {
+    // The offline cache holds the unfiltered first page only.
+    final cacheable =
+        offset == 0 &&
+        (tagIds?.isEmpty ?? true) &&
+        meetingType == null &&
+        !favoritesOnly;
     try {
       final list = await _remote.listForCurrentUser(
         limit: limit,
         offset: offset,
         tagIds: tagIds,
+        meetingType: meetingType,
+        favoritesOnly: favoritesOnly,
       );
-      if (offset == 0) {
+      if (cacheable) {
         _local?.cacheNotes(list);
       }
       return Right(list);
     } catch (e) {
       await _maybeHandleAuthError(e);
-      if (offset == 0) {
+      if (cacheable) {
         final cached = _local?.getCachedNotes();
         if (cached != null && cached.isNotEmpty) {
           return Right(cached);
@@ -151,6 +165,25 @@ class AudioNotesRepositoryImpl implements AudioNotesRepository {
     required int durationSeconds,
     required String templateId,
   }) async {
+    // Held so the pending-recordings banner never offers a take that is
+    // uploading (the recording page may be closed by now).
+    _pending.hold(localFilePath);
+    try {
+      return await _uploadLocalAudioNote(
+        localFilePath: localFilePath,
+        durationSeconds: durationSeconds,
+        templateId: templateId,
+      );
+    } finally {
+      _pending.release(localFilePath);
+    }
+  }
+
+  Future<Either<Failure, AudioNote>> _uploadLocalAudioNote({
+    required String localFilePath,
+    required int durationSeconds,
+    required String templateId,
+  }) async {
     final user = _client.auth.currentUser;
     if (user == null) {
       return const Left(AuthFailure('Authentication required'));
@@ -166,6 +199,7 @@ class AudioNotesRepositoryImpl implements AudioNotesRepository {
     final storagePath = '$userId/$noteId/audio.m4a';
     var uploaded = false;
     var rowInserted = false;
+    var processingStarted = false;
 
     try {
       await _storage.uploadObject(objectPath: storagePath, file: file);
@@ -188,22 +222,26 @@ class AudioNotesRepositoryImpl implements AudioNotesRepository {
       );
 
       await _remote.invokeProcessing(noteId);
+      processingStarted = true;
 
       // Local recording is now safely in remote storage and the edge
       // function has been kicked off — purge the on-device copy so the
       // app's documents directory doesn't grow unbounded.
-      await _deleteLocalFileIfExists(file);
+      await _pending.discard(localFilePath);
 
       final note = await _remote.fetchById(noteId);
       return Right(note);
     } catch (e) {
       final msg = _userFacingError(e);
-      // Cleanup branches:
-      //  * row exists  → mark it failed so the UI shows a retry path
+      // Remote cleanup:
+      //  * processing started → the server owns the note; a `failed` mark
+      //    could overwrite the `completed` it writes, so leave it alone
+      //  * row exists → mark it failed so the note offers a server retry
       //  * row missing but file was uploaded → remove the orphan blob;
       //    otherwise Storage accumulates files with no DB reference
-      //  * neither happened → nothing to do
-      if (rowInserted) {
+      if (processingStarted) {
+        // Nothing to undo remotely.
+      } else if (rowInserted) {
         try {
           await _remote.updateStatus(
             noteId,
@@ -216,7 +254,10 @@ class AudioNotesRepositoryImpl implements AudioNotesRepository {
           await _storage.removeObject(storagePath);
         } catch (_) {}
       }
-      await _deleteLocalFileIfExists(file);
+      // Until the row exists the local file is the only copy of the
+      // meeting: keep it so RecordingPage can retry the upload, or the
+      // pending-recordings banner after the page is gone.
+      if (rowInserted) await _pending.discard(localFilePath);
       return Left(ServerFailure(msg));
     }
   }
@@ -311,14 +352,6 @@ class AudioNotesRepositoryImpl implements AudioNotesRepository {
     final s = e.toString();
     const prefix = 'Exception: ';
     return s.startsWith(prefix) ? s.substring(prefix.length) : s;
-  }
-
-  Future<void> _deleteLocalFileIfExists(File file) async {
-    try {
-      if (await file.exists()) {
-        await file.delete();
-      }
-    } catch (_) {}
   }
 
   @override

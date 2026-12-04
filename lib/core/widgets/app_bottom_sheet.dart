@@ -1,23 +1,28 @@
 import 'package:flutter/material.dart';
 import 'package:sample/core/theme/app_spacing.dart';
-import 'package:sample/core/theme/obsidian_ui_tokens.dart';
-import 'package:sample/core/widgets/obsidian_gradient_button.dart';
+import 'package:sample/core/theme/app_tokens.dart';
+import 'package:sample/core/widgets/app_gradient_button.dart';
+import 'package:sample/l10n/generated/app_localizations.dart';
 
 /// Modal bottom sheet for inline text editing.
 ///
 /// Returns the trimmed input, or `null` if the user cancels or submits an
 /// empty string. Uses the design-system [AppTokens.radiusXxl] hero radius,
 /// the gradient primary CTA, and 48dp tap targets on every action.
+///
+/// [hintText], [saveLabel] and [cancelLabel] default to the localized
+/// "Enter text", "Save" and "Cancel".
 Future<String?> showEditBottomSheet({
   required BuildContext context,
   required String title,
   String? initialValue,
-  String hintText = 'Enter text',
+  String? hintText,
   int maxLines = 6,
   int minLines = 3,
-  String saveLabel = 'Save',
-  String cancelLabel = 'Cancel',
+  String? saveLabel,
+  String? cancelLabel,
 }) async {
+  final l10n = AppLocalizations.of(context)!;
   final result = await showModalBottomSheet<String>(
     context: context,
     isScrollControlled: true,
@@ -25,12 +30,12 @@ Future<String?> showEditBottomSheet({
     backgroundColor: Colors.transparent,
     builder: (ctx) => _EditSheet(
       title: title,
-      hintText: hintText,
+      hintText: hintText ?? l10n.editSheetHint,
       initialValue: initialValue ?? '',
       maxLines: maxLines,
       minLines: minLines,
-      saveLabel: saveLabel,
-      cancelLabel: cancelLabel,
+      saveLabel: saveLabel ?? l10n.save,
+      cancelLabel: cancelLabel ?? l10n.cancel,
     ),
   );
 
@@ -87,8 +92,8 @@ class _EditSheetState extends State<_EditSheet> {
     // sheet body keeps a fixed inner padding so the layout doesn't jitter
     // every time the autocorrect bar appears/disappears.
     return AnimatedPadding(
-      duration: const Duration(milliseconds: 180),
-      curve: Curves.easeOutCubic,
+      duration: AppMotion.fast,
+      curve: AppMotion.enter,
       padding: EdgeInsets.only(bottom: bottomInset),
       child: Container(
         decoration: BoxDecoration(

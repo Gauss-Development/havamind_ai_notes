@@ -1,6 +1,7 @@
 import 'package:get_it/get_it.dart';
 import 'package:sample/core/config/environment_config.dart';
 import 'package:sample/core/theme/app_theme_cubit.dart';
+import 'package:sample/features/onboarding/data/onboarding_storage.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sample/features/auth/data/datasources/profile_remote_data_source.dart';
 import 'package:sample/features/auth/data/repositories/auth_repository_impl.dart';
@@ -17,6 +18,7 @@ import 'package:sample/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:sample/features/audio_notes/data/datasources/audio_notes_local_data_source.dart';
 import 'package:sample/features/audio_notes/data/datasources/audio_notes_remote_data_source.dart';
 import 'package:sample/features/audio_notes/data/datasources/audio_storage_data_source.dart';
+import 'package:sample/features/audio_notes/data/datasources/pending_recordings_local_data_source.dart';
 import 'package:sample/features/audio_notes/data/repositories/audio_notes_repository_impl.dart';
 import 'package:sample/features/audio_notes/data/services/audio_recording_service.dart';
 import 'package:sample/features/audio_notes/domain/repositories/audio_notes_repository.dart';
@@ -37,7 +39,7 @@ import 'package:sample/features/audio_notes/domain/usecases/update_note_title_us
 import 'package:sample/features/audio_notes/domain/usecases/watch_audio_note_usecase.dart';
 import 'package:sample/features/audio_notes/presentation/bloc/audio_notes_list_bloc.dart';
 import 'package:sample/features/audio_notes/presentation/cubit/notes_count_cubit.dart';
-import 'package:sample/features/audio_notes/presentation/cubit/plan_readiness_home_cubit.dart';
+import 'package:sample/features/audio_notes/presentation/cubit/pending_recordings_cubit.dart';
 import 'package:sample/features/audio_notes/presentation/bloc/note_detail_bloc.dart';
 import 'package:sample/features/audio_notes/presentation/bloc/plan_refinement_cubit.dart';
 import 'package:sample/features/audio_notes/presentation/bloc/plan_version_history_cubit.dart';
@@ -62,7 +64,6 @@ import 'package:sample/features/tags/data/datasources/tags_remote_data_source.da
 import 'package:sample/features/tags/data/repositories/tags_repository_impl.dart';
 import 'package:sample/features/tags/domain/repositories/tags_repository.dart';
 import 'package:sample/features/tags/presentation/bloc/tags_cubit.dart';
-import 'package:sample/features/thesis/di/thesis_injection.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 final getIt = GetIt.instance;
@@ -72,6 +73,9 @@ Future<void> configureDependencies() async {
   getIt.registerSingleton<SharedPreferences>(prefs);
 
   getIt.registerLazySingleton<AppThemeCubit>(() => AppThemeCubit(getIt()));
+  getIt.registerLazySingleton<OnboardingStorage>(
+    () => OnboardingStorage(getIt()),
+  );
 
   getIt.registerLazySingleton<SupabaseClient>(() => Supabase.instance.client);
 
@@ -113,12 +117,20 @@ Future<void> configureDependencies() async {
   getIt.registerLazySingleton<AudioNotesLocalDataSource>(
     () => AudioNotesLocalDataSource(getIt()),
   );
+  // Singleton: it tracks in memory which takes are recording or uploading.
+  getIt.registerLazySingleton(
+    () => PendingRecordingsLocalDataSource(
+      recordingsDir: AudioRecordingService.recordingsDirectory,
+      currentUserId: () => getIt<SupabaseClient>().auth.currentUser?.id,
+    ),
+  );
 
   getIt.registerLazySingleton<AudioNotesRepository>(
     () => AudioNotesRepositoryImpl(
       remote: getIt(),
       storage: getIt(),
       client: getIt(),
+      pending: getIt(),
       local: getIt(),
     ),
   );
@@ -146,12 +158,18 @@ Future<void> configureDependencies() async {
 
   getIt.registerFactory(() => AudioNotesListBloc(listAudioNotes: getIt()));
   getIt.registerFactory(() => NotesCountCubit(countNotes: getIt()));
-  getIt.registerFactory(() => PlanReadinessHomeCubit(getAnalysis: getIt()));
   getIt.registerFactory(
     () => RecordingBloc(
       recordingService: getIt(),
+      pendingRecordings: getIt(),
       processLocalAudioNote: getIt(),
       getCurrentUsage: getIt(),
+    ),
+  );
+  getIt.registerFactory(
+    () => PendingRecordingsCubit(
+      pendingRecordings: getIt(),
+      processLocalAudioNote: getIt(),
     ),
   );
   getIt.registerFactory(() => PlanVersionHistoryCubit(repository: getIt()));
@@ -207,10 +225,6 @@ Future<void> configureDependencies() async {
     () => TagsRepositoryImpl(remote: getIt()),
   );
   getIt.registerFactory(() => TagsCubit(repository: getIt()));
-
-  // ── Thesis ───────────────────────────────────────────────────────────────
-
-  registerThesisDependencies(getIt);
 
   // ── Subscription ─────────────────────────────────────────────────────────
 

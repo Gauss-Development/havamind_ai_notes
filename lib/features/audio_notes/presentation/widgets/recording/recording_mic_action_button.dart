@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:sample/core/widgets/app_progress_ring.dart';
 
 /// Visual scale presets for [RecordingMicActionButton].
 enum RecordingMicScale {
@@ -23,6 +24,9 @@ enum RecordingMicScale {
 }
 
 /// Big tappable mic button used on the recording screen.
+///
+/// With [progress] set, a ring on the halo edge shows how much of the
+/// allowed take is used (0..1), in [progressColor] (defaults to [color]).
 class RecordingMicActionButton extends StatelessWidget {
   const RecordingMicActionButton({
     super.key,
@@ -32,6 +36,8 @@ class RecordingMicActionButton extends StatelessWidget {
     required this.onPressed,
     required this.semanticLabel,
     this.scale = RecordingMicScale.normal,
+    this.progress,
+    this.progressColor,
   });
 
   final Color color;
@@ -40,6 +46,8 @@ class RecordingMicActionButton extends StatelessWidget {
   final VoidCallback onPressed;
   final String semanticLabel;
   final RecordingMicScale scale;
+  final double? progress;
+  final Color? progressColor;
 
   @override
   Widget build(BuildContext context) {
@@ -74,6 +82,15 @@ class RecordingMicActionButton extends StatelessWidget {
                     ),
                   ),
                 ),
+                if (progress != null)
+                  IgnorePointer(
+                    child: AppProgressRing(
+                      value: progress!,
+                      color: progressColor ?? color,
+                      size: scale.haloSize,
+                      strokeWidth: 4,
+                    ),
+                  ),
                 Material(
                   color: color,
                   shape: const CircleBorder(),

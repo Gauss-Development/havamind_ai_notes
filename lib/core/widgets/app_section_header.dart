@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:sample/core/theme/app_spacing.dart';
-import 'package:sample/core/theme/obsidian_ui_tokens.dart';
+import 'package:sample/core/theme/app_tokens.dart';
 
 /// Section heading with an optional eyebrow and trailing action.
 ///
 /// Composition:
 ///   - eyebrow (label): `labelLarge`, primary color, letter-spaced.
-///   - title:           `headlineSmall`, full weight.
+///   - title:           `headlineSmall`, full weight. Optional: an
+///                      eyebrow-only header labels a card section.
 ///   - subtitle:        `bodyMedium`, muted (`onSurfaceVariant`).
 ///   - trailing action: arbitrary widget (text button, icon button…).
 ///
@@ -15,7 +16,7 @@ import 'package:sample/core/theme/obsidian_ui_tokens.dart';
 class AppSectionHeader extends StatelessWidget {
   const AppSectionHeader({
     super.key,
-    required this.title,
+    this.title,
     this.eyebrow,
     this.subtitle,
     this.trailing,
@@ -25,7 +26,7 @@ class AppSectionHeader extends StatelessWidget {
     ),
   });
 
-  final String title;
+  final String? title;
   final String? eyebrow;
   final String? subtitle;
   final Widget? trailing;
@@ -54,9 +55,10 @@ class AppSectionHeader extends StatelessWidget {
                       fontWeight: FontWeight.w800,
                     ),
                   ),
-                  const SizedBox(height: 4),
+                  if (title != null) const SizedBox(height: 4),
                 ],
-                Text(title, style: theme.textTheme.headlineSmall),
+                if (title != null)
+                  Text(title!, style: theme.textTheme.headlineSmall),
                 if (subtitle != null) ...[
                   const SizedBox(height: 4),
                   Text(

@@ -44,6 +44,10 @@ post_install do |installer|
     flutter_additional_ios_build_settings(target)
     # permission_handler: enable microphone API on iOS (defaults to disabled otherwise).
     target.build_configurations.each do |config|
+      # Xcode 27 rejects pods below the app's iOS 15 minimum ("Target Integrity").
+      if config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'].to_f < 15.0
+        config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '15.0'
+      end
       config.build_settings['GCC_PREPROCESSOR_DEFINITIONS'] ||= ['$(inherited)']
       defs = config.build_settings['GCC_PREPROCESSOR_DEFINITIONS']
       unless defs.include?('PERMISSION_MICROPHONE=1')

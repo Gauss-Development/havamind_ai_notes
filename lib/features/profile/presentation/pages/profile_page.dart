@@ -4,8 +4,12 @@ import 'package:sample/core/config/environment_config.dart';
 import 'package:sample/core/di/injection.dart';
 import 'package:sample/core/theme/app_spacing.dart';
 import 'package:sample/core/theme/app_theme_cubit.dart';
-import 'package:sample/core/theme/obsidian_ui_tokens.dart';
+import 'package:sample/core/theme/app_tokens.dart';
 import 'package:sample/core/usecases/usecase.dart';
+import 'package:sample/core/widgets/app_card.dart';
+import 'package:sample/core/widgets/app_list_row.dart';
+import 'package:sample/core/widgets/app_section_header.dart';
+import 'package:sample/core/widgets/app_segmented_pill.dart';
 import 'package:sample/features/auth/domain/entities/user_profile.dart';
 import 'package:sample/features/auth/domain/usecases/delete_account_usecase.dart';
 import 'package:sample/features/auth/presentation/bloc/auth_bloc.dart';
@@ -20,7 +24,7 @@ class ProfilePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final t = context.obsidian;
+    final t = context.appTokens;
     final theme = Theme.of(context);
     final l10n = AppLocalizations.of(context)!;
 
@@ -35,14 +39,17 @@ class ProfilePage extends StatelessWidget {
             AppSpacing.lg,
             AppSpacing.xl,
             AppSpacing.lg,
-            obsidianFabBottomPadding(context) + AppSpacing.lg,
+            appFabBottomPadding(context) + AppSpacing.lg,
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               _UserHeader(profile: profile),
               const SizedBox(height: AppSpacing.xxl),
-              _SectionLabel(text: l10n.profileSubscriptionSection),
+              AppSectionHeader(
+                eyebrow: l10n.profileSubscriptionSection,
+                padding: EdgeInsets.zero,
+              ),
               const SizedBox(height: AppSpacing.md),
               SubscriptionStatusCard(
                 accountDisplayName: profile.displayName,
@@ -50,7 +57,10 @@ class ProfilePage extends StatelessWidget {
                 memberSince: profile.createdAt,
               ),
               const SizedBox(height: AppSpacing.xxl),
-              _SectionLabel(text: l10n.preferences),
+              AppSectionHeader(
+                eyebrow: l10n.preferences,
+                padding: EdgeInsets.zero,
+              ),
               const SizedBox(height: AppSpacing.md),
               const _PreferencesCard(),
               const SizedBox(height: AppSpacing.xxl),
@@ -76,13 +86,13 @@ class _UserHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final t = context.obsidian;
+    final t = context.appTokens;
     final theme = Theme.of(context);
 
     return Column(
       children: [
         CircleAvatar(
-          radius: 48,
+          radius: AppAvatarSize.lg / 2,
           backgroundColor: t.surfaceContainerHigh,
           backgroundImage: profile.avatarUrl != null
               ? NetworkImage(profile.avatarUrl!)
@@ -124,45 +134,16 @@ class _UserHeader extends StatelessWidget {
   }
 }
 
-// ─── Section label ───────────────────────────────────────────────────────────
-
-class _SectionLabel extends StatelessWidget {
-  const _SectionLabel({required this.text});
-
-  final String text;
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 2),
-      child: Text(
-        text,
-        style: Theme.of(context).textTheme.labelSmall?.copyWith(
-          color: context.obsidian.onSurfaceVariant,
-        ),
-      ),
-    );
-  }
-}
-
 // ─── Preferences card ────────────────────────────────────────────────────────
 
 class _PreferencesCard extends StatelessWidget {
   const _PreferencesCard();
 
   @override
-  Widget build(BuildContext context) {
-    final t = context.obsidian;
-    return Container(
-      decoration: BoxDecoration(
-        color: t.surfaceContainerLowest,
-        borderRadius: BorderRadius.circular(ObsidianUiTokens.radiusMd),
-        border: Border.all(color: t.ghostBorder(0.12)),
-      ),
-      clipBehavior: Clip.antiAlias,
-      child: const _AppearanceRow(),
-    );
-  }
+  Widget build(BuildContext context) => const AppCard(
+    padding: EdgeInsets.all(AppSpacing.xs),
+    child: _AppearanceRow(),
+  );
 }
 
 class _AppearanceRow extends StatelessWidget {
@@ -170,160 +151,47 @@ class _AppearanceRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final t = context.obsidian;
     final l10n = AppLocalizations.of(context)!;
 
     return BlocBuilder<AppThemeCubit, ThemeMode>(
       builder: (context, mode) {
-        final isLight =
-            mode == ThemeMode.light ||
-            (mode == ThemeMode.system &&
-                MediaQuery.platformBrightnessOf(context) == Brightness.light);
-
-        return _PreferenceRow(
+        return AppListRow(
           icon: Icons.palette_rounded,
-          iconBg: t.primaryContainer,
-          iconColor: t.primary,
           title: l10n.appearance,
-          subtitle: isLight ? l10n.lightTheme : l10n.darkTheme,
-          trailing: _ThemePillToggle(isLight: isLight),
+          subtitle: switch (mode) {
+            ThemeMode.system => l10n.themeModeSystem,
+            ThemeMode.light => l10n.lightTheme,
+            ThemeMode.dark => l10n.darkTheme,
+          },
+          trailing: AppSegmentedPill<ThemeMode>(
+            height: AppTapTarget.minSize,
+            segmentWidth: AppTapTarget.minSize,
+            iconSize: AppIconSize.md,
+            selected: mode,
+            onChanged: (m) => context.read<AppThemeCubit>().setThemeMode(m),
+            segments: [
+              AppPillSegment(
+                value: ThemeMode.system,
+                label: l10n.themeModeSystem,
+                icon: Icons.brightness_auto_outlined,
+                activeIcon: Icons.brightness_auto_rounded,
+              ),
+              AppPillSegment(
+                value: ThemeMode.light,
+                label: l10n.light,
+                icon: Icons.light_mode_outlined,
+                activeIcon: Icons.light_mode_rounded,
+              ),
+              AppPillSegment(
+                value: ThemeMode.dark,
+                label: l10n.dark,
+                icon: Icons.dark_mode_outlined,
+                activeIcon: Icons.dark_mode_rounded,
+              ),
+            ],
+          ),
         );
       },
-    );
-  }
-}
-
-class _ThemePillToggle extends StatelessWidget {
-  const _ThemePillToggle({required this.isLight});
-
-  final bool isLight;
-
-  @override
-  Widget build(BuildContext context) {
-    final t = context.obsidian;
-    final l10n = AppLocalizations.of(context)!;
-    return Container(
-      padding: const EdgeInsets.all(3),
-      decoration: BoxDecoration(
-        color: t.surfaceContainerLow,
-        borderRadius: BorderRadius.circular(ObsidianUiTokens.radiusFull),
-        border: Border.all(color: t.outlineVariant.withValues(alpha: 0.2)),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          _PillButton(
-            label: l10n.light,
-            selected: isLight,
-            onTap: () =>
-                context.read<AppThemeCubit>().setThemeMode(ThemeMode.light),
-          ),
-          _PillButton(
-            label: l10n.dark,
-            selected: !isLight,
-            onTap: () =>
-                context.read<AppThemeCubit>().setThemeMode(ThemeMode.dark),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _PillButton extends StatelessWidget {
-  const _PillButton({
-    required this.label,
-    required this.selected,
-    required this.onTap,
-  });
-
-  final String label;
-  final bool selected;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final t = context.obsidian;
-    final theme = Theme.of(context);
-
-    return GestureDetector(
-      onTap: onTap,
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 200),
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
-        decoration: BoxDecoration(
-          color: selected ? t.surfaceContainerLowest : Colors.transparent,
-          borderRadius: BorderRadius.circular(ObsidianUiTokens.radiusFull),
-          boxShadow: selected
-              ? [
-                  BoxShadow(
-                    color: t.primary.withValues(alpha: 0.08),
-                    blurRadius: 4,
-                    offset: const Offset(0, 1),
-                  ),
-                ]
-              : null,
-        ),
-        child: Text(
-          label,
-          style: theme.textTheme.labelMedium?.copyWith(
-            fontWeight: FontWeight.w700,
-            color: selected ? t.primary : t.onSurfaceVariant,
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _PreferenceRow extends StatelessWidget {
-  const _PreferenceRow({
-    required this.icon,
-    required this.iconBg,
-    required this.iconColor,
-    required this.title,
-    required this.subtitle,
-    required this.trailing,
-  });
-
-  final IconData icon;
-  final Color iconBg;
-  final Color iconColor;
-  final String title;
-  final String subtitle;
-  final Widget trailing;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-
-    return Padding(
-      padding: const EdgeInsets.symmetric(
-        horizontal: AppSpacing.lg,
-        vertical: AppSpacing.base,
-      ),
-      child: Row(
-        children: [
-          Container(
-            width: 40,
-            height: 40,
-            decoration: BoxDecoration(color: iconBg, shape: BoxShape.circle),
-            child: Icon(icon, color: iconColor, size: 22),
-          ),
-          const SizedBox(width: AppSpacing.md),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(title, style: theme.textTheme.titleSmall),
-                const SizedBox(height: 2),
-                Text(subtitle, style: theme.textTheme.bodySmall),
-              ],
-            ),
-          ),
-          trailing,
-        ],
-      ),
     );
   }
 }
@@ -342,35 +210,40 @@ class _LegalLinksCard extends StatelessWidget {
       return const SizedBox.shrink();
     }
 
-    final t = context.obsidian;
+    final t = context.appTokens;
     final l10n = AppLocalizations.of(context)!;
+    final external = Icon(
+      Icons.open_in_new_rounded,
+      size: AppIconSize.sm,
+      color: t.onSurfaceVariant,
+    );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        _SectionLabel(text: l10n.profileLegalSection),
+        AppSectionHeader(
+          eyebrow: l10n.profileLegalSection,
+          padding: EdgeInsets.zero,
+        ),
         const SizedBox(height: AppSpacing.md),
-        Container(
-          decoration: BoxDecoration(
-            color: t.surfaceContainerLowest,
-            borderRadius: BorderRadius.circular(ObsidianUiTokens.radiusMd),
-            border: Border.all(color: t.ghostBorder(0.12)),
-          ),
-          clipBehavior: Clip.antiAlias,
+        AppCard(
+          padding: const EdgeInsets.all(AppSpacing.xs),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
               if (privacy.isNotEmpty)
-                _LegalLinkTile(
+                AppListRow(
                   icon: Icons.description_outlined,
-                  label: l10n.profilePrivacyPolicy,
+                  title: l10n.profilePrivacyPolicy,
+                  trailing: external,
                   onTap: () => _openExternalUrl(context, privacy),
                 ),
               if (privacy.isNotEmpty && terms.isNotEmpty)
                 const SizedBox(height: AppSpacing.xs),
               if (terms.isNotEmpty)
-                _LegalLinkTile(
+                AppListRow(
                   icon: Icons.gavel_outlined,
-                  label: l10n.profileTermsOfService,
+                  title: l10n.profileTermsOfService,
+                  trailing: external,
                   onTap: () => _openExternalUrl(context, terms),
                 ),
             ],
@@ -400,57 +273,6 @@ class _LegalLinksCard extends StatelessWidget {
   }
 }
 
-class _LegalLinkTile extends StatelessWidget {
-  const _LegalLinkTile({
-    required this.icon,
-    required this.label,
-    required this.onTap,
-  });
-
-  final IconData icon;
-  final String label;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final t = context.obsidian;
-    final theme = Theme.of(context);
-
-    return Material(
-      color: Colors.transparent,
-      child: InkWell(
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(
-            horizontal: AppSpacing.lg,
-            vertical: AppSpacing.base,
-          ),
-          child: Row(
-            children: [
-              Container(
-                width: 40,
-                height: 40,
-                decoration: BoxDecoration(
-                  color: t.primaryContainer,
-                  shape: BoxShape.circle,
-                ),
-                child: Icon(icon, color: t.primary, size: 22),
-              ),
-              const SizedBox(width: AppSpacing.md),
-              Expanded(child: Text(label, style: theme.textTheme.titleSmall)),
-              Icon(
-                Icons.open_in_new_rounded,
-                size: 18,
-                color: t.onSurfaceVariant,
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
 // ─── Log Out ─────────────────────────────────────────────────────────────────
 
 class _LogOutButton extends StatelessWidget {
@@ -474,7 +296,7 @@ class _LogOutButton extends StatelessWidget {
           side: BorderSide(color: colorScheme.error.withValues(alpha: 0.3)),
           padding: const EdgeInsets.symmetric(vertical: AppSpacing.base),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(ObsidianUiTokens.radiusMd),
+            borderRadius: BorderRadius.circular(AppTokens.radiusMd),
           ),
           textStyle: theme.textTheme.titleSmall?.copyWith(
             fontWeight: FontWeight.w700,

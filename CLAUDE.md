@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-**Hava Mind** — a Flutter mobile app (iOS/Android) for AI-powered audio note-taking and analysis for founders. Uses Supabase for backend (auth, database, storage, edge functions), RevenueCat for subscriptions, and Google Sign-In for OAuth.
+**Hava Mind** — a Flutter mobile app (iOS/Android) for AI meeting notes: record a meeting (up to 90 min), get a structured summary per meeting type (work meeting, pitch, client meeting, other) that is easy to share. Uses Supabase for backend (auth, database, storage, edge functions), RevenueCat for subscriptions, and Google Sign-In for OAuth.
 
 ## Common Commands
 
@@ -18,8 +18,11 @@ flutter run --flavor production -t lib/main_production.dart
 # Code generation (freezed models, mappers, localization)
 flutter pub run build_runner build
 
-# Generate localization strings from ARB files
-flutter pub global run intl_utils:generate
+# Generate localization strings from ARB files (l10n.yaml → lib/l10n/generated)
+flutter gen-l10n
+
+# Component gallery: tokens and core widgets in light/dark, ru/en — no Supabase or sign-in
+flutter run --flavor development -t lib/dev/component_gallery.dart
 
 # Static analysis
 flutter analyze
@@ -79,10 +82,10 @@ Environment variables are in `assets/env/` (`.env.development`, `.env.production
 "Soft Structuralism" aesthetic with Material 3. Key rules:
 - **No-Line Rule**: No 1px borders for sections — use tonal background shifts instead
 - **No-Divider Rule**: No horizontal lines in lists — use spacing or alternating backgrounds
-- **Typography**: Manrope exclusively (via `google_fonts`), ExtraBold (800) for headlines
+- **Typography**: Manrope exclusively, bundled in `assets/fonts` as one pubspec family (no `google_fonts`), ExtraBold (800) for headlines
 - **Corners**: Extreme corner radii (`ROUND_XL`) for main containers
 - **Shadows**: Only on floating/active elements, tinted with primary Indigo color, never black
-- Theme defined in `lib/core/theme/` (obsidian_theme, obsidian_colors, obsidian_ui_tokens)
+- Theme defined in `lib/core/theme/`: `app_palette` (all colors, both themes), `app_tokens` (`AppTokens`, `context.appTokens`, motion, icon and avatar sizes), `app_theme` (`buildAppTheme` / `buildAppLightTheme`), `app_spacing`
 
 ## Testing
 

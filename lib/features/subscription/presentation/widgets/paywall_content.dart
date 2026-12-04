@@ -3,8 +3,12 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:purchases_flutter/purchases_flutter.dart';
 import 'package:sample/core/config/environment_config.dart';
 import 'package:sample/core/constants/audio_notes_constants.dart';
+import 'package:sample/core/error/failure.dart';
 import 'package:sample/core/theme/app_spacing.dart';
-import 'package:sample/core/theme/obsidian_ui_tokens.dart';
+import 'package:sample/core/theme/app_tokens.dart';
+import 'package:sample/core/widgets/app_segmented_pill.dart';
+import 'package:sample/core/widgets/app_status_pill.dart';
+import 'package:sample/core/widgets/app_gradient_button.dart';
 import 'package:sample/features/subscription/domain/entities/subscription_status.dart';
 import 'package:sample/features/subscription/presentation/cubit/subscription_cubit.dart';
 import 'package:sample/features/subscription/presentation/cubit/subscription_state.dart';
@@ -43,7 +47,7 @@ class PaywallContent extends StatefulWidget {
 
 class _PaywallContentState extends State<PaywallContent> {
   Offerings? _offerings;
-  Object? _loadError;
+  bool _loadFailed = false;
   bool _loading = true;
 
   _BillingPeriod _billing = _BillingPeriod.annual;
@@ -62,9 +66,7 @@ class _PaywallContentState extends State<PaywallContent> {
     setState(() {
       _offerings = offerings;
       _loading = false;
-      if (offerings == null) {
-        _loadError = 'Could not load plans. Please try again.';
-      }
+      _loadFailed = offerings == null;
       // Default selected period: annual if available, else monthly.
       final hasAnnual = _packagesFor(
         offerings,
@@ -77,6 +79,7 @@ class _PaywallContentState extends State<PaywallContent> {
   @override
   Widget build(BuildContext context) {
     final t = context.appTokens;
+    final l10n = AppLocalizations.of(context)!;
 
     if (_loading) {
       return SizedBox(
@@ -84,13 +87,13 @@ class _PaywallContentState extends State<PaywallContent> {
         child: Center(child: CircularProgressIndicator(color: t.primary)),
       );
     }
-    if (_loadError != null) {
+    if (_loadFailed) {
       return _ErrorState(
-        message: _loadError!.toString(),
+        message: l10n.paywallCouldNotLoad,
         onRetry: () {
           setState(() {
             _loading = true;
-            _loadError = null;
+            _loadFailed = false;
           });
           _load();
         },
@@ -113,7 +116,6 @@ class _PaywallContentState extends State<PaywallContent> {
     final currentTier = state is SubscriptionLoaded
         ? state.status.tier
         : SubscriptionTier.free;
-    final l10n = AppLocalizations.of(context)!;
 
     return SingleChildScrollView(
       controller: widget.scrollController,
@@ -137,7 +139,10 @@ class _PaywallContentState extends State<PaywallContent> {
           if (hasBoth) ...[
             _BillingToggle(
               value: _billing,
-              annualSavings: _annualSavings(monthlyPkgs, annualPkgs),
+              annualSavingsPercent: _annualSavingsPercent(
+                monthlyPkgs,
+                annualPkgs,
+              ),
               onChanged: (v) => setState(() => _billing = v),
             ),
             const SizedBox(height: AppSpacing.lg),
@@ -203,10 +208,17 @@ class _PaywallContentState extends State<PaywallContent> {
       case PurchaseCancelled():
         // Silent — user dismissed Apple/Google sheet.
         break;
-      case PurchaseError(:final message):
+      case PurchaseError(:final failure):
+        debugPrint('Purchase failed: ${failure.message}');
+        final l10n = AppLocalizations.of(context)!;
+        final text = switch (failure) {
+          PaymentPendingFailure() => l10n.paywallPaymentPending,
+          PurchaseNotAllowedFailure() => l10n.paywallPurchaseNotAllowed,
+          _ => l10n.paywallPurchaseFailed,
+        };
         ScaffoldMessenger.of(
           context,
-        ).showSnackBar(SnackBar(content: Text(message)));
+        ).showSnackBar(SnackBar(content: Text(text)));
     }
   }
 
@@ -221,7 +233,9 @@ class _PaywallContentState extends State<PaywallContent> {
       Navigator.of(context).maybePop();
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('No active purchases to restore.')),
+        SnackBar(
+          content: Text(AppLocalizations.of(context)!.paywallNoActivePurchases),
+        ),
       );
     }
   }
@@ -282,8 +296,8 @@ class _PaywallContentState extends State<PaywallContent> {
     return null;
   }
 
-  /// Returns "Save 30%" if annual cheaper than 12× monthly, else null.
-  String? _annualSavings(List<Package> monthly, List<Package> annual) {
+  /// Percent saved by paying annually (e.g. 30), or null if under 5%.
+  int? _annualSavingsPercent(List<Package> monthly, List<Package> annual) {
     if (monthly.isEmpty || annual.isEmpty) return null;
     // Compare for the same tier (Pro by default, fall back to first).
     final m = _packageForTier(monthly, _PaywallTier.pro) ?? monthly.first;
@@ -292,7 +306,7 @@ class _PaywallContentState extends State<PaywallContent> {
     if (monthlyTotal <= 0) return null;
     final saved = (1 - (a.storeProduct.price / monthlyTotal)) * 100;
     if (saved < 5) return null;
-    return 'Save ${saved.round()}%';
+    return saved.round();
   }
 }
 
@@ -330,28 +344,14 @@ class _Header extends StatelessWidget {
             t.primary.withValues(alpha: 0.04),
           ],
         ),
-        borderRadius: BorderRadius.circular(ObsidianUiTokens.radiusXxl),
+        borderRadius: BorderRadius.circular(AppTokens.radiusXxl),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Container(
-            padding: const EdgeInsets.symmetric(
-              horizontal: AppSpacing.md,
-              vertical: AppSpacing.xs,
-            ),
-            decoration: BoxDecoration(
-              color: t.primary.withValues(alpha: 0.20),
-              borderRadius: BorderRadius.circular(ObsidianUiTokens.radiusFull),
-            ),
-            child: Text(
-              'HAVA MIND PRO',
-              style: theme.textTheme.labelSmall?.copyWith(
-                color: t.primary,
-                fontWeight: FontWeight.w800,
-                letterSpacing: 1.2,
-              ),
-            ),
+          AppStatusPill(
+            label: AppLocalizations.of(context)!.paywallBadge,
+            tone: AppStatusPillTone.brand,
           ),
           const SizedBox(height: AppSpacing.md),
           Text(
@@ -382,23 +382,23 @@ class _ValuePropList extends StatelessWidget {
   List<(IconData, String, String)> _items(AppLocalizations l10n) => [
     (
       Icons.auto_awesome_rounded,
-      l10n.paywallValueThesisTitle,
-      l10n.paywallValueThesisBody,
+      l10n.paywallValueSummaryTitle,
+      l10n.paywallValueSummaryBody,
     ),
     (
-      Icons.phone_callback_rounded,
-      l10n.paywallValueDebriefTitle,
-      l10n.paywallValueDebriefBody,
+      Icons.checklist_rounded,
+      l10n.paywallValueActionsTitle,
+      l10n.paywallValueActionsBody,
     ),
     (
-      Icons.forum_outlined,
-      l10n.paywallValueNextTitle,
-      l10n.paywallValueNextBody,
+      Icons.timer_outlined,
+      l10n.paywallValueLongTitle(kMaxRecordingDurationSeconds ~/ 60),
+      l10n.paywallValueLongBody,
     ),
     (
-      Icons.mail_outline_rounded,
-      l10n.paywallValueArtifactTitle,
-      l10n.paywallValueArtifactBody,
+      Icons.ios_share_rounded,
+      l10n.paywallValueShareTitle,
+      l10n.paywallValueShareBody,
     ),
   ];
 
@@ -430,9 +430,7 @@ class _ValuePropList extends StatelessWidget {
                 height: 36,
                 decoration: BoxDecoration(
                   color: t.primary.withValues(alpha: 0.14),
-                  borderRadius: BorderRadius.circular(
-                    ObsidianUiTokens.radiusMd,
-                  ),
+                  borderRadius: BorderRadius.circular(AppTokens.radiusMd),
                 ),
                 child: Icon(icon, color: t.primary, size: 20),
               ),
@@ -467,91 +465,58 @@ class _ValuePropList extends StatelessWidget {
   }
 }
 
+/// Monthly / annual switch. The savings pill sits under the annual half,
+/// off the selected segment's gradient, so it reads in either state.
 class _BillingToggle extends StatelessWidget {
   const _BillingToggle({
     required this.value,
     required this.onChanged,
-    this.annualSavings,
+    this.annualSavingsPercent,
   });
 
   final _BillingPeriod value;
   final ValueChanged<_BillingPeriod> onChanged;
-  final String? annualSavings;
+  final int? annualSavingsPercent;
 
   @override
   Widget build(BuildContext context) {
-    final t = context.appTokens;
-    final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context)!;
+    final savings = annualSavingsPercent;
 
-    Widget option(_BillingPeriod period, String label, {String? trailing}) {
-      final selected = period == value;
-      return Expanded(
-        child: GestureDetector(
-          behavior: HitTestBehavior.opaque,
-          onTap: () => onChanged(period),
-          child: AnimatedContainer(
-            duration: const Duration(milliseconds: 180),
-            curve: Curves.easeOutCubic,
-            padding: const EdgeInsets.symmetric(vertical: AppSpacing.md),
-            decoration: BoxDecoration(
-              color: selected ? t.primary : Colors.transparent,
-              borderRadius: BorderRadius.circular(ObsidianUiTokens.radiusXl),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        AppSegmentedPill<_BillingPeriod>(
+          selected: value,
+          onChanged: onChanged,
+          segments: [
+            AppPillSegment(
+              value: _BillingPeriod.monthly,
+              label: l10n.paywallBillingMonthly,
             ),
-            alignment: Alignment.center,
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(
-                  label,
-                  style: theme.textTheme.titleSmall?.copyWith(
-                    color: selected ? t.onPrimaryButton : t.onSurface,
-                    fontWeight: FontWeight.w700,
+            AppPillSegment(
+              value: _BillingPeriod.annual,
+              label: l10n.paywallBillingAnnual,
+            ),
+          ],
+        ),
+        if (savings != null) ...[
+          const SizedBox(height: AppSpacing.sm),
+          Row(
+            children: [
+              const Spacer(),
+              Expanded(
+                child: Center(
+                  child: AppStatusPill(
+                    label: l10n.paywallSavePercent(savings),
+                    tone: AppStatusPillTone.success,
                   ),
                 ),
-                if (trailing != null) ...[
-                  const SizedBox(width: AppSpacing.sm),
-                  Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: AppSpacing.sm,
-                      vertical: 2,
-                    ),
-                    decoration: BoxDecoration(
-                      color: selected
-                          ? t.onPrimaryButton.withValues(alpha: 0.20)
-                          : t.secondary.withValues(alpha: 0.18),
-                      borderRadius: BorderRadius.circular(
-                        ObsidianUiTokens.radiusFull,
-                      ),
-                    ),
-                    child: Text(
-                      trailing,
-                      style: theme.textTheme.labelSmall?.copyWith(
-                        color: selected ? t.onPrimaryButton : t.secondary,
-                        fontWeight: FontWeight.w800,
-                      ),
-                    ),
-                  ),
-                ],
-              ],
-            ),
+              ),
+            ],
           ),
-        ),
-      );
-    }
-
-    return Container(
-      padding: const EdgeInsets.all(4),
-      decoration: BoxDecoration(
-        color: t.surfaceContainerHigh,
-        borderRadius: BorderRadius.circular(ObsidianUiTokens.radiusXl),
-      ),
-      child: Row(
-        children: [
-          option(_BillingPeriod.monthly, 'Monthly'),
-          option(_BillingPeriod.annual, 'Annual', trailing: annualSavings),
         ],
-      ),
+      ],
     );
   }
 }
@@ -583,15 +548,7 @@ class _TierCard extends StatelessWidget {
     final bgColor = isSelected
         ? t.primary.withValues(alpha: 0.10)
         : t.surfaceContainer;
-    final glow = isSelected
-        ? <BoxShadow>[
-            BoxShadow(
-              color: t.primary.withValues(alpha: 0.28),
-              blurRadius: 24,
-              offset: Offset.zero,
-            ),
-          ]
-        : <BoxShadow>[];
+    final glow = isSelected ? t.elevationMd : const <BoxShadow>[];
 
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
@@ -602,7 +559,7 @@ class _TierCard extends StatelessWidget {
         padding: const EdgeInsets.all(AppSpacing.lg),
         decoration: BoxDecoration(
           color: bgColor,
-          borderRadius: BorderRadius.circular(ObsidianUiTokens.radiusXl),
+          borderRadius: BorderRadius.circular(AppTokens.radiusXl),
           boxShadow: glow,
         ),
         child: Column(
@@ -623,25 +580,8 @@ class _TierCard extends StatelessWidget {
                       ),
                       if (isCurrent) ...[
                         const SizedBox(width: AppSpacing.sm),
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: AppSpacing.sm,
-                            vertical: 2,
-                          ),
-                          decoration: BoxDecoration(
-                            color: t.onSurfaceVariant.withValues(alpha: 0.18),
-                            borderRadius: BorderRadius.circular(
-                              ObsidianUiTokens.radiusFull,
-                            ),
-                          ),
-                          child: Text(
-                            'CURRENT',
-                            style: theme.textTheme.labelSmall?.copyWith(
-                              color: t.onSurfaceVariant,
-                              fontWeight: FontWeight.w800,
-                              letterSpacing: 0.8,
-                            ),
-                          ),
+                        AppStatusPill(
+                          label: AppLocalizations.of(context)!.paywallCurrent,
                         ),
                       ],
                     ],
@@ -708,10 +648,11 @@ class _PriceLabel extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = context.appTokens;
     final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context)!;
 
     if (isFree) {
       return Text(
-        'Free',
+        l10n.paywallPriceFree,
         style: theme.textTheme.titleLarge?.copyWith(
           fontWeight: FontWeight.w800,
           color: t.onSurfaceVariant,
@@ -727,7 +668,9 @@ class _PriceLabel extends StatelessWidget {
     }
 
     final price = package!.storeProduct.priceString;
-    final perLabel = billing == _BillingPeriod.annual ? '/ year' : '/ month';
+    final perLabel = billing == _BillingPeriod.annual
+        ? l10n.paywallPerYear
+        : l10n.paywallPerMonth;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.end,
@@ -760,50 +703,15 @@ class _ContinueButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final t = context.appTokens;
-    final theme = Theme.of(context);
-
-    final enabled = package != null && !isPurchasing;
     final price = package?.storeProduct.priceString;
-    final label = price == null ? 'Continue' : 'Start with $price';
+    final l10n = AppLocalizations.of(context)!;
 
-    return Container(
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(ObsidianUiTokens.radiusXl),
-        boxShadow: enabled
-            ? [
-                BoxShadow(
-                  color: t.primary.withValues(alpha: 0.32),
-                  blurRadius: 24,
-                  offset: const Offset(0, 8),
-                ),
-              ]
-            : const [],
-      ),
-      child: FilledButton(
-        onPressed: enabled ? () => onPurchase(package!) : null,
-        style: FilledButton.styleFrom(
-          backgroundColor: t.primary,
-          foregroundColor: t.onPrimaryButton,
-          padding: const EdgeInsets.symmetric(vertical: AppSpacing.lg),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(ObsidianUiTokens.radiusXl),
-          ),
-          textStyle: theme.textTheme.titleMedium?.copyWith(
-            fontWeight: FontWeight.w800,
-          ),
-        ),
-        child: isPurchasing
-            ? SizedBox(
-                width: 22,
-                height: 22,
-                child: CircularProgressIndicator(
-                  strokeWidth: 2.4,
-                  color: t.onPrimaryButton,
-                ),
-              )
-            : Text(label),
-      ),
+    // AppGradientButton carries the brand glow (t.vibrantGlow) itself.
+    return AppGradientButton(
+      onPressed: package == null ? null : () => onPurchase(package!),
+      isLoading: isPurchasing,
+      expand: true,
+      label: price == null ? l10n.paywallContinue : l10n.paywallStartFor(price),
     );
   }
 }
@@ -817,6 +725,7 @@ class _FooterLinks extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = context.appTokens;
     final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context)!;
 
     final cfg = EnvironmentConfig.instance;
     final privacy = cfg.privacyPolicyUrl.trim();
@@ -827,7 +736,7 @@ class _FooterLinks extends StatelessWidget {
         TextButton(
           onPressed: onRestore,
           child: Text(
-            'Restore purchases',
+            l10n.paywallRestore,
             style: theme.textTheme.bodyMedium?.copyWith(
               color: t.primary,
               fontWeight: FontWeight.w700,
@@ -836,7 +745,7 @@ class _FooterLinks extends StatelessWidget {
         ),
         const SizedBox(height: AppSpacing.xs),
         Text(
-          'Subscription auto-renews. Cancel anytime in your account settings.',
+          l10n.paywallTermsLine,
           textAlign: TextAlign.center,
           style: theme.textTheme.bodySmall?.copyWith(
             color: t.onSurfaceVariant,
@@ -850,7 +759,7 @@ class _FooterLinks extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               if (privacy.isNotEmpty)
-                _LegalTextLink(label: 'Privacy Policy', url: privacy),
+                _LegalTextLink(label: l10n.profilePrivacyPolicy, url: privacy),
               if (privacy.isNotEmpty && terms.isNotEmpty)
                 Text(
                   '  ·  ',
@@ -859,7 +768,7 @@ class _FooterLinks extends StatelessWidget {
                   ),
                 ),
               if (terms.isNotEmpty)
-                _LegalTextLink(label: 'Terms of Use', url: terms),
+                _LegalTextLink(label: l10n.profileTermsOfService, url: terms),
             ],
           ),
         ],
@@ -928,7 +837,7 @@ class _ErrorState extends StatelessWidget {
           const SizedBox(height: AppSpacing.lg),
           FilledButton.tonal(
             onPressed: onRetry,
-            child: const Text('Try again'),
+            child: Text(AppLocalizations.of(context)!.paywallTryAgain),
           ),
         ],
       ),
@@ -963,9 +872,9 @@ _TierSpec _tierSpec(_PaywallTier tier, AppLocalizations l10n) {
         name: l10n.paywallTierFree,
         tagline: l10n.paywallTagFree,
         features: [
-          l10n.paywallMinutesPerMonth(kFreeMonthlyLimitSeconds ~/ 60),
-          l10n.paywallFeatureThesisDebriefs,
-          l10n.paywallFeatureWeeklyArtifact,
+          l10n.paywallHoursPerMonth(kFreeMonthlyLimitSeconds ~/ 3600),
+          l10n.paywallFeatureSummary,
+          l10n.paywallFeatureShare,
         ],
       );
     case _PaywallTier.basic:
@@ -973,9 +882,8 @@ _TierSpec _tierSpec(_PaywallTier tier, AppLocalizations l10n) {
         name: l10n.paywallTierBasic,
         tagline: l10n.paywallTagBasic,
         features: [
-          l10n.paywallMinutesPerMonth(kBasicMonthlyLimitSeconds ~/ 60),
-          l10n.paywallFeatureThesisFromDebriefs,
-          l10n.paywallFeatureSearchTags,
+          l10n.paywallHoursPerMonth(kBasicMonthlyLimitSeconds ~/ 3600),
+          l10n.paywallFeatureEverythingFree,
         ],
       );
     case _PaywallTier.pro:
@@ -983,10 +891,8 @@ _TierSpec _tierSpec(_PaywallTier tier, AppLocalizations l10n) {
         name: l10n.paywallTierPro,
         tagline: l10n.paywallTagPro,
         features: [
-          l10n.paywallMinutesPerMonth(kProMonthlyLimitSeconds ~/ 60),
+          l10n.paywallHoursPerMonth(kProMonthlyLimitSeconds ~/ 3600),
           l10n.paywallFeatureEverythingBasic,
-          l10n.paywallFeatureThesisVersions,
-          l10n.paywallFeatureArtifactAndScript,
         ],
       );
   }

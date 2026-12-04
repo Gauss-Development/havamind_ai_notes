@@ -9,10 +9,7 @@ class AppLocalizationsRu extends AppLocalizations {
   AppLocalizationsRu([String locale = 'ru']) : super(locale);
 
   @override
-  String get appTitle => 'Аудио Заметки';
-
-  @override
-  String get signIn => 'Войти через Google';
+  String get appTitle => 'Hava Mind';
 
   @override
   String get signInWithGoogle => 'Войти через Google';
@@ -27,7 +24,8 @@ class AppLocalizationsRu extends AppLocalizations {
   String get signUp => 'Создать аккаунт';
 
   @override
-  String get signInSubtitle => 'Войдите, чтобы сохранять заметки и анализ.';
+  String get signInSubtitle =>
+      'Записывайте встречи — итоги, решения и задачи соберутся сами.';
 
   @override
   String get email => 'Email';
@@ -61,16 +59,13 @@ class AppLocalizationsRu extends AppLocalizations {
   String get hidePassword => 'Скрыть пароль';
 
   @override
-  String get alreadyHaveAccount => 'Уже есть аккаунт? Войти';
-
-  @override
-  String get dontHaveAccount => 'Нет аккаунта? Создать';
-
-  @override
   String get home => 'Главная';
 
   @override
   String get notes => 'Записи';
+
+  @override
+  String get navMeetings => 'Встречи';
 
   @override
   String get favorites => 'Избранное';
@@ -79,22 +74,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get profile => 'Профиль';
 
   @override
-  String get newNote => 'Новая запись';
-
-  @override
   String get record => 'Записать';
-
-  @override
-  String get noNotesYet => 'Пока нет заметок';
-
-  @override
-  String get noNotesHint => 'Запишите голосовую заметку, и она появится здесь.';
-
-  @override
-  String get recordFirstNote => 'Записать первую заметку';
-
-  @override
-  String get recentNotes => 'Недавние записи';
 
   @override
   String notesCount(int count) {
@@ -102,10 +82,7 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get searchNotes => 'Поиск заметок...';
-
-  @override
-  String get searchNotesSemantics => 'Поиск по названию или транскрипту';
+  String get searchNotes => 'Поиск встреч...';
 
   @override
   String get clearSearch => 'Очистить поиск';
@@ -118,7 +95,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String searchNNotesPlaceholder(int count) {
-    return 'Поиск по $count записям...';
+    return 'Поиск по встречам ($count)...';
   }
 
   @override
@@ -136,9 +113,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get noMatchesHint => 'Попробуйте более короткую фразу.';
 
   @override
-  String get voiceMemo => 'Голосовая запись';
-
-  @override
   String get readyToCapture => 'ГОТОВО К ЗАПИСИ';
 
   @override
@@ -154,6 +128,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get save => 'Сохранить';
 
   @override
+  String get editSheetHint => 'Введите текст';
+
+  @override
   String get cancelRecording => 'Отменить запись';
 
   @override
@@ -164,9 +141,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get finishRecording => 'Готово';
-
-  @override
-  String get submitForAnalysis => 'Отправить на анализ';
 
   @override
   String get transcribingAndAnalyzing => 'Транскрибация и анализ...';
@@ -197,12 +171,120 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String maxMinutes(int count) {
-    return 'Максимум $count минут';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Максимум $count минуты',
+      many: 'Максимум $count минут',
+      few: 'Максимум $count минуты',
+      one: 'Максимум $count минута',
+    );
+    return '$_temp0';
   }
 
   @override
-  String debriefAboutMinutes(int count) {
-    return 'Хватит примерно $count минут';
+  String get recordNotificationTitle => 'Идёт запись встречи';
+
+  @override
+  String get recordNotificationContent =>
+      'Запись продолжается при выключенном экране.';
+
+  @override
+  String get recordErrorMicDenied =>
+      'Для записи Hava Mind нужен доступ к микрофону.';
+
+  @override
+  String get recordErrorMicBlocked =>
+      'Доступ к микрофону выключен. Включите его в Настройках → Hava Mind → Микрофон.';
+
+  @override
+  String get recordErrorMicBusy =>
+      'Микрофон занят другой записью. Сначала завершите её.';
+
+  @override
+  String get recordErrorFailed => 'Не получилось записать. Попробуйте ещё раз.';
+
+  @override
+  String get recordErrorUploadFailed =>
+      'Не удалось загрузить запись. Она сохранена на устройстве: проверьте подключение и повторите.';
+
+  @override
+  String get recordErrorProcessingFailed =>
+      'Запись загружена, но что-то пошло не так. Проверьте её в списке встреч.';
+
+  @override
+  String get recordRetryUpload => 'Повторить загрузку';
+
+  @override
+  String get recordDiscard => 'Удалить запись';
+
+  @override
+  String get recordLeaveTitle => 'Запись не загружена';
+
+  @override
+  String get recordLeaveBody => 'Удалить её и выйти?';
+
+  @override
+  String get recordLeaveConfirm => 'Удалить и выйти';
+
+  @override
+  String get recordDiscardConfirm => 'Удалить запись? Это нельзя отменить.';
+
+  @override
+  String recordMinutesLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Осталось $count мин, затем запись остановится',
+      many: 'Осталось $count мин, затем запись остановится',
+      few: 'Осталось $count мин, затем запись остановится',
+      one: 'Осталась $count мин, затем запись остановится',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recordInterruptedBanner =>
+      'Запись на паузе: звонок или другое приложение. Продолжится сама, или нажмите, чтобы продолжить сейчас.';
+
+  @override
+  String get onbRecTitle => 'Попробуйте на себе';
+
+  @override
+  String get onbRecBody =>
+      'Расскажите за 30 секунд, что у вас сегодня по плану. Мы превратим это в конспект с задачами.';
+
+  @override
+  String get onbRecMic =>
+      'Попросим доступ к микрофону, он нужен только для записи';
+
+  @override
+  String get onbRecScreenOff => 'Запись идёт и с выключенным экраном';
+
+  @override
+  String get onbRecCall => 'Звонок ставит запись на паузу';
+
+  @override
+  String get onbRecRecord => 'Записать';
+
+  @override
+  String get onbRecLater => 'Позже';
+
+  @override
+  String get onbRecHint =>
+      'Расскажите, что сегодня по плану: встречи, задачи, сроки';
+
+  @override
+  String recordStoppedEarly(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Запись остановилась раньше времени: сохранено $count мин.',
+      many: 'Запись остановилась раньше времени: сохранено $count мин.',
+      few: 'Запись остановилась раньше времени: сохранено $count мин.',
+      one: 'Запись остановилась раньше времени: сохранена $count мин.',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -219,14 +301,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get delete => 'Удалить';
 
   @override
-  String get deleteLocalFile => 'Удалить локальный файл?';
-
-  @override
-  String get deleteLocalFileBody =>
-      'Аудио будет удалено с устройства. Анализ сохранится.';
-
-  @override
-  String get deleteFile => 'Удалить файл';
+  String onbProgress(int current, int total) {
+    return 'Шаг $current из $total';
+  }
 
   @override
   String get summary => 'Обзор';
@@ -260,15 +337,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get technicalComplexity => 'Техническая сложность';
-
-  @override
-  String get localAudioSaved => 'Локальный аудиофайл сохранён на устройстве';
-
-  @override
-  String get audioNotAvailable => 'Аудиофайл недоступен';
-
-  @override
-  String get playbackError => 'Ошибка воспроизведения';
 
   @override
   String get copyToClipboard => 'Скопировать в буфер';
@@ -345,19 +413,13 @@ class AppLocalizationsRu extends AppLocalizations {
   String get dark => 'Тёмная';
 
   @override
-  String get notifications => 'Уведомления';
-
-  @override
-  String get smartAlertsOnly => 'Только важные уведомления';
+  String get themeModeSystem => 'Как в системе';
 
   @override
   String get disabled => 'Отключено';
 
   @override
   String get language => 'Язык';
-
-  @override
-  String get englishUs => 'English (US)';
 
   @override
   String get logOut => 'Выйти';
@@ -418,15 +480,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get earlier => 'РАНЕЕ';
 
   @override
-  String get goodMorning => 'Доброе утро';
-
-  @override
-  String get goodAfternoon => 'Добрый день';
-
-  @override
-  String get goodEvening => 'Добрый вечер';
-
-  @override
   String get total => 'Всего';
 
   @override
@@ -457,40 +510,67 @@ class AppLocalizationsRu extends AppLocalizations {
   String get addTag => 'Добавить тег';
 
   @override
-  String get paywallTitle => 'Живой тезис. Не ещё одна заметка';
+  String get notesFavoriteAdd => 'Добавить в избранное';
+
+  @override
+  String get notesFavoriteRemove => 'Убрать из избранного';
+
+  @override
+  String get notesScreenTitle => 'Встречи';
+
+  @override
+  String get notesFilterAll => 'Все';
+
+  @override
+  String get notesFilterEmptyTitle => 'Нет встреч по этим фильтрам';
+
+  @override
+  String get notesFilterEmptyHint =>
+      'Выберите другой тип или тег или покажите все.';
+
+  @override
+  String get notesFilterReset => 'Показать все';
+
+  @override
+  String get notesSummaryUnavailable => 'Сводка для этой встречи недоступна.';
+
+  @override
+  String get notesBack => 'Назад';
+
+  @override
+  String get paywallTitle => 'Каждая встреча в короткой сводке';
 
   @override
   String get paywallSubtitle =>
-      'Дебриф только что закончившегося разговора. Что изменилось, какая ставка ещё без улик и с кем говорить дальше.';
+      'Запишите встречу, и сразу после неё получите сводку, главные выводы и следующие шаги, готовые к отправке.';
 
   @override
   String get paywallLimitReachedTitle => 'Минуты на этот месяц закончились';
 
   @override
   String get paywallLimitReachedSubtitle =>
-      'Оформите подписку, чтобы продолжить дебрифы в этом месяце — не чтобы оценить ещё одну заметку.';
+      'Перейдите на тариф выше, чтобы записывать встречи дальше. Готовые сводки останутся с вами.';
 
   @override
   String get paywallEverythingYouGet => 'Что вы получаете';
 
   @override
-  String get paywallTierFree => 'Бесплатно';
+  String get paywallTierFree => 'Free';
 
   @override
-  String get paywallTierBasic => 'Базовый';
+  String get paywallTierBasic => 'Basic';
 
   @override
   String get paywallTierPro => 'Pro';
 
   @override
-  String get paywallTagFree => 'Один короткий цикл на первой неделе.';
+  String get paywallTagFree => 'Попробовать на паре встреч.';
 
   @override
-  String get paywallTagBasic => 'Тезис плюс дебрифы недели.';
+  String get paywallTagBasic => 'Для нескольких встреч в неделю.';
 
   @override
-  String get paywallTagPro =>
-      'Полный недельный цикл: версии, артефакт, следующий разговор.';
+  String get paywallTagPro => 'Для плотного календаря.';
 
   @override
   String get paywallBillingMonthly => 'Месяц';
@@ -539,62 +619,235 @@ class AppLocalizationsRu extends AppLocalizations {
       'Нет активных покупок для восстановления.';
 
   @override
-  String paywallMinutesPerMonth(int count) {
-    return '$count минут записи в месяц';
+  String get paywallBadge => 'HAVA MIND PRO';
+
+  @override
+  String get paywallPriceFree => 'Бесплатно';
+
+  @override
+  String get paywallPurchaseFailed =>
+      'Не удалось оформить покупку. Попробуйте ещё раз.';
+
+  @override
+  String get paywallPaymentPending =>
+      'Платёж ожидает подтверждения. Тариф откроется, как только он пройдёт.';
+
+  @override
+  String get paywallPurchaseNotAllowed =>
+      'Покупки на этом устройстве запрещены.';
+
+  @override
+  String paywallHoursPerMonth(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count часа встреч в месяц',
+      many: '$count часов встреч в месяц',
+      few: '$count часа встреч в месяц',
+      one: '$count час встреч в месяц',
+    );
+    return '$_temp0';
   }
 
   @override
-  String get paywallValueThesisTitle => 'Живой тезис';
+  String get paywallValueSummaryTitle => 'Сводка сразу после встречи';
 
   @override
-  String get paywallValueThesisBody =>
-      'Один тезис, который становится острее после каждого разговора — не новый разбор каждой заметки.';
+  String get paywallValueSummaryBody =>
+      'Кто, о чём и чем закончилось, плюс главные выводы.';
 
   @override
-  String get paywallValueDebriefTitle => 'Дебриф после звонка';
+  String get paywallValueActionsTitle => 'Решения и следующие шаги';
 
   @override
-  String get paywallValueDebriefBody =>
-      'Двухминутная запись после реального разговора. Что умерло, что подтвердилось, что всё ещё без улик.';
+  String get paywallValueActionsBody =>
+      'Задачи, открытые вопросы и возражения, в зависимости от типа встречи.';
 
   @override
-  String get paywallValueNextTitle => 'Следующий разговор';
+  String paywallValueLongTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'До $count минуты',
+      many: 'До $count минут',
+      few: 'До $count минут',
+      one: 'До $count минуты',
+    );
+    return '$_temp0';
+  }
 
   @override
-  String get paywallValueNextBody =>
-      'С кем говорить дальше и о чём не спрашивать.';
+  String get paywallValueLongBody =>
+      'Запись идёт, даже когда экран погас или приложение свёрнуто.';
 
   @override
-  String get paywallValueArtifactTitle => 'Недельный артефакт';
+  String get paywallValueShareTitle => 'Поделиться в одно касание';
 
   @override
-  String get paywallValueArtifactBody =>
-      'Highlights, метрики и ask из корпуса недели — можно сразу отправить.';
+  String get paywallValueShareBody =>
+      'Отправьте сводку команде текстом в чат, почту или заметки.';
 
   @override
-  String get paywallFeatureThesisDebriefs => 'Живой тезис и дебрифы';
+  String get paywallFeatureSummary => 'Сводка, выводы и следующие шаги';
 
   @override
-  String get paywallFeatureWeeklyArtifact =>
-      'Недельный артефакт, который можно отправить';
+  String get paywallFeatureShare => 'Отправка текстом';
 
   @override
-  String get paywallFeatureThesisFromDebriefs =>
-      'Тезис, который обновляется из дебрифов';
+  String get paywallFeatureEverythingFree => 'Всё из Free';
 
   @override
-  String get paywallFeatureSearchTags => 'Поиск, теги и избранное';
+  String get paywallFeatureEverythingBasic => 'Всё из Basic';
 
   @override
-  String get paywallFeatureEverythingBasic => 'Всё из Базового';
+  String get subscriptionStatusActive => 'Активна';
 
   @override
-  String get paywallFeatureThesisVersions =>
-      'Версии тезиса без потолка в 5 раундов';
+  String get subscriptionStatusTrial => 'Пробный период';
 
   @override
-  String get paywallFeatureArtifactAndScript =>
-      'Недельный артефакт и скрипт следующего разговора';
+  String get subscriptionStatusCancelled => 'Отменена';
+
+  @override
+  String get subscriptionStatusBillingIssue => 'Проблема с оплатой';
+
+  @override
+  String get subscriptionBilledMonthly => 'Оплата раз в месяц';
+
+  @override
+  String get subscriptionBilledYearly => 'Оплата раз в год';
+
+  @override
+  String get subscriptionLifetime => 'Бессрочный доступ';
+
+  @override
+  String get subscriptionBannerBillingIssue =>
+      'Возникла проблема с оплатой. Обновите способ оплаты, чтобы сохранить тариф.';
+
+  @override
+  String subscriptionBannerAccessUntil(String date) {
+    return 'Подписка отменена. Доступ до $date.';
+  }
+
+  @override
+  String get subscriptionBannerCancelled => 'Подписка отменена.';
+
+  @override
+  String subscriptionBannerTrialEnds(String date) {
+    return 'Пробный период закончится $date.';
+  }
+
+  @override
+  String get subscriptionBannerTrialActive => 'Идёт пробный период.';
+
+  @override
+  String get subscriptionManage => 'Управление подпиской';
+
+  @override
+  String get subscriptionFreeSubtitle =>
+      'Больше времени записи на платном тарифе';
+
+  @override
+  String get subscriptionUpgrade => 'Перейти на Pro';
+
+  @override
+  String get subscriptionLoadError => 'Не удалось загрузить подписку.';
+
+  @override
+  String get subscriptionYourAccount => 'Ваш аккаунт';
+
+  @override
+  String subscriptionMemberSince(String date) {
+    return 'Аккаунт создан: $date';
+  }
+
+  @override
+  String get subscriptionQuotaTitle => 'Квота записи';
+
+  @override
+  String subscriptionUsageOf(int used, int limit) {
+    return '$used из $limit мин';
+  }
+
+  @override
+  String subscriptionMinutesLeft(int count) {
+    return 'Осталось $count мин';
+  }
+
+  @override
+  String get subscriptionRingMinLeft => 'мин осталось';
+
+  @override
+  String subscriptionQuotaPeriod(String range) {
+    return 'Учитывается расшифрованное аудио за текущий период ($range).';
+  }
+
+  @override
+  String get subscriptionQuotaExhausted =>
+      'Квота на этот период исчерпана. Перейдите на тариф выше, чтобы записывать больше.';
+
+  @override
+  String get subscriptionChangePlan => 'Сменить тариф';
+
+  @override
+  String get subscriptionManageSubtitle =>
+      'Отменить, обновить оплату или получить помощь';
+
+  @override
+  String get subscriptionManageSubtitleCancelled =>
+      'Возобновить или обновить оплату';
+
+  @override
+  String get subscriptionSection => 'Подписка';
+
+  @override
+  String get subscriptionNextRenewal => 'Следующее продление';
+
+  @override
+  String get subscriptionExpires => 'Действует до';
+
+  @override
+  String get subscriptionDuration => 'Срок';
+
+  @override
+  String get subscriptionForever => 'Бессрочно';
+
+  @override
+  String get subscriptionSince => 'Подписка с';
+
+  @override
+  String get subscriptionPurchasedVia => 'Куплено через';
+
+  @override
+  String get subscriptionStoreWeb => 'Веб';
+
+  @override
+  String get subscriptionStorePromotional => 'Промо';
+
+  @override
+  String get subscriptionPeriod => 'Период';
+
+  @override
+  String get subscriptionFreeTrial => 'Пробный период';
+
+  @override
+  String get subscriptionIntroOffer => 'Вводное предложение';
+
+  @override
+  String get subscriptionEnvironment => 'Среда';
+
+  @override
+  String get subscriptionSandbox => 'Песочница (тест)';
+
+  @override
+  String get subscriptionCenterTitle => 'Подписка и оплата';
+
+  @override
+  String get subscriptionCenterSubtitle => 'Тарифы, платежи и продления';
+
+  @override
+  String get subscriptionCenterIntro =>
+      'Управляйте тарифом, решайте проблемы с оплатой или обратитесь за помощью. Некоторые изменения проходят через App Store или Google Play и занимают несколько минут.';
 
   @override
   String get planGapsTitle => 'ЗАПОЛНИТЕ ПРОБЕЛЫ';
@@ -622,25 +875,6 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get planReadinessHint =>
       'Запишите короткие дополнения, чтобы усилить слабые разделы.';
-
-  @override
-  String get planReadinessHomeTitle => 'УСИЛЬТЕ ПЛАН';
-
-  @override
-  String planReadinessHomeBody(String title, int percent, int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '# раздела',
-      many: '# разделов',
-      few: '# раздела',
-      one: '# раздел',
-    );
-    return '«$title» заполнен на $percent% — ещё $_temp0 без деталей.';
-  }
-
-  @override
-  String get planReadinessUntitledNote => 'Без названия';
 
   @override
   String get answerByVoice => 'Ответить голосом';
@@ -683,169 +917,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get continueRecording => 'Продолжить запись';
-
-  @override
-  String get founderPitchGuideTitle => 'Гид для питча';
-
-  @override
-  String get founderPitchGuideSubtitle =>
-      'Говорите свободно — раскройте эти темы, и мы превратим заметку в структурированный план.';
-
-  @override
-  String get hideGuide => 'Скрыть подсказки';
-
-  @override
-  String get recordingGuideShowAllTopics => 'Показать все темы';
-
-  @override
-  String get recordingGuideShowLess => 'Свернуть';
-
-  @override
-  String tryCoveringTitle(String title) {
-    return 'Попробуйте раскрыть: $title';
-  }
-
-  @override
-  String get founderPromptProblemTitle => 'Проблема';
-
-  @override
-  String get founderPromptProblemHint => 'Какую боль вы решаете и для кого?';
-
-  @override
-  String get founderPromptAudienceTitle => 'Аудитория';
-
-  @override
-  String get founderPromptAudienceHint =>
-      'Кто ваш идеальный клиент или ранний пользователь?';
-
-  @override
-  String get founderPromptSolutionTitle => 'Решение';
-
-  @override
-  String get founderPromptSolutionHint => 'Как продукт решает проблему иначе?';
-
-  @override
-  String get founderPromptMonetizationTitle => 'Монетизация';
-
-  @override
-  String get founderPromptMonetizationHint =>
-      'Как будете зарабатывать — цена или модель?';
-
-  @override
-  String get founderPromptTractionTitle => 'Движение и следующие шаги';
-
-  @override
-  String get founderPromptTractionHint =>
-      'Что уже пробовали и какой ближайший шаг?';
-
-  @override
-  String get recordingTemplateFounderPitch => 'Питч';
-
-  @override
-  String get recordingTemplateCustomerDiscovery => 'Customer discovery';
-
-  @override
-  String get recordingTemplateInvestorUpdate => 'Апдейт инвесторам';
-
-  @override
-  String get recordingOnboardingTitle => 'Перед записью';
-
-  @override
-  String get recordingOnboardingSubtitle =>
-      'Выберите шаблон и пробегитесь по подсказкам — так заметка получится структурированной.';
-
-  @override
-  String get recordingOnboardingTemplateLabel => 'Тип записи';
-
-  @override
-  String get recordingOnboardingContinue => 'Перейти к записи';
-
-  @override
-  String get recordingOnboardingSkip => 'Пропустить';
-
-  @override
-  String get customerDiscoveryGuideTitle => 'Гид customer discovery';
-
-  @override
-  String get customerDiscoveryGuideSubtitle =>
-      'Дебриф только что закончившегося разговора — хватит примерно двух минут. Обновим, что изменилось и с кем говорить дальше.';
-
-  @override
-  String get customerDiscoveryPromptWorkflowTitle => 'Ход интервью';
-
-  @override
-  String get customerDiscoveryPromptWorkflowHint =>
-      'С кем говорили и что спрашивали?';
-
-  @override
-  String get customerDiscoveryPromptPainTitle => 'Боль и срочность';
-
-  @override
-  String get customerDiscoveryPromptPainHint =>
-      'Какая проблема всплыла и насколько она острая сейчас?';
-
-  @override
-  String get customerDiscoveryPromptSubjectTitle => 'С кем говорили';
-
-  @override
-  String get customerDiscoveryPromptSubjectHint =>
-      'Роль, сегмент или тип компании собеседника.';
-
-  @override
-  String get customerDiscoveryPromptInsightTitle => 'Ключевой инсайт';
-
-  @override
-  String get customerDiscoveryPromptInsightHint =>
-      'Что удивило или изменило ваше понимание?';
-
-  @override
-  String get customerDiscoveryPromptNextTitle => 'Следующие интервью';
-
-  @override
-  String get customerDiscoveryPromptNextHint =>
-      'С кем ещё поговорить и что проверить дальше?';
-
-  @override
-  String get investorUpdateGuideTitle => 'Гид для апдейта';
-
-  @override
-  String get investorUpdateGuideSubtitle =>
-      'Честно опишите прогресс — мы оформим апдейт с метриками и запросом.';
-
-  @override
-  String get investorUpdatePromptHighlightsTitle => 'Главное';
-
-  @override
-  String get investorUpdatePromptHighlightsHint =>
-      'Что вышло, закрылось или сдвинуло метрики за период?';
-
-  @override
-  String get investorUpdatePromptMetricsTitle => 'Метрики';
-
-  @override
-  String get investorUpdatePromptMetricsHint =>
-      'Выручка, пользователи, рост, burn — цифры, которыми можно делиться.';
-
-  @override
-  String get investorUpdatePromptProductTitle => 'Продукт';
-
-  @override
-  String get investorUpdatePromptProductHint =>
-      'Что изменилось в продукте или на roadmap?';
-
-  @override
-  String get investorUpdatePromptChallengesTitle => 'Сложности';
-
-  @override
-  String get investorUpdatePromptChallengesHint =>
-      'Блокеры, промахи или риски, о которых стоит знать инвесторам.';
-
-  @override
-  String get investorUpdatePromptAskTitle => 'Запрос';
-
-  @override
-  String get investorUpdatePromptAskHint =>
-      'Какая помощь, интро или решение нужны от инвесторов?';
 
   @override
   String get exportPlan => 'Экспорт плана…';
@@ -896,9 +967,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get versionChangesTitle => 'Что изменилось';
 
   @override
-  String get versionFieldUpdated => 'Обновлено';
-
-  @override
   String get versionFieldNew => 'Новое';
 
   @override
@@ -929,185 +997,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get planFieldSummary => 'РЕЗЮМЕ';
-
-  @override
-  String get homeGreetingMorning => 'Доброе утро';
-
-  @override
-  String get homeGreetingAfternoon => 'Добрый день';
-
-  @override
-  String get homeGreetingEvening => 'Добрый вечер';
-
-  @override
-  String get homeGreetingFallback => 'основатель';
-
-  @override
-  String get thesisLivingEyebrow => 'ЖИВОЙ ТЕЗИС';
-
-  @override
-  String get thesisLivingSlogan => 'Живой тезис. Не заметка.';
-
-  @override
-  String get thesisUntitled => 'Ваш тезис';
-
-  @override
-  String get thesisReadinessTitle => 'ГОТОВНОСТЬ ТЕЗИСА';
-
-  @override
-  String get thesisReadinessComplete => 'Все ключевые ставки заполнены.';
-
-  @override
-  String get thesisUnbackedGapsLabel => 'ЕЩЁ БЕЗ УЛИК';
-
-  @override
-  String get thesisDebriefCta => 'Дебриф только что произнесённого питча';
-
-  @override
-  String get thesisDebriefBody =>
-      'Кто его слышал? Перепишем речь целиком и оставим ту, что уже прозвучала.';
-
-  @override
-  String get thesisDebriefAction => 'Дебриф питча';
-
-  @override
-  String get thesisDebriefFab => 'Дебриф питча';
-
-  @override
-  String get thesisColdPitchCta => 'Расскажи идею две минуты';
-
-  @override
-  String get thesisColdPitchBody =>
-      'Речь, которую ещё никто не слышал. Заменит концепт без слушателя.';
-
-  @override
-  String get thesisCurrentSpeechEyebrow => 'РЕЧЬ';
-
-  @override
-  String get thesisCurrentSpeechTitle => 'Что скажете следующим';
-
-  @override
-  String get thesisHeardVersionsEyebrow => 'УЖЕ СЛЫШАЛИ';
-
-  @override
-  String get thesisHeardVersionsTitle => 'Кто слышал';
-
-  @override
-  String thesisHeardBy(String label) {
-    return 'Эту версию слышал: $label';
-  }
-
-  @override
-  String get thesisHearerPrompt => 'Кто слышал этот питч?';
-
-  @override
-  String get thesisHearerHint => 'Имя, как вы его скажете';
-
-  @override
-  String get thesisConfirmHearer => 'Это тот, кто слышал';
-
-  @override
-  String get thesisRewriteSpeech => 'Переписать речь';
-
-  @override
-  String get thesisColdPitchAction => 'Холодный питч';
-
-  @override
-  String get thesisCollectWeekAction => 'Собрать неделю';
-
-  @override
-  String get thesisCollectWeekSoon =>
-      'Недельный экспорт будет следующим шагом.';
-
-  @override
-  String get thesisCollectWeekTitle => 'Собрать неделю';
-
-  @override
-  String get thesisCollectWeekSubtitle =>
-      'Речь, которую скажете следующей, и кто на этой неделе уже слышал версию. Скопируйте или отправьте.';
-
-  @override
-  String get thesisCollectWeekNoHeard =>
-      'На этой неделе эту речь никто не слышал.';
-
-  @override
-  String get thesisCollectWeekEmpty => 'На этой неделе дебрифов нет';
-
-  @override
-  String get thesisCollectWeekEmptyHint =>
-      'Отправлять пока нечего. Сначала запишите дебриф разговора — письмо собирается из корпуса недели, не из старой карточки.';
-
-  @override
-  String get thesisCollectWeekNoMetrics => 'Метрик за неделю нет.';
-
-  @override
-  String get thesisCollectWeekNoAsk =>
-      'Запроса пока нет — следующий разговор ещё открыт.';
-
-  @override
-  String thesisCollectWeekDebriefCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count дебрифа за неделю',
-      many: '$count дебрифов за неделю',
-      few: '$count дебрифа за неделю',
-      one: '$count дебриф за неделю',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String thesisCollectWeekRange(String range) {
-    return 'Неделя $range';
-  }
-
-  @override
-  String get thesisLastDebriefEyebrow => 'ПОСЛЕДНЕЕ';
-
-  @override
-  String get thesisLastDebriefTitle => 'Последний питч';
-
-  @override
-  String get thesisLoadError => 'Не удалось загрузить тезис';
-
-  @override
-  String get thesisRetry => 'Попробовать снова';
-
-  @override
-  String get thesisResultTitle => 'Речь';
-
-  @override
-  String get thesisResultProcessing => 'Дебриф ещё обрабатывается…';
-
-  @override
-  String get thesisResultProcessingHint =>
-      'Покажем речь, как только заметка станет готовой.';
-
-  @override
-  String get thesisResultApplying => 'Переписываем речь…';
-
-  @override
-  String get thesisResultApplyingHint =>
-      'Речь, которую уже слышали, останется с именем.';
-
-  @override
-  String get thesisResultFailed => 'Дебриф не обработался';
-
-  @override
-  String get thesisResultFailedHint => 'Повторите обработку. Заметка на месте.';
-
-  @override
-  String get thesisSeeTranscript => 'Открыть транскрипт заметки';
-
-  @override
-  String get thesisResultDone => 'На главную';
-
-  @override
-  String get thesisApplyPending => 'Тезис ещё догоняет этот дебриф.';
-
-  @override
-  String get thesisVoicePromptEyebrow => 'ОТВЕТЬТЕ';
 
   @override
   String get flowRecordingTitle => 'Запись встречи';
@@ -1188,4 +1077,115 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get meetingTranscript => 'Расшифровка';
+
+  @override
+  String get onbDemoTitleHandwritten =>
+      'Больше не нужно писать и слушать одновременно';
+
+  @override
+  String get onbDemoTitlePhoneNotes =>
+      'Конспект соберётся сам, без набора текста';
+
+  @override
+  String get onbDemoTitleMemory => 'Решения и задачи не забудутся';
+
+  @override
+  String get onbDemoTitleDefault => 'Итоги каждой встречи в одном месте';
+
+  @override
+  String get onbDemoSample => 'Пример конспекта';
+
+  @override
+  String get onbDemoCta => 'Хочу так же';
+
+  @override
+  String get onbIntroTitle => 'Говорите. Конспект напишем мы';
+
+  @override
+  String get onbIntroSubtitle =>
+      'Запишите встречу и сразу после неё получите итоги, решения и задачи';
+
+  @override
+  String get onbIntroStart => 'Начать';
+
+  @override
+  String get onbIntroSignIn => 'Уже есть аккаунт? Войти';
+
+  @override
+  String get onbIntroCardDecisions => 'Решения';
+
+  @override
+  String get onbIntroCardTasks => 'Задачи';
+
+  @override
+  String get onbIntroCardNextSteps => 'Следующие шаги';
+
+  @override
+  String get onbQuizKindsTitle => 'Какие встречи у вас бывают?';
+
+  @override
+  String get onbQuizKindsHint => 'Можно выбрать несколько';
+
+  @override
+  String get onbQuizKindStandups => 'Планёрки и созвоны';
+
+  @override
+  String get onbQuizKindOneOnOne => 'Встречи один на один';
+
+  @override
+  String get onbQuizKindClients => 'Встречи с клиентами';
+
+  @override
+  String get onbQuizKindPitches => 'Питчи и встречи с инвесторами';
+
+  @override
+  String get onbQuizKindOther => 'Лекции и другое';
+
+  @override
+  String get onbQuizContinue => 'Дальше';
+
+  @override
+  String get onbQuizHabitTitle => 'Как сейчас сохраняете итоги встреч?';
+
+  @override
+  String get onbQuizHabitHandwritten => 'Пишу от руки';
+
+  @override
+  String get onbQuizHabitPhoneNotes => 'В заметках телефона';
+
+  @override
+  String get onbQuizHabitMemory => 'Держу в голове';
+
+  @override
+  String get onbQuizHabitNone => 'Никак';
+
+  @override
+  String orphanPending(Object date, Object duration) {
+    return 'Запись от $date ($duration) не загружена.';
+  }
+
+  @override
+  String orphanMore(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Ещё $count ждут загрузки.',
+      many: 'Ещё $count ждут загрузки.',
+      few: 'Ещё $count ждут загрузки.',
+      one: 'Ещё $count ждёт загрузки.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String orphanDamaged(Object date) {
+    return 'Запись от $date оборвалась при закрытии приложения, восстановить её нельзя.';
+  }
+
+  @override
+  String get orphanUpload => 'Загрузить';
+
+  @override
+  String get orphanUploadFailed =>
+      'Не удалось загрузить. Проверьте сеть и попробуйте ещё раз.';
 }
