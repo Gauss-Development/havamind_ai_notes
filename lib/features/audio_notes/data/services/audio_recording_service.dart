@@ -29,11 +29,15 @@ class AudioRecordingService {
     return _recorder.hasPermission(request: request);
   }
 
-  /// Creates a recording file path inside the persistent app documents
-  /// directory so that files survive across app restarts and OS cache purges.
+  /// Where takes live: persistent app documents, so files survive app
+  /// restarts and OS cache purges.
+  static Future<Directory> recordingsDirectory() async => Directory(
+    '${(await getApplicationDocumentsDirectory()).path}/recordings',
+  );
+
+  /// Creates a recording file path inside [recordingsDirectory].
   Future<String> createRecordingPath() async {
-    final dir = await getApplicationDocumentsDirectory();
-    final recordingsDir = Directory('${dir.path}/recordings');
+    final recordingsDir = await recordingsDirectory();
     if (!await recordingsDir.exists()) {
       await recordingsDir.create(recursive: true);
     }
@@ -66,14 +70,11 @@ class AudioRecordingService {
         bitRate: 32000,
         sampleRate: 16000,
         numChannels: 1,
-        // A call pauses the take; the plugin resumes it when the call ends.
-        // On iOS this resume works even when the pause event never fired
-        // (the native pause() bails if AVAudioRecorder already stopped), so
-        // the meeting keeps recording instead of silently ending at a call.
-        // ponytail: on iOS that resume also fires after a call that came
-        // while the user had paused, with no event, so audio is captured
-        // while the UI says paused. Needs a plugin fix (resume only what
-        // the interruption paused) if it matters.
+        // A call pauses the take and the plugin resumes it when the call
+        // ends, so the meeting keeps recording instead of silently ending
+        // at a call. A take the user paused stays paused: on iOS through
+        // the patched record_ios (packages/record_ios/README.md), on
+        // Android RecordingBloc pauses it again.
         audioInterruption: AudioInterruptionMode.pauseResume,
         // Foreground service keeps the mic alive with the screen off or the
         // app in background (iOS relies on UIBackgroundModes audio).

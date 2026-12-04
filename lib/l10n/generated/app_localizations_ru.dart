@@ -1158,4 +1158,34 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get onbQuizHabitNone => 'Никак';
+
+  @override
+  String orphanPending(Object date, Object duration) {
+    return 'Запись от $date ($duration) не загружена.';
+  }
+
+  @override
+  String orphanMore(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Ещё $count ждут загрузки.',
+      many: 'Ещё $count ждут загрузки.',
+      few: 'Ещё $count ждут загрузки.',
+      one: 'Ещё $count ждёт загрузки.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String orphanDamaged(Object date) {
+    return 'Запись от $date оборвалась при закрытии приложения, восстановить её нельзя.';
+  }
+
+  @override
+  String get orphanUpload => 'Загрузить';
+
+  @override
+  String get orphanUploadFailed =>
+      'Не удалось загрузить. Проверьте сеть и попробуйте ещё раз.';
 }

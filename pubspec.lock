@@ -878,13 +878,12 @@ packages:
     source: hosted
     version: "1.5.1"
   record_ios:
-    dependency: transitive
+    dependency: "direct overridden"
     description:
-      name: record_ios
-      sha256: "8df7c136131bd05efc19256af29b2ba6ccc000ccc2c80d4b6b6d7a8d21a3b5a9"
-      url: "https://pub.dev"
-    source: hosted
-    version: "1.2.0"
+      path: "packages/record_ios"
+      relative: true
+    source: path
+    version: "1.2.0+havamind.1"
   record_linux:
     dependency: transitive
     description:

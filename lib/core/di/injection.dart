@@ -18,6 +18,7 @@ import 'package:sample/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:sample/features/audio_notes/data/datasources/audio_notes_local_data_source.dart';
 import 'package:sample/features/audio_notes/data/datasources/audio_notes_remote_data_source.dart';
 import 'package:sample/features/audio_notes/data/datasources/audio_storage_data_source.dart';
+import 'package:sample/features/audio_notes/data/datasources/pending_recordings_local_data_source.dart';
 import 'package:sample/features/audio_notes/data/repositories/audio_notes_repository_impl.dart';
 import 'package:sample/features/audio_notes/data/services/audio_recording_service.dart';
 import 'package:sample/features/audio_notes/domain/repositories/audio_notes_repository.dart';
@@ -38,6 +39,7 @@ import 'package:sample/features/audio_notes/domain/usecases/update_note_title_us
 import 'package:sample/features/audio_notes/domain/usecases/watch_audio_note_usecase.dart';
 import 'package:sample/features/audio_notes/presentation/bloc/audio_notes_list_bloc.dart';
 import 'package:sample/features/audio_notes/presentation/cubit/notes_count_cubit.dart';
+import 'package:sample/features/audio_notes/presentation/cubit/pending_recordings_cubit.dart';
 import 'package:sample/features/audio_notes/presentation/bloc/note_detail_bloc.dart';
 import 'package:sample/features/audio_notes/presentation/bloc/plan_refinement_cubit.dart';
 import 'package:sample/features/audio_notes/presentation/bloc/plan_version_history_cubit.dart';
@@ -115,12 +117,20 @@ Future<void> configureDependencies() async {
   getIt.registerLazySingleton<AudioNotesLocalDataSource>(
     () => AudioNotesLocalDataSource(getIt()),
   );
+  // Singleton: it tracks in memory which takes are recording or uploading.
+  getIt.registerLazySingleton(
+    () => PendingRecordingsLocalDataSource(
+      recordingsDir: AudioRecordingService.recordingsDirectory,
+      currentUserId: () => getIt<SupabaseClient>().auth.currentUser?.id,
+    ),
+  );
 
   getIt.registerLazySingleton<AudioNotesRepository>(
     () => AudioNotesRepositoryImpl(
       remote: getIt(),
       storage: getIt(),
       client: getIt(),
+      pending: getIt(),
       local: getIt(),
     ),
   );
@@ -151,8 +161,15 @@ Future<void> configureDependencies() async {
   getIt.registerFactory(
     () => RecordingBloc(
       recordingService: getIt(),
+      pendingRecordings: getIt(),
       processLocalAudioNote: getIt(),
       getCurrentUsage: getIt(),
+    ),
+  );
+  getIt.registerFactory(
+    () => PendingRecordingsCubit(
+      pendingRecordings: getIt(),
+      processLocalAudioNote: getIt(),
     ),
   );
   getIt.registerFactory(() => PlanVersionHistoryCubit(repository: getIt()));

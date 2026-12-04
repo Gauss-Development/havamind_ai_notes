@@ -38,6 +38,7 @@ class RecordingPage extends StatelessWidget {
       create: (_) {
         final bloc = RecordingBloc(
           recordingService: getIt(),
+          pendingRecordings: getIt(),
           processLocalAudioNote: getIt(),
           getCurrentUsage: getIt(),
           initialTemplateId: initialTemplateId,

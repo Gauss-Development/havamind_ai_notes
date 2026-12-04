@@ -1146,4 +1146,32 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get onbQuizHabitNone => 'I don\'t';
+
+  @override
+  String orphanPending(Object date, Object duration) {
+    return 'Recording from $date ($duration) wasn\'t uploaded.';
+  }
+
+  @override
+  String orphanMore(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count more are waiting.',
+      one: 'One more is waiting.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String orphanDamaged(Object date) {
+    return 'Recording from $date was cut off when the app closed and can\'t be recovered.';
+  }
+
+  @override
+  String get orphanUpload => 'Upload';
+
+  @override
+  String get orphanUploadFailed =>
+      'Couldn\'t upload. Check the connection and try again.';
 }

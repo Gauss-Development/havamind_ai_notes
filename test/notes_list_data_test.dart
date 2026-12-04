@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:sample/features/audio_notes/data/datasources/audio_notes_local_data_source.dart';
@@ -5,6 +7,7 @@ import 'package:sample/features/audio_notes/data/datasources/audio_notes_remote_
 import 'package:sample/features/audio_notes/data/datasources/audio_storage_data_source.dart';
 import 'package:sample/features/audio_notes/data/models/audio_note_mapper.dart';
 import 'package:sample/features/audio_notes/data/repositories/audio_notes_repository_impl.dart';
+import 'package:sample/features/audio_notes/data/datasources/pending_recordings_local_data_source.dart';
 import 'package:sample/features/audio_notes/domain/entities/audio_note.dart';
 import 'package:sample/features/audio_notes/domain/entities/audio_note_status.dart';
 import 'package:sample/features/audio_notes/domain/entities/meeting_summary.dart';
@@ -128,6 +131,10 @@ void main() {
         remote: remote,
         storage: _MockStorage(),
         client: _MockSupabaseClient(),
+        pending: PendingRecordingsLocalDataSource(
+          recordingsDir: () async => Directory.systemTemp,
+          currentUserId: () => null,
+        ),
         local: local,
       );
     });
