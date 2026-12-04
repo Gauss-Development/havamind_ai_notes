@@ -106,6 +106,17 @@ void main() {
       verifyNever(() => usage(any()));
     });
 
+    test('closing mid-load: a late failure is dropped', () async {
+      final reply = Completer<Either<Failure, SubscriptionStatus>>();
+      when(() => repo.getSubscriptionStatus()).thenAnswer((_) => reply.future);
+      cubit.loadStatus();
+      await cubit.close();
+      reply.complete(const Left(PurchaseFailure('rc down')));
+      // An emit after close would surface here as an uncaught StateError.
+      await pumpEventQueue();
+      expect(states, [const SubscriptionLoading()]);
+    });
+
     test('usage failure still loads the status, usage null', () async {
       when(
         () => usage(any()),
@@ -233,21 +244,14 @@ void main() {
       ]);
     });
 
-    test(
-      'closing mid-restore does not throw',
-      () async {
-        final reply = Completer<Either<Failure, SubscriptionStatus>>();
-        when(() => repo.restorePurchases()).thenAnswer((_) => reply.future);
-        final restoring = cubit.restore();
-        await cubit.close();
-        reply.complete(const Left(PurchaseFailure('network')));
-        await expectLater(restoring, completes);
-      },
-      skip:
-          'BUG (low priority, cubit is a lazySingleton): error branches of '
-          'restore/_fetchStatusAndUsage/loadOfferings emit without an '
-          'isClosed check → StateError after close',
-    );
+    test('closing mid-restore does not throw', () async {
+      final reply = Completer<Either<Failure, SubscriptionStatus>>();
+      when(() => repo.restorePurchases()).thenAnswer((_) => reply.future);
+      final restoring = cubit.restore();
+      await cubit.close();
+      reply.complete(const Left(PurchaseFailure('network')));
+      await expectLater(restoring, completes);
+    });
   });
 
   group('purchase', () {
@@ -298,28 +302,23 @@ void main() {
       expect(states, isEmpty);
     });
 
-    test('failure returns null', () async {
+    test('failure returns null without emitting', () async {
       when(
         () => repo.getOfferings(),
       ).thenAnswer((_) async => const Left(PurchaseFailure('no offerings')));
       expect(await cubit.loadOfferings(), isNull);
+      expect(states, isEmpty);
     });
 
-    test(
-      'failure keeps the loaded subscription status',
-      () async {
-        cubit.loadStatus();
-        await pumpEventQueue();
-        when(
-          () => repo.getOfferings(),
-        ).thenAnswer((_) async => const Left(PurchaseFailure('no offerings')));
-        await cubit.loadOfferings();
-        expect(cubit.state, SubscriptionLoaded(_pro, usageInfo: _usage(600)));
-      },
-      skip:
-          'BUG: loadOfferings emits SubscriptionError on failure and wipes '
-          'the loaded status; the subscription card then shows an error',
-    );
+    test('failure keeps the loaded subscription status', () async {
+      cubit.loadStatus();
+      await pumpEventQueue();
+      when(
+        () => repo.getOfferings(),
+      ).thenAnswer((_) async => const Left(PurchaseFailure('no offerings')));
+      await cubit.loadOfferings();
+      expect(cubit.state, SubscriptionLoaded(_pro, usageInfo: _usage(600)));
+    });
   });
 
   test('loaded flags: paid plan vs pro', () {

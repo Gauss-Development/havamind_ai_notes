@@ -106,9 +106,6 @@ void main() {
         );
         expect(heartsMatchNotes, isTrue, reason: '${bloc.state}');
       },
-      skip:
-          'BUG: _fetchAll turns a getFavoriteIds failure into an empty set; '
-          'every heart shows empty and a tap unfavorites a favorite',
     );
 
     test('refreshed: reloads without a loading state', () async {
@@ -178,12 +175,41 @@ void main() {
       ]);
     });
 
-    test('toggle before load: no optimistic flip, then refresh', () async {
-      when(
-        () => repo.toggleFavorite('a'),
-      ).thenAnswer((_) async => const Right(unit));
+    test('toggle before load: no server call, loads instead', () async {
       bloc.add(const FavoritesEvent.toggled('a'));
       await pumpEventQueue();
+      expect(states, [
+        loaded(['a'], {'a'}),
+      ]);
+      verifyNever(() => repo.toggleFavorite(any()));
+    });
+
+    test('toggle while loading: no server call', () async {
+      final reply = Completer<Either<Failure, List<AudioNote>>>();
+      when(() => repo.listFavorites()).thenAnswer((_) => reply.future);
+      bloc.add(const FavoritesEvent.started());
+      await pumpEventQueue();
+      expect(bloc.state, const FavoritesState.loading());
+
+      bloc.add(const FavoritesEvent.toggled('a'));
+      await pumpEventQueue();
+      reply.complete(Right([_note('a')]));
+      await pumpEventQueue();
+      verifyNever(() => repo.toggleFavorite(any()));
+      expect(bloc.state, loaded(['a'], {'a'}));
+    });
+
+    test('toggle after a failed load: no server call, retries', () async {
+      when(
+        () => repo.listFavorites(),
+      ).thenAnswer((_) async => const Left(ServerFailure('offline')));
+      await start();
+      expect(bloc.state, const FavoritesState.failure('offline'));
+
+      givenServer(['a']);
+      bloc.add(const FavoritesEvent.toggled('a'));
+      await pumpEventQueue();
+      verifyNever(() => repo.toggleFavorite(any()));
       expect(states, [
         loaded(['a'], {'a'}),
       ]);

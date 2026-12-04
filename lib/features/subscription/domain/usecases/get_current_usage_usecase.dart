@@ -77,12 +77,14 @@ class GetCurrentUsageUseCase implements UseCase<UsageInfo, NoParams> {
 
   /// Subtracts exactly one calendar month, clamping the day to the last
   /// valid day of the target month (so Mar 31 → Feb 28/29, not Mar 3).
+  /// Keeps [d]'s time zone: RC expiration dates are UTC.
   DateTime _subtractOneMonth(DateTime d) {
     final prevYear = d.month == 1 ? d.year - 1 : d.year;
     final prevMonth = d.month == 1 ? 12 : d.month - 1;
     final lastDayOfPrevMonth = DateTime(prevYear, prevMonth + 1, 0).day;
     final day = d.day > lastDayOfPrevMonth ? lastDayOfPrevMonth : d.day;
-    return DateTime(
+    final build = d.isUtc ? DateTime.utc : DateTime.new;
+    return build(
       prevYear,
       prevMonth,
       day,

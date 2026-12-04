@@ -161,9 +161,6 @@ void main() {
         final usage = await run();
         expect(usage.periodStart, DateTime.utc(2026, 4, 20, 10));
       },
-      skip:
-          'BUG: _subtractOneMonth builds a local DateTime from UTC fields, '
-          'so the window start shifts by the device UTC offset',
     );
 
     test('status failure → Left, notes not queried', () async {

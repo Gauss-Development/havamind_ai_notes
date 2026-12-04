@@ -58,6 +58,11 @@ class SubscriptionCubit extends Cubit<SubscriptionState> {
     emit(SubscriptionLoaded(status, usageInfo: usageInfo));
   }
 
+  void _emitError(String message) {
+    if (isClosed) return;
+    emit(SubscriptionError(message));
+  }
+
   void loadStatus() {
     emit(const SubscriptionLoading());
     _fetchStatusAndUsage();
@@ -67,7 +72,7 @@ class SubscriptionCubit extends Cubit<SubscriptionState> {
   Future<void> _fetchStatusAndUsage() async {
     final statusResult = await _getSubscriptionStatus(const NoParams());
     await statusResult.fold<Future<void>>(
-      (failure) async => emit(SubscriptionError(failure.message)),
+      (failure) async => _emitError(failure.message),
       (status) async {
         final usageResult = await _getCurrentUsage(const NoParams());
         final usageInfo = usageResult.fold((_) => null, (info) => info);
@@ -107,10 +112,12 @@ class SubscriptionCubit extends Cubit<SubscriptionState> {
   }
 
   /// Loads offerings for paywall display. Called from PaywallPage.
+  /// Null on failure: the paywall shows its own error and retry, while the
+  /// loaded subscription status stays as is.
   Future<Offerings?> loadOfferings() async {
     final result = await _getOfferings(const NoParams());
     return result.fold((failure) {
-      emit(SubscriptionError(failure.message));
+      debugPrint('Offerings failed to load: ${failure.message}');
       return null;
     }, (offerings) => offerings);
   }
@@ -149,7 +156,7 @@ class SubscriptionCubit extends Cubit<SubscriptionState> {
     emit(const SubscriptionLoading());
     final result = await _restorePurchases(const NoParams());
     await result.fold<Future<void>>(
-      (failure) async => emit(SubscriptionError(failure.message)),
+      (failure) async => _emitError(failure.message),
       (status) async {
         final usageResult = await _getCurrentUsage(const NoParams());
         final usageInfo = usageResult.fold((_) => null, (info) => info);
