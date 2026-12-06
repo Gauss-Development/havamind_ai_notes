@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:sample/core/constants/store_links.dart';
 import 'package:sample/core/theme/app_theme.dart';
 import 'package:sample/features/audio_notes/domain/entities/audio_note.dart';
 import 'package:sample/features/audio_notes/domain/entities/audio_note_status.dart';
@@ -278,9 +279,15 @@ void main() {
           note: note,
           summary: _summary,
           l10n: AppLocalizationsEn(),
+          storeUrl: kPlayStoreUrl,
         ),
       );
       expect(copied, startsWith('Weekly sync\nWork meeting · '));
+      // Tests run as Android: the page passes the Play link.
+      expect(
+        copied,
+        endsWith('\n\nSummary made with Hava Mind\n$kPlayStoreUrl'),
+      );
     });
   });
 }

@@ -1079,6 +1079,19 @@ class AppLocalizationsRu extends AppLocalizations {
   String get meetingTranscript => 'Расшифровка';
 
   @override
+  String noteDurationMinutes(int minutes) {
+    return '$minutes мин';
+  }
+
+  @override
+  String noteDurationHours(int hours) {
+    return '$hours ч';
+  }
+
+  @override
+  String get shareSignature => 'Конспект сделан в Hava Mind';
+
+  @override
   String get onbDemoTitleHandwritten =>
       'Больше не нужно писать и слушать одновременно';
 

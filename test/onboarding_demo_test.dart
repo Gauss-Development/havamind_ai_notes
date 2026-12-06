@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
+import 'package:sample/core/constants/store_links.dart';
 import 'package:sample/core/theme/app_spacing.dart';
 import 'package:sample/core/theme/app_theme.dart';
 import 'package:sample/core/widgets/app_gradient_button.dart';
@@ -146,10 +147,13 @@ void main() {
         note: view.note,
         summary: view.summary,
         l10n: AppLocalizationsEn(),
+        storeUrl: kPlayStoreUrl,
       ),
     );
     expect(shared, startsWith('Discovery call: delivery tracking\n'));
-    expect(shared, contains('Pains and needs\n• '));
+    expect(shared, contains('PAINS AND NEEDS\n• '));
+    // Tests run as Android: the demo passes the Play link.
+    expect(shared, endsWith('\n\nSummary made with Hava Mind\n$kPlayStoreUrl'));
   });
 
   group('no overflow on 375×667', () {

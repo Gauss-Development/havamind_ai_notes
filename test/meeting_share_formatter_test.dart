@@ -1,11 +1,14 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
+import 'package:sample/core/constants/store_links.dart';
 import 'package:sample/features/audio_notes/domain/entities/audio_note.dart';
 import 'package:sample/features/audio_notes/domain/entities/audio_note_transcript.dart';
 import 'package:sample/features/audio_notes/domain/entities/audio_note_status.dart';
 import 'package:sample/features/audio_notes/domain/entities/meeting_summary.dart';
 import 'package:sample/features/audio_notes/presentation/utils/meeting_share_formatter.dart';
 import 'package:sample/l10n/generated/app_localizations_en.dart';
+import 'package:sample/l10n/generated/app_localizations_ru.dart';
 
 void main() {
   final l10n = AppLocalizationsEn();
@@ -44,27 +47,54 @@ void main() {
         ],
       ),
       l10n: l10n,
+      storeUrl: kPlayStoreUrl,
     );
 
     expect(text, '''
 Weekly sync
-Work meeting · Nov 29, 2026 10:00 · 12:34
+Work meeting · Nov 29, 2026 10:00 · 13 min
 
-Summary
+SUMMARY
 Team agreed on the release date.
 
-Takeaways
+TAKEAWAYS
 • Ship on Friday
 • QA owns the checklist
 
-What was discussed
+WHAT WAS DISCUSSED
 1. Release
    • Friday
    • No new scope
 2. Hiring
 
-Decisions
-• Freeze on Wed''');
+DECISIONS
+• Freeze on Wed
+
+Summary made with Hava Mind
+https://play.google.com/store/apps/details?id=com.havamind.app''');
+  });
+
+  test('ru: headings upper case, Ё kept, signature in Russian', () async {
+    await initializeDateFormatting('ru');
+    final text = MeetingShareFormatter.format(
+      note: note(),
+      summary: const MeetingSummary(
+        summary: 'Договорились.',
+        takeaways: ['Релиз в пятницу'],
+        topics: [MeetingSection(title: 'Рост', items: [])],
+        blocks: [
+          MeetingSection(title: 'Следующие шаги', items: ['Анна: чек-лист']),
+        ],
+      ),
+      l10n: AppLocalizationsRu(),
+      storeUrl: null,
+    );
+
+    expect(text, contains('КРАТКО\nДоговорились.'));
+    expect(text, contains('ВЫВОДЫ\n• Релиз в пятницу'));
+    expect(text, contains('О ЧЁМ ГОВОРИЛИ\n1. Рост'));
+    expect(text, contains('СЛЕДУЮЩИЕ ШАГИ\n• Анна: чек-лист'));
+    expect(text, endsWith('\n\nКонспект сделан в Hava Mind'));
   });
 
   test('empty sections and zero duration are left out', () {
@@ -72,11 +102,13 @@ Decisions
       note: note(duration: 0),
       summary: const MeetingSummary(summary: 'Quick chat.'),
       l10n: l10n,
+      storeUrl: null,
     );
 
     expect(
       text,
-      'Weekly sync\nOther · Nov 29, 2026 10:00\n\nSummary\nQuick chat.',
+      'Weekly sync\nOther · Nov 29, 2026 10:00\n\nSUMMARY\nQuick chat.\n\n'
+      'Summary made with Hava Mind',
     );
   });
 
@@ -94,17 +126,30 @@ Decisions
         summary: null,
         transcript: transcript,
         l10n: l10n,
+        storeUrl: kPlayStoreUrl,
       ),
-      'Weekly sync\nNov 29, 2026 10:00 · 12:34\n\n'
-      'Transcript\nAnna: ship it on Friday.',
+      'Weekly sync\nNov 29, 2026 10:00 · 13 min\n\n'
+      'TRANSCRIPT\nAnna: ship it on Friday.\n\n'
+      'Summary made with Hava Mind\n$kPlayStoreUrl',
     );
     expect(
       MeetingShareFormatter.format(
         note: note(type: MeetingType.pitch),
         summary: null,
         l10n: l10n,
+        storeUrl: null,
       ),
-      'Weekly sync\nPitch · Nov 29, 2026 10:00 · 12:34',
+      'Weekly sync\nPitch · Nov 29, 2026 10:00 · 13 min\n\n'
+      'Summary made with Hava Mind',
     );
   });
+
+  test(
+    'store link: Play on Android, none on iOS until the Apple ID is set',
+    () {
+      expect(storeUrlFor(TargetPlatform.android), kPlayStoreUrl);
+      expect(storeUrlFor(TargetPlatform.iOS), isNull);
+      expect(storeUrlFor(TargetPlatform.macOS), isNull);
+    },
+  );
 }

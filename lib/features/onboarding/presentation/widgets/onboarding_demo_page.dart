@@ -1,4 +1,6 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:sample/core/constants/store_links.dart';
 import 'package:sample/core/theme/app_spacing.dart';
 import 'package:sample/core/theme/app_tokens.dart';
 import 'package:sample/core/utils/share_text.dart';
@@ -74,6 +76,7 @@ class OnboardingDemoPage extends StatelessWidget {
                   note: note,
                   summary: summary,
                   l10n: l10n,
+                  storeUrl: storeUrlFor(defaultTargetPlatform),
                 ),
               ),
             ),

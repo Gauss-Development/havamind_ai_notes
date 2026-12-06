@@ -19,7 +19,9 @@ MeetingType effectiveMeetingType(AudioNote note, MeetingSummary summary) =>
 
 /// Plain-text "share" body for a meeting note (template in spec-meetings.md).
 /// Empty sections are left out. Without a [summary] (analysis missing) it
-/// shares the header and the [transcript] instead.
+/// shares the header and the [transcript] instead. Section headings are upper
+/// case; every text ends with the Hava Mind signature and, when the sender's
+/// platform has one, the [storeUrl] (see storeUrlFor).
 class MeetingShareFormatter {
   const MeetingShareFormatter._();
 
@@ -27,30 +29,34 @@ class MeetingShareFormatter {
     required AudioNote note,
     required MeetingSummary? summary,
     required AppLocalizations l10n,
+    required String? storeUrl,
     AudioNoteTranscript? transcript,
   }) {
     final type = summary == null
         ? note.meetingType
         : effectiveMeetingType(note, summary);
     final header = '${note.title}\n${formatNoteMeta(note, l10n, type: type)}';
+    final signature = [l10n.shareSignature, ?storeUrl].join('\n');
 
     if (summary == null) {
       final text = transcript?.transcriptText.trim() ?? '';
       return [
         header,
-        if (text.isNotEmpty) '${l10n.meetingTranscript}\n$text',
+        if (text.isNotEmpty) '${l10n.meetingTranscript.toUpperCase()}\n$text',
+        signature,
       ].join('\n\n');
     }
 
     final sections = <String>[
       header,
       if (summary.summary.isNotEmpty)
-        '${l10n.meetingSummary}\n${summary.summary}',
+        '${l10n.meetingSummary.toUpperCase()}\n${summary.summary}',
       if (summary.takeaways.isNotEmpty)
-        '${l10n.meetingTakeaways}\n${_bullets(summary.takeaways, '')}',
+        '${l10n.meetingTakeaways.toUpperCase()}\n'
+            '${_bullets(summary.takeaways, '')}',
       if (summary.topics.isNotEmpty)
         [
-          l10n.meetingTopics,
+          l10n.meetingTopics.toUpperCase(),
           for (var i = 0; i < summary.topics.length; i++) ...[
             '${i + 1}. ${summary.topics[i].title}',
             if (summary.topics[i].items.isNotEmpty)
@@ -60,9 +66,10 @@ class MeetingShareFormatter {
       for (final block in summary.blocks)
         if (block.items.isNotEmpty)
           [
-            if (block.title.isNotEmpty) block.title,
+            if (block.title.isNotEmpty) block.title.toUpperCase(),
             _bullets(block.items, ''),
           ].join('\n'),
+      signature,
     ];
     return sections.join('\n\n');
   }

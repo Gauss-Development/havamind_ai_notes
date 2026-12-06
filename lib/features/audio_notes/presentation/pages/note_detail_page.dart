@@ -1,5 +1,7 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:sample/core/constants/store_links.dart';
 import 'package:sample/core/di/injection.dart';
 import 'package:sample/core/widgets/app_state_view.dart';
 import 'package:sample/features/audio_notes/domain/entities/audio_note.dart';
@@ -83,6 +85,7 @@ class NoteDetailView extends StatelessWidget {
                         summary: analysis?.meetingSummary,
                         transcript: transcript,
                         l10n: l10n,
+                        storeUrl: storeUrlFor(defaultTargetPlatform),
                       ),
                     ),
                   IconButton(
