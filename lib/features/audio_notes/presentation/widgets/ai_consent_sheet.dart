@@ -100,6 +100,11 @@ class AiConsentSheet extends StatelessWidget {
               Align(
                 alignment: AlignmentDirectional.centerStart,
                 child: TextButton.icon(
+                  // Flush with the text above; height still meets the target.
+                  style: TextButton.styleFrom(
+                    padding: EdgeInsets.zero,
+                    minimumSize: const Size(0, AppTapTarget.minSize),
+                  ),
                   onPressed: () => openExternalUrl(context, privacyPolicyUrl),
                   icon: const Icon(
                     Icons.open_in_new_rounded,

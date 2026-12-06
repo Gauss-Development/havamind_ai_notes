@@ -262,6 +262,11 @@ void main() {
 
       await pumpSheet(tester, url: 'https://example.com/privacy');
       expect(find.text('Privacy policy'), findsOneWidget);
+      expect(
+        tester.getTopLeft(find.text('Privacy policy')).dx,
+        tester.getTopLeft(find.textContaining('we send the recording')).dx,
+        reason: 'link is flush with the text above it',
+      );
     });
 
     testWidgets('title is a header; buttons meet the tap target', (
