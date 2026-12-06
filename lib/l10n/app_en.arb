@@ -441,5 +441,11 @@
   "orphanMore": "{count, plural, one{One more is waiting.} other{{count} more are waiting.}}",
   "orphanDamaged": "Recording from {date} was cut off when the app closed and can't be recovered.",
   "orphanUpload": "Upload",
-  "orphanUploadFailed": "Couldn't upload. Check the connection and try again."
+  "orphanUploadFailed": "Couldn't upload. Check the connection and try again.",
+  "aiConsentTitle": "AI processes your recording",
+  "aiConsentBody": "To write your summary, we send the recording to OpenAI, where it is transcribed and summarized. Details are in our privacy policy.",
+  "aiConsentParticipants": "Let the other participants know you're recording.",
+  "aiConsentPrivacyPolicy": "Privacy policy",
+  "aiConsentAgree": "I agree",
+  "aiConsentNotNow": "Not now"
 }

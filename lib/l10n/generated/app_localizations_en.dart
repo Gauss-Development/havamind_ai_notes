@@ -1174,4 +1174,24 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get orphanUploadFailed =>
       'Couldn\'t upload. Check the connection and try again.';
+
+  @override
+  String get aiConsentTitle => 'AI processes your recording';
+
+  @override
+  String get aiConsentBody =>
+      'To write your summary, we send the recording to OpenAI, where it is transcribed and summarized. Details are in our privacy policy.';
+
+  @override
+  String get aiConsentParticipants =>
+      'Let the other participants know you\'re recording.';
+
+  @override
+  String get aiConsentPrivacyPolicy => 'Privacy policy';
+
+  @override
+  String get aiConsentAgree => 'I agree';
+
+  @override
+  String get aiConsentNotNow => 'Not now';
 }

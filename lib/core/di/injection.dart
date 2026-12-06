@@ -15,6 +15,7 @@ import 'package:sample/features/auth/domain/usecases/delete_account_usecase.dart
 import 'package:sample/features/auth/domain/usecases/sign_out_usecase.dart';
 import 'package:sample/features/auth/domain/usecases/sign_up_with_email_password_usecase.dart';
 import 'package:sample/features/auth/presentation/bloc/auth_bloc.dart';
+import 'package:sample/features/audio_notes/data/datasources/ai_consent_storage.dart';
 import 'package:sample/features/audio_notes/data/datasources/audio_notes_local_data_source.dart';
 import 'package:sample/features/audio_notes/data/datasources/audio_notes_remote_data_source.dart';
 import 'package:sample/features/audio_notes/data/datasources/audio_storage_data_source.dart';
@@ -75,6 +76,12 @@ Future<void> configureDependencies() async {
   getIt.registerLazySingleton<AppThemeCubit>(() => AppThemeCubit(getIt()));
   getIt.registerLazySingleton<OnboardingStorage>(
     () => OnboardingStorage(getIt()),
+  );
+  getIt.registerLazySingleton<AiConsentStorage>(
+    () => AiConsentStorage(
+      getIt(),
+      privacyPolicyUrl: EnvironmentConfig.instance.privacyPolicyUrl.trim(),
+    ),
   );
 
   getIt.registerLazySingleton<SupabaseClient>(() => Supabase.instance.client);
