@@ -1079,6 +1079,19 @@ class AppLocalizationsRu extends AppLocalizations {
   String get meetingTranscript => 'Расшифровка';
 
   @override
+  String noteDurationMinutes(int minutes) {
+    return '$minutes мин';
+  }
+
+  @override
+  String noteDurationHours(int hours) {
+    return '$hours ч';
+  }
+
+  @override
+  String get shareSignature => 'Конспект сделан в Hava Mind';
+
+  @override
   String get onbDemoTitleHandwritten =>
       'Больше не нужно писать и слушать одновременно';
 
@@ -1188,4 +1201,24 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get orphanUploadFailed =>
       'Не удалось загрузить. Проверьте сеть и попробуйте ещё раз.';
+
+  @override
+  String get aiConsentTitle => 'Запись обрабатывает AI';
+
+  @override
+  String get aiConsentBody =>
+      'Чтобы сделать конспект, мы отправляем запись в OpenAI: там её расшифровывают и составляют отчёт. Подробнее — в политике конфиденциальности.';
+
+  @override
+  String get aiConsentParticipants =>
+      'Предупредите участников встречи, что ведёте запись.';
+
+  @override
+  String get aiConsentPrivacyPolicy => 'Политика конфиденциальности';
+
+  @override
+  String get aiConsentAgree => 'Согласен';
+
+  @override
+  String get aiConsentNotNow => 'Не сейчас';
 }

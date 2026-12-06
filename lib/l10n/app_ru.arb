@@ -348,6 +348,9 @@
   "meetingTakeaways": "Выводы",
   "meetingTopics": "О чём говорили",
   "meetingTranscript": "Расшифровка",
+  "noteDurationMinutes": "{minutes} мин",
+  "noteDurationHours": "{hours} ч",
+  "shareSignature": "Конспект сделан в Hava Mind",
   "onbDemoTitleHandwritten": "Больше не нужно писать и слушать одновременно",
   "onbDemoTitlePhoneNotes": "Конспект соберётся сам, без набора текста",
   "onbDemoTitleMemory": "Решения и задачи не забудутся",
@@ -378,5 +381,11 @@
   "orphanMore": "{count, plural, one{Ещё {count} ждёт загрузки.} few{Ещё {count} ждут загрузки.} many{Ещё {count} ждут загрузки.} other{Ещё {count} ждут загрузки.}}",
   "orphanDamaged": "Запись от {date} оборвалась при закрытии приложения, восстановить её нельзя.",
   "orphanUpload": "Загрузить",
-  "orphanUploadFailed": "Не удалось загрузить. Проверьте сеть и попробуйте ещё раз."
+  "orphanUploadFailed": "Не удалось загрузить. Проверьте сеть и попробуйте ещё раз.",
+  "aiConsentTitle": "Запись обрабатывает AI",
+  "aiConsentBody": "Чтобы сделать конспект, мы отправляем запись в OpenAI: там её расшифровывают и составляют отчёт. Подробнее — в политике конфиденциальности.",
+  "aiConsentParticipants": "Предупредите участников встречи, что ведёте запись.",
+  "aiConsentPrivacyPolicy": "Политика конфиденциальности",
+  "aiConsentAgree": "Согласен",
+  "aiConsentNotNow": "Не сейчас"
 }

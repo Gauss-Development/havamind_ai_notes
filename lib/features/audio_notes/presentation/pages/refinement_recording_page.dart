@@ -5,6 +5,7 @@ import 'package:sample/core/di/injection.dart';
 import 'package:sample/core/theme/app_spacing.dart';
 import 'package:sample/core/theme/app_tokens.dart';
 import 'package:sample/features/audio_notes/presentation/bloc/plan_refinement_cubit.dart';
+import 'package:sample/features/audio_notes/presentation/widgets/ai_consent_sheet.dart';
 import 'package:sample/features/audio_notes/presentation/widgets/audio_note_duration_formatter.dart';
 import 'package:sample/features/audio_notes/presentation/widgets/recording/recording_mic_action_button.dart';
 import 'package:sample/features/audio_notes/presentation/widgets/recording/recording_waveform_sketch.dart';
@@ -179,12 +180,17 @@ class _RefinementRecordingView extends StatelessWidget {
                                   : isPaused
                                   ? l10n.resumeRecording
                                   : l10n.pauseRecording,
-                              onPressed: () {
+                              onPressed: () async {
                                 if (!_canInteract(state.status)) return;
                                 final cubit = context
                                     .read<PlanRefinementCubit>();
                                 if (!isRecording) {
-                                  cubit.startRecording();
+                                  // The take goes to OpenAI: ask before the
+                                  // microphone prompt in startRecording.
+                                  if (await ensureAiConsent(context) &&
+                                      context.mounted) {
+                                    cubit.startRecording();
+                                  }
                                 } else if (isPaused) {
                                   cubit.resumeRecording();
                                 } else {
