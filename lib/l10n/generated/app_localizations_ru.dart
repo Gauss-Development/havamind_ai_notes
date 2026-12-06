@@ -1201,4 +1201,24 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get orphanUploadFailed =>
       'Не удалось загрузить. Проверьте сеть и попробуйте ещё раз.';
+
+  @override
+  String get aiConsentTitle => 'Запись обрабатывает AI';
+
+  @override
+  String get aiConsentBody =>
+      'Чтобы сделать конспект, мы отправляем запись в OpenAI: там её расшифровывают и составляют отчёт. Подробнее — в политике конфиденциальности.';
+
+  @override
+  String get aiConsentParticipants =>
+      'Предупредите участников встречи, что ведёте запись.';
+
+  @override
+  String get aiConsentPrivacyPolicy => 'Политика конфиденциальности';
+
+  @override
+  String get aiConsentAgree => 'Согласен';
+
+  @override
+  String get aiConsentNotNow => 'Не сейчас';
 }

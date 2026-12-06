@@ -6,6 +6,7 @@ import 'package:sample/core/theme/app_spacing.dart';
 import 'package:sample/core/theme/app_theme_cubit.dart';
 import 'package:sample/core/theme/app_tokens.dart';
 import 'package:sample/core/usecases/usecase.dart';
+import 'package:sample/core/utils/open_external_url.dart';
 import 'package:sample/core/widgets/app_card.dart';
 import 'package:sample/core/widgets/app_list_row.dart';
 import 'package:sample/core/widgets/app_section_header.dart';
@@ -15,7 +16,6 @@ import 'package:sample/features/auth/domain/usecases/delete_account_usecase.dart
 import 'package:sample/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:sample/features/subscription/presentation/widgets/subscription_status_card.dart';
 import 'package:sample/l10n/generated/app_localizations.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 class ProfilePage extends StatelessWidget {
   const ProfilePage({super.key, required this.profile});
@@ -235,7 +235,7 @@ class _LegalLinksCard extends StatelessWidget {
                   icon: Icons.description_outlined,
                   title: l10n.profilePrivacyPolicy,
                   trailing: external,
-                  onTap: () => _openExternalUrl(context, privacy),
+                  onTap: () => openExternalUrl(context, privacy),
                 ),
               if (privacy.isNotEmpty && terms.isNotEmpty)
                 const SizedBox(height: AppSpacing.xs),
@@ -244,32 +244,13 @@ class _LegalLinksCard extends StatelessWidget {
                   icon: Icons.gavel_outlined,
                   title: l10n.profileTermsOfService,
                   trailing: external,
-                  onTap: () => _openExternalUrl(context, terms),
+                  onTap: () => openExternalUrl(context, terms),
                 ),
             ],
           ),
         ),
       ],
     );
-  }
-
-  Future<void> _openExternalUrl(BuildContext context, String url) async {
-    final l10n = AppLocalizations.of(context)!;
-    final uri = Uri.tryParse(url);
-    if (uri == null || !(uri.isScheme('https') || uri.isScheme('http'))) {
-      if (!context.mounted) return;
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(l10n.profileInvalidLink)));
-      return;
-    }
-    final ok = await launchUrl(uri, mode: LaunchMode.externalApplication);
-    if (!context.mounted) return;
-    if (!ok) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(l10n.profileCouldNotOpenLink)));
-    }
   }
 }
 

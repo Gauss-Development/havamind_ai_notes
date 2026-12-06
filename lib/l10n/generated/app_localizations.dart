@@ -2161,6 +2161,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Couldn\'t upload. Check the connection and try again.'**
   String get orphanUploadFailed;
+
+  /// No description provided for @aiConsentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'AI processes your recording'**
+  String get aiConsentTitle;
+
+  /// No description provided for @aiConsentBody.
+  ///
+  /// In en, this message translates to:
+  /// **'To write your summary, we send the recording to OpenAI, where it is transcribed and summarized. Details are in our privacy policy.'**
+  String get aiConsentBody;
+
+  /// No description provided for @aiConsentParticipants.
+  ///
+  /// In en, this message translates to:
+  /// **'Let the other participants know you\'re recording.'**
+  String get aiConsentParticipants;
+
+  /// No description provided for @aiConsentPrivacyPolicy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy policy'**
+  String get aiConsentPrivacyPolicy;
+
+  /// No description provided for @aiConsentAgree.
+  ///
+  /// In en, this message translates to:
+  /// **'I agree'**
+  String get aiConsentAgree;
+
+  /// No description provided for @aiConsentNotNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get aiConsentNotNow;
 }
 
 class _AppLocalizationsDelegate

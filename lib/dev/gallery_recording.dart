@@ -7,6 +7,7 @@ import 'package:sample/core/widgets/app_list_row.dart';
 import 'package:sample/core/widgets/app_progress_ring.dart';
 import 'package:sample/core/widgets/app_sheet_scaffold.dart';
 import 'package:sample/core/widgets/app_status_pill.dart';
+import 'package:sample/features/audio_notes/presentation/widgets/ai_consent_sheet.dart';
 import 'package:sample/features/audio_notes/presentation/widgets/recording/recording_mic_action_button.dart';
 import 'package:sample/features/audio_notes/presentation/widgets/recording/recording_waveform.dart';
 import 'package:sample/features/onboarding/presentation/widgets/onboarding_first_recording_page.dart';
@@ -197,7 +198,57 @@ List<Widget> recordingGallery(BuildContext context) {
         ),
       ),
     ),
+    _entry(
+      context,
+      'AiConsentSheet (inline; buttons open the real sheet)',
+      Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Material(
+            color: t.surface,
+            borderRadius: const BorderRadius.vertical(
+              top: Radius.circular(AppTokens.radiusXxl),
+            ),
+            child: AiConsentSheet(
+              privacyPolicyUrl: _samplePrivacyUrl,
+              onAgree: () {},
+              onLater: () {},
+            ),
+          ),
+          const SizedBox(height: AppSpacing.sm),
+          Wrap(
+            spacing: AppSpacing.sm,
+            runSpacing: AppSpacing.sm,
+            children: [
+              FilledButton.tonal(
+                onPressed: () => _showConsentSheet(context, _samplePrivacyUrl),
+                child: const Text('Open as sheet'),
+              ),
+              FilledButton.tonal(
+                onPressed: () => _showConsentSheet(context, ''),
+                child: const Text('Without link (dev)'),
+              ),
+            ],
+          ),
+        ],
+      ),
+    ),
   ];
+}
+
+const _samplePrivacyUrl = 'https://example.com/privacy';
+
+void _showConsentSheet(BuildContext context, String privacyPolicyUrl) {
+  showModalBottomSheet<bool>(
+    context: context,
+    isScrollControlled: true,
+    useSafeArea: true,
+    builder: (ctx) => AiConsentSheet(
+      privacyPolicyUrl: privacyPolicyUrl,
+      onAgree: () => Navigator.of(ctx).pop(true),
+      onLater: () => Navigator.of(ctx).pop(false),
+    ),
+  );
 }
 
 /// Fixed level histories (0..1, oldest first) for the static waveform.
