@@ -1958,6 +1958,24 @@ abstract class AppLocalizations {
   /// **'Transcript'**
   String get meetingTranscript;
 
+  /// No description provided for @noteDurationMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min'**
+  String noteDurationMinutes(int minutes);
+
+  /// No description provided for @noteDurationHours.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours} h'**
+  String noteDurationHours(int hours);
+
+  /// No description provided for @shareSignature.
+  ///
+  /// In en, this message translates to:
+  /// **'Summary made with Hava Mind'**
+  String get shareSignature;
+
   /// No description provided for @onbDemoTitleHandwritten.
   ///
   /// In en, this message translates to:

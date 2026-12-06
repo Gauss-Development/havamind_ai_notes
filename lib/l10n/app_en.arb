@@ -411,6 +411,19 @@
   "meetingTakeaways": "Takeaways",
   "meetingTopics": "What was discussed",
   "meetingTranscript": "Transcript",
+  "noteDurationMinutes": "{minutes} min",
+  "@noteDurationMinutes": {
+    "placeholders": {
+      "minutes": { "type": "int" }
+    }
+  },
+  "noteDurationHours": "{hours} h",
+  "@noteDurationHours": {
+    "placeholders": {
+      "hours": { "type": "int" }
+    }
+  },
+  "shareSignature": "Summary made with Hava Mind",
   "onbDemoTitleHandwritten": "No more writing and listening at once",
   "onbDemoTitlePhoneNotes": "Notes that write themselves",
   "onbDemoTitleMemory": "Decisions and tasks won't slip your mind",

@@ -1069,6 +1069,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get meetingTranscript => 'Transcript';
 
   @override
+  String noteDurationMinutes(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String noteDurationHours(int hours) {
+    return '$hours h';
+  }
+
+  @override
+  String get shareSignature => 'Summary made with Hava Mind';
+
+  @override
   String get onbDemoTitleHandwritten => 'No more writing and listening at once';
 
   @override

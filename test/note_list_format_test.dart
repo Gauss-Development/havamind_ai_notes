@@ -76,11 +76,18 @@ void main() {
     test('date and time follow the locale', () {
       expect(
         formatNoteMeta(_note('n', at), AppLocalizationsEn()),
-        'Nov 29, 2026 14:05 · 12:34',
+        'Nov 29, 2026 14:05 · 13 min',
       );
       expect(
         formatNoteMeta(_note('n', at), AppLocalizationsRu()),
         startsWith('29 нояб. 2026'),
+      );
+    });
+
+    test('duration in words, not a time range (ru)', () {
+      expect(
+        formatNoteMeta(_note('n', at, duration: 1120), AppLocalizationsRu()),
+        endsWith('14:05 · 19 мин'),
       );
     });
 
@@ -99,15 +106,31 @@ void main() {
       final l10n = AppLocalizationsEn();
       expect(
         formatNoteListSubtitle(_note('n', at), l10n),
-        'Nov 29, 2026 14:05 · 12:34',
+        'Nov 29, 2026 14:05 · 13 min',
       );
       expect(
         formatNoteListSubtitle(
           _note('n', at, status: AudioNoteStatus.processingAnalysis),
           l10n,
         ),
-        'Nov 29, 2026 14:05 · 12:34 · Analyzing...',
+        'Nov 29, 2026 14:05 · 13 min · Analyzing...',
       );
     });
+  });
+
+  group('formatNoteDuration', () {
+    // seconds → (en, ru)
+    const cases = {
+      45: ('1 min', '1 мин'),
+      18 * 60 + 40: ('19 min', '19 мин'),
+      60 * 60: ('1 h', '1 ч'),
+      65 * 60: ('1 h 5 min', '1 ч 5 мин'),
+    };
+    for (final MapEntry(key: seconds, value: (en, ru)) in cases.entries) {
+      test('$seconds s → $en / $ru', () {
+        expect(formatNoteDuration(seconds, AppLocalizationsEn()), en);
+        expect(formatNoteDuration(seconds, AppLocalizationsRu()), ru);
+      });
+    }
   });
 }
